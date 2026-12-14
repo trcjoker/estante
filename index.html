@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estante</title>
+<meta name="claude:search" content="Aplicativo pessoal de formação no violão: sessão do dia guiada com cronômetro, aulas com diagramas do braço e de acordes, metrônomo, afinador, gravador, acompanhamento, percepção, leitura, avaliações e evolução. Visual minimalista com faixa azul-petróleo e destaque coral, como um app de música ou de curso.">
+<meta name="theme-color" content="#0f3b46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Estante">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div style="display:grid;place-items:center;min-height:100vh;font:600 18px -apple-system,sans-serif;color:#6b625a">Abrindo a Estante…</div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/music.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* Atualização automática: o app novo baixa em segundo plano e entra sozinho quando você abre o app,
+   ou quando sai dele. Nunca no meio de uma sessão de estudo. Seus dados ficam no aparelho (IndexedDB) e não são tocados. */
+(function () {
+  if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || location.hostname === 'localhost')) return;
+  const t0 = Date.now(); let waiting = null, reg = null;
+  const busy = () => !!document.getElementById('focus');
+  const apply = () => { if (!waiting || busy()) return; try { sessionStorage.setItem('estante-updated', '1'); } catch (e) {} waiting.postMessage('skip'); };
+  const found = w => {
+    waiting = w;
+    if (Date.now() - t0 < 8000 && !busy()) return apply();
+    if (!document.getElementById('upd')) { const t = document.createElement('button'); t.id = 'upd'; t.className = 'toast'; t.textContent = 'Atualização pronta. Toque para aplicar agora (ou ela entra quando você sair do app).'; t.onclick = () => { t.remove(); apply(); }; document.body.appendChild(t); }
+  };
+  navigator.serviceWorker.register('sw.js').then(r => {
+    reg = r; window.__swreg = r;
+    if (r.waiting && navigator.serviceWorker.controller) found(r.waiting);
+    r.addEventListener('updatefound', () => { const w = r.installing; w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) found(w); }); });
+    setInterval(() => r.update().catch(() => {}), 30 * 60 * 1000);
+  }).catch(() => {});
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') apply(); else reg && reg.update().catch(() => {}); });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__reloading) { window.__reloading = 1; location.reload(); } });
+  window.checkUpdate = () => reg ? reg.update().then(() => !!(reg.installing || reg.waiting)) : Promise.resolve(false);
+  window.applyUpdate = apply;
+})();
+</script>
+</body>
+</html>

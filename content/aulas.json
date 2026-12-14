@@ -1,0 +1,10685 @@
+{
+"version": 2,
+"pack": "aulas",
+"lessons": {
+"b-horizontal": {
+"id": "b-horizontal",
+"ax": "B",
+"title": "A escala na horizontal: uma corda e pares de cordas",
+"min": 30,
+"mods": [
+"B04"
+],
+"summary": "Sair da caixa de quatro casas: a escala como régua ao longo do braço.",
+"sections": [
+{
+"t": "goal",
+"text": "Enxergar a escala maior ao longo de uma corda e de duas cordas vizinhas, para que as frases possam andar pelo braço em vez de ficar presas numa posição."
+},
+{
+"t": "concept",
+"h": "Uma corda é uma régua",
+"p": [
+"Numa corda só, a escala maior aparece como ela é: tom, tom, semitom, tom, tom, tom, semitom. Tom são duas casas, semitom é uma.",
+"Dó maior na corda 2 (Si) começa na casa 1: Dó 1, Ré 3, Mi 5, Fá 6, Sol 8, Lá 10, Si 12, Dó 13. Os dois semitons (Mi–Fá e Si–Dó) são os únicos pontos em que as notas ficam coladas.",
+"Cantores e sopros pensam assim: a melodia sobe e desce, e não muda de caixa. No violão, tocar numa corda só obriga você a ouvir os intervalos e libera slides e ligados longos."
+]
+},
+{
+"t": "concept",
+"h": "Pares de cordas",
+"p": [
+"Duas cordas vizinhas formam um trilho de duas oitavas em espelho. Entre as cordas 6-5, 5-4, 4-3 e 2-1 o intervalo é uma quarta justa; entre a 3 e a 2 é uma terça maior. Por isso todo desenho que cruza a corda 2 anda uma casa para a frente.",
+"O trabalho de Mick Goodrick em The Advancing Guitarist parte exatamente daí: a escala numa corda, depois em pares, depois em grupos de três cordas."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Dó maior na corda 2",
+"caption": "Uma oitava subindo e descendo. Os números em cima são as casas; ouça onde os semitons aparecem.",
+"gen": "notes",
+"n": [
+[
+0.0,
+2,
+1,
+0.5,
+"i",
+"",
+false
+],
+[
+0.5,
+2,
+3,
+0.5,
+"m",
+"",
+false
+],
+[
+1.0,
+2,
+5,
+0.5,
+"i",
+"",
+false
+],
+[
+1.5,
+2,
+6,
+0.5,
+"m",
+"",
+false
+],
+[
+2.0,
+2,
+8,
+0.5,
+"i",
+"",
+false
+],
+[
+2.5,
+2,
+10,
+0.5,
+"m",
+"",
+false
+],
+[
+3.0,
+2,
+12,
+0.5,
+"i",
+"",
+false
+],
+[
+3.5,
+2,
+13,
+0.5,
+"m",
+"",
+false
+],
+[
+4.0,
+2,
+12,
+0.5,
+"i",
+"",
+false
+],
+[
+4.5,
+2,
+10,
+0.5,
+"m",
+"",
+false
+],
+[
+5.0,
+2,
+8,
+0.5,
+"i",
+"",
+false
+],
+[
+5.5,
+2,
+6,
+0.5,
+"m",
+"",
+false
+],
+[
+6.0,
+2,
+5,
+0.5,
+"i",
+"",
+false
+],
+[
+6.5,
+2,
+3,
+0.5,
+"m",
+"",
+false
+],
+[
+7.0,
+2,
+1,
+0.5,
+"i",
+"",
+false
+]
+],
+"bpm": 72,
+"labels": "notes"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Dó maior na corda 2, subindo e descendo, dizendo o nome de cada nota. Metrônomo a 60, colcheias.",
+"A mesma escala na corda 1 (Dó na casa 8), na corda 3 (Dó na casa 5) e na corda 4 (Dó na casa 10).",
+"Agora diga o grau em vez do nome: 1, 2, 3, 4, 5, 6, 7, 1. Use o braço abaixo para conferir.",
+"Pares de cordas 3 e 2: toque Dó maior usando só essas duas cordas, da casa 5 até a 13, com no máximo três notas por corda antes de trocar.",
+"Cante e toque numa corda só uma melodia simples que você conhece de cor. Depois a mesma melodia em outra corda.",
+"Repita os passos 1 e 4 em Sol maior e em Fá maior."
+]
+},
+{
+"t": "tool",
+"tool": "fretboard",
+"cfg": {
+"root": 0,
+"scale": "maior",
+"labels": "degrees",
+"explorer": true
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você toca a escala numa corda sem parar para contar casas.",
+"Os semitons aparecem no lugar certo sem você pensar.",
+"Numa corda só, a melodia conhecida sai na primeira ou segunda tentativa."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você conta casas uma por uma.",
+"Memorize o desenho dos intervalos: dois tons, um semitom, três tons, um semitom. É sempre o mesmo."
+],
+[
+"Nos pares 3 e 2 o desenho quebra.",
+"Lembre que a corda 2 está uma terça maior acima da 3: tudo nela anda uma casa para a frente."
+],
+[
+"Os slides saem com ruído.",
+"Alivie a pressão durante o deslize, sem tirar o dedo da corda, e aperte de novo só na chegada."
+]
+]
+},
+{
+"t": "apply",
+"p": "Numa música que você toca, pegue uma frase da melodia e toque-a inteira numa corda só. Depois em duas cordas. Grave as duas versões e compare o som."
+},
+{
+"t": "challenge",
+"p": "Improvise 1 minuto sobre um acorde de Dó maior usando só a corda 2, com slides e ligados."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Na corda 2, Dó está na casa 1. Em que casa está o Mi?",
+"o": [
+"Casa 3",
+"Casa 4",
+"Casa 5",
+"Casa 6"
+],
+"a": 2,
+"why": "Dó–Ré é um tom (2 casas) e Ré–Mi é outro tom: 1 + 2 + 2 = 5."
+},
+{
+"q": "Entre quais cordas vizinhas o intervalo é uma terça maior?",
+"o": [
+"6 e 5",
+"4 e 3",
+"3 e 2",
+"2 e 1"
+],
+"a": 2,
+"why": "Sol para Si: terça maior. Todas as outras vizinhas estão a uma quarta justa."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"goodrick"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"b-3nps": {
+"id": "b-3nps",
+"ax": "B",
+"title": "Três notas por corda: os sete desenhos",
+"min": 35,
+"mods": [
+"B05"
+],
+"summary": "Sete desenhos regulares que atravessam o braço na diagonal.",
+"sections": [
+{
+"t": "goal",
+"text": "Conhecer os sete desenhos de três notas por corda da escala maior e saber onde cada um se encaixa nas regiões do CAGED que você já usa."
+},
+{
+"t": "concept",
+"h": "A lógica",
+"p": [
+"Em vez de quatro casas fixas, cada corda recebe exatamente três notas. Como a escala tem sete notas, existem sete desenhos, um começando em cada grau na corda 6.",
+"Cada corda só pode ter três formatos: tom-tom (abre cinco casas), tom-semitom ou semitom-tom. Isso deixa a digitação muito regular e é por isso que o sistema é usado para velocidade e legato.",
+"Os desenhos andam na diagonal: começam mais grave à esquerda e terminam mais agudos à direita. Cada um atravessa duas regiões do CAGED."
+]
+},
+{
+"t": "concept",
+"h": "Com os dedos",
+"p": [
+"Grupos de três notas por corda combinam bem com alternância i-m-a ou com i-m e ligados: uma nota atacada e duas ligadas, por exemplo.",
+"No violão de nylon, o tom-tom em posição baixa exige abertura de mão. Comece os desenhos a partir da casa 5 e desça aos poucos."
+]
+},
+{
+"t": "compare",
+"title": "Dois desenhos de Sol maior",
+"items": [
+{
+"label": "Desenho 1 (começa no 1º grau)",
+"ex": {
+"gen": "scale",
+"root": 7,
+"scale": "maior",
+"region": "nps:0",
+"rh": "i m a",
+"bpm": 70,
+"dir": "up"
+}
+},
+{
+"label": "Desenho 3 (começa no 3º grau)",
+"ex": {
+"gen": "scale",
+"root": 7,
+"scale": "maior",
+"region": "nps:2",
+"rh": "i m a",
+"bpm": 70,
+"dir": "up"
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"No braço abaixo, escolha Sol maior e o modo 3 notas por corda. Toque o desenho 1 subindo e descendo, devagar, dizendo os graus.",
+"Faça os desenhos 1 a 3 no primeiro dia, 4 a 7 no segundo. Não passe de 70 BPM em colcheias.",
+"Ligue cada desenho ao seu vizinho: termine o desenho 1 na corda 1 e desça pelo desenho 2.",
+"Para cada desenho, ache a região do CAGED que ele toca primeiro e a região onde termina.",
+"Mão direita: alterne i-m-a (três notas, três dedos) e depois i-m com ligado na segunda e terceira notas.",
+"Repita os desenhos 1, 3 e 5 em Dó maior."
+]
+},
+{
+"t": "tool",
+"tool": "fretboard",
+"cfg": {
+"root": 7,
+"scale": "maior",
+"labels": "degrees",
+"explorer": true
+}
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 2,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Os sete desenhos de Sol saem sem diagrama.",
+"Você sabe dizer em que região do CAGED cada desenho começa.",
+"O som é igual com i-m-a e com ligados."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A mão abre demais no tom-tom e dói.",
+"Suba o desenho para a casa 5 ou 7, onde as casas são menores. Desça uma casa por dia."
+],
+[
+"Você erra a corda na troca.",
+"Pare na última nota de cada corda e olhe a primeira nota da corda seguinte antes de tocar."
+],
+[
+"Tudo vira exercício e nada vira música.",
+"No fim, improvise 1 minuto só com o desenho do dia sobre um G7M."
+]
+]
+},
+{
+"t": "apply",
+"p": "Pegue uma frase de solo que você já toca em CAGED e reescreva-a em três notas por corda. Note o que fica mais fácil e o que fica mais difícil."
+},
+{
+"t": "challenge",
+"p": "Toque Sol maior em três oitavas usando os desenhos 6, 7 e 1 emendados, sem parar."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Quantos desenhos de três notas por corda tem a escala maior?",
+"o": [
+"5",
+"6",
+"7",
+"12"
+],
+"a": 2,
+"why": "Um para cada grau da escala na corda 6."
+},
+{
+"q": "Qual formato de corda exige a maior abertura de mão?",
+"o": [
+"Tom-tom",
+"Tom-semitom",
+"Semitom-tom",
+"Todos iguais"
+],
+"a": 0,
+"why": "Tom-tom cobre cinco casas: da 1ª à 3ª nota são quatro semitons."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"goodrick"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"b-arpejos": {
+"id": "b-arpejos",
+"ax": "B",
+"title": "Arpejos dentro das regiões",
+"min": 30,
+"mods": [
+"B06"
+],
+"summary": "O acorde em linha, sem sair da posição.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar as tétrades do campo harmônico como arpejo dentro de uma mesma região do braço, ligando cada arpejo ao acorde que soa."
+},
+{
+"t": "concept",
+"h": "Arpejo é o acorde em linha",
+"p": [
+"Dentro de qualquer região da escala, as notas do acorde já estão lá. Arpejar é tocar só elas: 1, 3, 5 e 7. As outras notas da região viram notas de passagem.",
+"Em Sol maior, as tétrades são G7M, Am7, Bm7, C7M, D7, Em7 e F#m7(b5). Na mesma região você toca o arpejo de qualquer uma delas sem mudar a mão de lugar.",
+"Isso conecta três eixos de uma vez: o braço (onde estão as notas), a harmonia (que acorde é) e a improvisação (as notas mais fortes sobre aquele acorde)."
+]
+},
+{
+"t": "compare",
+"title": "G7M e D7 na mesma região (casas 2 a 5)",
+"items": [
+{
+"label": "G7M: 1 3 5 7",
+"ex": {
+"gen": "notes",
+"bpm": 70,
+"labels": "notes",
+"n": [
+[
+0.0,
+6,
+3,
+0.5,
+"",
+"2",
+false
+],
+[
+0.5,
+5,
+2,
+0.5,
+"",
+"1",
+false
+],
+[
+1.0,
+5,
+5,
+0.5,
+"",
+"4",
+false
+],
+[
+1.5,
+4,
+4,
+0.5,
+"",
+"3",
+false
+],
+[
+2.0,
+4,
+5,
+0.5,
+"",
+"4",
+false
+],
+[
+2.5,
+3,
+4,
+0.5,
+"",
+"3",
+false
+],
+[
+3.0,
+2,
+3,
+0.5,
+"",
+"2",
+false
+],
+[
+3.5,
+1,
+2,
+0.5,
+"",
+"1",
+false
+],
+[
+4.0,
+1,
+3,
+0.5,
+"",
+"2",
+false
+]
+]
+}
+},
+{
+"label": "D7: 1 3 5 b7",
+"ex": {
+"gen": "notes",
+"bpm": 70,
+"labels": "notes",
+"n": [
+[
+0.0,
+6,
+2,
+0.5,
+"",
+"1",
+false
+],
+[
+0.5,
+5,
+3,
+0.5,
+"",
+"2",
+false
+],
+[
+1.0,
+5,
+5,
+0.5,
+"",
+"4",
+false
+],
+[
+1.5,
+4,
+4,
+0.5,
+"",
+"3",
+false
+],
+[
+2.0,
+3,
+2,
+0.5,
+"",
+"1",
+false
+],
+[
+2.5,
+3,
+5,
+0.5,
+"",
+"4",
+false
+],
+[
+3.0,
+2,
+3,
+0.5,
+"",
+"2",
+false
+],
+[
+3.5,
+1,
+2,
+0.5,
+"",
+"1",
+false
+],
+[
+4.0,
+1,
+5,
+0.5,
+"",
+"4",
+false
+]
+]
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Na região das casas 2 a 5, toque o arpejo de G7M da nota mais grave à mais aguda e volte. Diga o grau de cada nota.",
+"Agora D7, C7M e Em7 na mesma região. A mão não sai do lugar.",
+"Toque o ciclo G7M, Em7, Am7, D7 com um arpejo por compasso, metrônomo a 60, colcheias.",
+"Ligue os arpejos pela nota mais próxima: o arpejo seguinte começa na nota do novo acorde mais perto da última que você tocou.",
+"Repita tudo em outra região (casas 7 a 10).",
+"Ligue o acompanhamento e improvise usando só notas de arpejo durante 2 minutos."
+]
+},
+{
+"t": "tool",
+"tool": "fretboard",
+"cfg": {
+"root": 7,
+"scale": "maior",
+"labels": "degrees",
+"arp": "7M"
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "G7M | Em7 | Am7 | D7",
+"bpm": 70,
+"style": "balada"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Quatro arpejos na mesma região, sem diagrama.",
+"Na troca de acorde, você vai para a nota mais próxima em vez de recomeçar da fundamental.",
+"Você diz o grau de cada nota enquanto toca."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você sempre começa o arpejo pela fundamental.",
+"Comece pela 3ª ou pela 7ª. A fundamental é a nota menos interessante sobre o acorde."
+],
+[
+"Na região nova você se perde.",
+"Ache primeiro a fundamental de cada acorde naquela região, depois complete o arpejo em volta dela."
+]
+]
+},
+{
+"t": "apply",
+"p": "Na sua música-núcleo, escolha quatro compassos e improvise só com os arpejos dos acordes, numa região só."
+},
+{
+"t": "challenge",
+"p": "Faça o ciclo de quatro arpejos em três regiões diferentes, sem parar entre elas."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Em Sol maior, qual é a tétrade do V grau?",
+"o": [
+"D7M",
+"D7",
+"Dm7",
+"F#m7(b5)"
+],
+"a": 1,
+"why": "O quinto grau da escala maior forma sempre uma tétrade dominante: Ré, Fá#, Lá, Dó."
+},
+{
+"q": "Quais notas formam o Em7?",
+"o": [
+"E G B D",
+"E G# B D",
+"E G B D#",
+"E G Bb D"
+],
+"a": 0,
+"why": "Fundamental, terça menor, quinta justa e sétima menor."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"b-diagonais": {
+"id": "b-diagonais",
+"ax": "B",
+"title": "Trajetos diagonais",
+"min": 30,
+"mods": [
+"B07"
+],
+"summary": "Atravessar o braço numa frase, trocando de região no meio.",
+"sections": [
+{
+"t": "goal",
+"text": "Mudar de região no meio da frase sem parar o som: por slide, por ligado ou por troca de dedo."
+},
+{
+"t": "concept",
+"h": "Três maneiras de mudar de posição",
+"p": [
+"Slide: o mesmo dedo desliza para a nova região. É a mais cantada e a mais usada.",
+"Ligado: um hammer-on ou pull-off leva você para a nota seguinte já na posição nova.",
+"Troca de dedo: a mesma nota é repetida com outro dedo, e a mão inteira se reposiciona. É a mais limpa para frases rápidas."
+]
+},
+{
+"t": "concept",
+"h": "Pense em caminhos, não em caixas",
+"p": [
+"Uma frase diagonal sobe de região a cada uma ou duas cordas. Na pentatônica de Lá menor, por exemplo, dá para ir da casa 5 na corda 6 até a casa 12 na corda 1 numa linha contínua.",
+"Os desenhos de três notas por corda já são diagonais. Combinados com os slides, eles dão os trajetos mais longos."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Pentatônica de Lá menor, da casa 5 à 12",
+"caption": "Os arcos marcam os slides. Ouça que o som não para na troca de posição.",
+"gen": "notes",
+"n": [
+[
+0.0,
+6,
+5,
+0.5,
+"i",
+"",
+false
+],
+[
+0.5,
+6,
+8,
+0.5,
+"m",
+"",
+false
+],
+[
+1.0,
+5,
+5,
+0.5,
+"i",
+"",
+false
+],
+[
+1.5,
+5,
+7,
+0.5,
+"m",
+"",
+false
+],
+[
+2.0,
+5,
+10,
+0.5,
+"i",
+"",
+true
+],
+[
+2.5,
+4,
+7,
+0.5,
+"m",
+"",
+false
+],
+[
+3.0,
+4,
+10,
+0.5,
+"i",
+"",
+false
+],
+[
+3.5,
+3,
+7,
+0.5,
+"m",
+"",
+false
+],
+[
+4.0,
+3,
+9,
+0.5,
+"i",
+"",
+false
+],
+[
+4.5,
+2,
+8,
+0.5,
+"m",
+"",
+false
+],
+[
+5.0,
+2,
+10,
+0.5,
+"i",
+"",
+false
+],
+[
+5.5,
+1,
+8,
+0.5,
+"m",
+"",
+false
+],
+[
+6.0,
+1,
+10,
+0.5,
+"i",
+"",
+false
+],
+[
+6.5,
+1,
+12,
+0.5,
+"m",
+"",
+true
+]
+],
+"bpm": 72,
+"labels": "notes"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque o trajeto do exemplo devagar, só subindo. Os slides são feitos com o dedo 3.",
+"Faça o caminho de volta, descendo, com slides para trás.",
+"Crie o seu próprio trajeto de Lá menor pentatônico: da casa 0 até a 8, mudando de região a cada duas cordas.",
+"Faça a escala maior de Dó numa diagonal: comece na casa 8 da corda 6 e termine na casa 15 da corda 1, usando os desenhos de três notas por corda.",
+"Improvise 2 minutos sobre o vamp e atravesse o braço inteiro pelo menos uma vez a cada quatro compassos."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Am7 | D7",
+"bpm": 80,
+"style": "neo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O som não para na troca de região.",
+"O slide chega afinado na nota de destino.",
+"Você consegue atravessar o braço em qualquer direção durante o improviso."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O slide passa da nota.",
+"Olhe a casa de destino antes de deslizar e diminua a velocidade do deslize."
+],
+[
+"Você sempre muda de região no mesmo lugar.",
+"Mude em cordas diferentes a cada vez: 5, 4, 3. Cada uma dá um trajeto."
+]
+]
+},
+{
+"t": "apply",
+"p": "Pegue uma frase de solo que você toca numa posição só e reescreva-a como trajeto diagonal. Grave as duas versões."
+},
+{
+"t": "challenge",
+"p": "Toque uma melodia que você conhece começando na casa 1 e terminando na casa 12, sem repetir a região."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual troca de posição costuma ser mais limpa em frases rápidas?",
+"o": [
+"Slide",
+"Troca de dedo na mesma nota",
+"Ligado",
+"Pular cordas"
+],
+"a": 1,
+"why": "A mão inteira se reposiciona numa nota já tocada, sem ruído de deslize."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"b-simetricas": {
+"id": "b-simetricas",
+"ax": "B",
+"title": "Menores e simétricas nos dois sistemas",
+"min": 35,
+"mods": [
+"B08"
+],
+"summary": "Menor melódica, harmônica, diminuta e tons inteiros no braço.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar menor melódica, menor harmônica, diminuta e tons inteiros nas regiões do CAGED e em três notas por corda."
+},
+{
+"t": "concept",
+"h": "Duas menores",
+"p": [
+"Menor harmônica: a menor natural com a 7ª maior. Em Lá: Lá Si Dó Ré Mi Fá Sol#. O salto de um tom e meio entre Fá e Sol# é o seu som característico.",
+"Menor melódica: a escala maior com a 3ª menor. Em Lá: Lá Si Dó Ré Mi Fá# Sol#. No jazz ela é usada igual subindo e descendo.",
+"Nos dois casos, pense na escala maior que você já conhece e altere uma ou duas notas. O desenho no braço muda pouco."
+]
+},
+{
+"t": "concept",
+"h": "Duas simétricas",
+"p": [
+"Diminuta tom-semitom: oito notas alternando tom e semitom. Ela se repete a cada três casas, então só existem três diminutas diferentes e o desenho no braço também se repete a cada três casas.",
+"Tons inteiros: seis notas, todas a um tom de distância. Ela se repete a cada duas casas; só existem duas diferentes.",
+"A simetria é a maior vantagem: um desenho aprendido vale para várias tonalidades, deslocado pela distância de simetria."
+]
+},
+{
+"t": "compare",
+"title": "Lá menor melódica e Lá menor harmônica (casas 4 a 8)",
+"items": [
+{
+"label": "Menor melódica",
+"ex": {
+"gen": "scale",
+"root": 9,
+"scale": "menor melódica",
+"region": "pos:4-8",
+"fromRoot": true,
+"bpm": 70,
+"dir": "up"
+}
+},
+{
+"label": "Menor harmônica",
+"ex": {
+"gen": "scale",
+"root": 9,
+"scale": "menor harmônica",
+"region": "pos:4-8",
+"fromRoot": true,
+"bpm": 70,
+"dir": "up"
+}
+}
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Sol tons inteiros",
+"caption": "Seis notas, um tom entre cada uma.",
+"gen": "scale",
+"root": 7,
+"scale": "tons inteiros",
+"region": "pos:2-6",
+"fromRoot": true,
+"bpm": 70,
+"dir": "up"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Lá menor harmônica e melódica nas casas 4 a 8, subindo e descendo. Diga em voz alta as notas que mudaram em relação ao Lá menor natural.",
+"As mesmas duas escalas em três notas por corda, a partir da casa 5 na corda 6.",
+"Diminuta tom-semitom a partir de Lá, casa 5. Toque o desenho, depois o mesmo desenho três casas acima. É a mesma escala.",
+"Tons inteiros a partir de Sol, casa 3, e depois duas casas acima.",
+"Use o braço abaixo para ver cada escala em todas as regiões. Escolha uma região por escala e memorize."
+]
+},
+{
+"t": "tool",
+"tool": "fretboard",
+"cfg": {
+"root": 9,
+"scale": "menor melódica",
+"labels": "degrees",
+"explorer": true
+}
+},
+{
+"t": "criteria",
+"items": [
+"As quatro escalas saem numa região sem diagrama.",
+"Você sabe explicar por que a diminuta se repete a cada três casas.",
+"Você toca as menores nos dois sistemas."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você confunde as duas menores.",
+"Harmônica tem 6 menor; melódica tem 6 maior. As duas têm 7 maior."
+],
+[
+"A diminuta vira uma sequência sem sentido.",
+"Toque em pares: tom, semitom. Pense em dois acordes diminutos entrelaçados."
+]
+]
+},
+{
+"t": "apply",
+"p": "Sobre um E7 indo para Am, toque Lá menor harmônica. Sobre um Am7M parado, toque a menor melódica. Grave e ouça a diferença de cor."
+},
+{
+"t": "challenge",
+"p": "Toque a diminuta tom-semitom de Lá em três notas por corda, atravessando três regiões."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual é a diferença entre Lá menor melódica e Lá maior?",
+"o": [
+"A 3ª",
+"A 6ª",
+"A 7ª",
+"A 3ª e a 6ª"
+],
+"a": 0,
+"why": "A menor melódica é a escala maior com a 3ª abaixada: Lá Si Dó Ré Mi Fá# Sol#."
+},
+{
+"q": "Quantas escalas de tons inteiros diferentes existem?",
+"o": [
+"1",
+"2",
+"3",
+"6"
+],
+"a": 1,
+"why": "Ela se repete a cada tom; sobram só duas coleções de notas."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"b-transito": {
+"id": "b-transito",
+"ax": "B",
+"title": "Trânsito livre: a frase escolhe o sistema",
+"min": 30,
+"mods": [
+"B09"
+],
+"summary": "CAGED, três notas por corda e uma corda só, misturados a serviço da frase.",
+"sections": [
+{
+"t": "goal",
+"text": "Escolher o sistema de digitação pela frase que você quer tocar, e não pelo hábito."
+},
+{
+"t": "concept",
+"h": "Cada sistema tem um som",
+"p": [
+"CAGED: as notas ficam perto do acorde, as frases têm saltos e notas de acorde à mão. Bom para melodias com arpejo e para tocar junto da harmonia.",
+"Três notas por corda: escala corrida, ligados longos, velocidade. Bom para linhas em graus conjuntos.",
+"Uma corda: slides, glissandos, frases cantadas. Bom para melodias com saltos expressivos.",
+"Nesta fase o objetivo é não escolher conscientemente: você ouve a frase por dentro e a mão vai para onde ela soa melhor."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha uma frase de quatro compassos que você saiba cantar (de um solo transcrito ou de uma melodia).",
+"Toque-a em CAGED, depois em três notas por corda, depois numa corda só e em dois pares de cordas.",
+"Grave as quatro versões e escolha a que soa melhor, não a mais fácil.",
+"Improvise 3 minutos sobre o acompanhamento e use os três sistemas, mudando pelo menos uma vez a cada frase.",
+"Repita com outra frase em outra tonalidade."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 | G7 | C7M | A7",
+"bpm": 90,
+"style": "neo"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Trânsito livre"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você muda de sistema dentro da frase sem hesitar.",
+"As versões gravadas soam diferentes e você sabe dizer por quê."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você volta sempre para a mesma caixa.",
+"Proíba uma região por um dia inteiro de estudo."
+]
+]
+},
+{
+"t": "apply",
+"p": "Na música-núcleo, toque o solo ou a melodia de três maneiras diferentes no braço e escolha a definitiva."
+},
+{
+"t": "challenge",
+"p": "Improvise 2 minutos sem tocar duas frases seguidas na mesma região."
+},
+{
+"t": "layers"
+}
+]
+},
+"b-transito-2": {
+"id": "b-transito-2",
+"ax": "B",
+"title": "Uma ideia, cinco lugares",
+"min": 30,
+"mods": [
+"B09"
+],
+"summary": "O mesmo motivo em todas as regiões, oitavas e cordas.",
+"sections": [
+{
+"t": "goal",
+"text": "Levar uma mesma ideia melódica para qualquer lugar do braço, na mesma oitava e em oitavas diferentes."
+},
+{
+"t": "concept",
+"h": "Por que isso importa",
+"p": [
+"Quem domina o braço não pensa em regiões: pensa no som e acha o lugar. O teste é simples: escolher uma ideia e tocá-la em cinco lugares diferentes.",
+"Cada lugar muda o timbre. A mesma frase na corda 1 solta brilha; na corda 3, mais alta no braço, soa mais escura e cantada."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Crie um motivo de 4 a 6 notas sobre um Am7.",
+"Toque o motivo em cinco regiões, sem mudar a oitava sempre que possível.",
+"Toque o motivo em três oitavas diferentes.",
+"Toque-o numa corda só e em três notas por corda.",
+"Improvise 2 minutos usando só esse motivo, variado e deslocado pelo braço."
+]
+},
+{
+"t": "tool",
+"tool": "fretboard",
+"cfg": {
+"root": 9,
+"scale": "dórico",
+"labels": "degrees",
+"explorer": true
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Am7 | D7",
+"bpm": 84,
+"style": "neo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O motivo sai em cinco lugares sem tentativa e erro.",
+"Você ouve a diferença de timbre entre os lugares."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você só acha o motivo nas regiões que já usa.",
+"Ache a primeira nota do motivo em cada corda e construa a partir dela."
+]
+]
+},
+{
+"t": "apply",
+"p": "Escolha o melhor lugar do braço para a frase mais importante do arranjo da música-núcleo e justifique pelo som."
+},
+{
+"t": "challenge",
+"p": "Grave um improviso de 1 minuto em que cada frase está numa região diferente e todas usam o mesmo motivo."
+},
+{
+"t": "layers"
+}
+]
+},
+"h-triades": {
+"id": "h-triades",
+"ax": "H",
+"title": "V1 · Tríades fechadas em quatro grupos de cordas",
+"min": 35,
+"mods": [
+"H11"
+],
+"summary": "Maior, menor, diminuta, aumentada e sus nas três posições, em todos os grupos.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar tríades fechadas em todas as inversões nos grupos de cordas 3-2-1, 4-3-2, 5-4-3 e 6-5-4, e ligá-las pela nota mais próxima."
+},
+{
+"t": "concept",
+"h": "O que é uma tríade fechada",
+"p": [
+"Três notas, todas dentro de uma oitava, em três cordas vizinhas. É o menor voicing completo de um acorde e é a base de quase todo o resto da trilha.",
+"Cada tríade tem três posições: fundamental no baixo (1-3-5), primeira inversão (3 no baixo: 3-5-1) e segunda inversão (5 no baixo: 5-1-3).",
+"Num mesmo grupo de cordas, as três posições ficam uma depois da outra subindo o braço. Isso dá três lugares para o mesmo acorde em cada grupo, doze no total."
+]
+},
+{
+"t": "concept",
+"h": "Qualidades",
+"p": [
+"Maior: 1 3 5. Menor: 1 b3 5. Diminuta: 1 b3 b5. Aumentada: 1 3 #5. Sus4: 1 4 5. Sus2: 1 2 5.",
+"A diminuta e a aumentada aparecem pouco sozinhas, mas são peças-chave depois: a diminuta é o dominante sem fundamental, e a aumentada aparece nas tríades sobrepostas."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Dó maior nos grupos 3-2-1 e 4-3-2",
+"set": [
+{
+"n": "C (1-3-5)",
+"f": [
+"x",
+"x",
+"x",
+5,
+5,
+3
+]
+},
+{
+"n": "C (3-5-1)",
+"f": [
+"x",
+"x",
+"x",
+9,
+8,
+8
+]
+},
+{
+"n": "C (5-1-3)",
+"f": [
+"x",
+"x",
+"x",
+0,
+1,
+0
+]
+},
+{
+"n": "C (1-3-5)",
+"f": [
+"x",
+"x",
+10,
+9,
+8,
+"x"
+]
+},
+{
+"n": "C (3-5-1)",
+"f": [
+"x",
+"x",
+2,
+0,
+1,
+"x"
+]
+},
+{
+"n": "C (5-1-3)",
+"f": [
+"x",
+"x",
+5,
+5,
+5,
+"x"
+]
+}
+],
+"root": 0
+}
+},
+{
+"t": "ex",
+"cfg": {
+"title": "C, Am, F, G com tríades nas cordas 3-2-1",
+"caption": "Cada acorde vai para a inversão mais próxima do anterior.",
+"gen": "chords",
+"prog": "C Am F G",
+"dist": "triad",
+"set": 0,
+"beats": 2,
+"bpm": 70
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Dó maior nas três posições no grupo 3-2-1. Diga a nota que está em cima em cada uma.",
+"O mesmo no grupo 4-3-2. Depois Lá menor nos dois grupos.",
+"No explorador abaixo, troque para 5-4-3 e 6-5-4 e aprenda C e Am ali.",
+"Toque C, Am, F, G sem sair de uma região de quatro casas, só trocando de inversão.",
+"Repita com Dm, G, C, A em outra região.",
+"Diminuta e aumentada: só a posição fundamental, em 3-2-1, a partir de Si e de Dó."
+]
+},
+{
+"t": "tool",
+"tool": "voicings",
+"cfg": {
+"root": 0,
+"q": "",
+"dist": "triad",
+"set": 0
+}
+},
+{
+"t": "criteria",
+"items": [
+"As três posições de Dó e Lá menor em dois grupos, sem diagrama.",
+"A progressão sai numa região só.",
+"Você diz qual grau está no baixo e qual está em cima."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você toca só a posição que conhece.",
+"Comece cada dia por uma posição diferente."
+],
+[
+"No grupo 4-3-2 os desenhos parecem errados.",
+"A corda 2 está uma terça maior acima da 3; o desenho muda por isso, não por erro."
+]
+]
+},
+{
+"t": "apply",
+"p": "Toque a harmonia da música-núcleo só com tríades no grupo 3-2-1, com o baixo solto nas cordas graves quando der."
+},
+{
+"t": "challenge",
+"p": "Toque um II–V–I em todas as tonalidades usando só tríades, sem sair das casas 5 a 9."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Em Mi maior na primeira inversão, qual nota está no baixo?",
+"o": [
+"Mi",
+"Sol#",
+"Si",
+"Ré#"
+],
+"a": 1,
+"why": "Primeira inversão: a terça no baixo. A terça de Mi maior é Sol#."
+},
+{
+"q": "Qual é a fórmula da tríade diminuta?",
+"o": [
+"1 3 5",
+"1 b3 5",
+"1 b3 b5",
+"1 3 #5"
+],
+"a": 2,
+"why": "Duas terças menores empilhadas."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"greene"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-triades-abertas": {
+"id": "h-triades-abertas",
+"ax": "H",
+"title": "V2 · Tríades abertas",
+"min": 30,
+"mods": [
+"H15"
+],
+"summary": "A tríade espalhada por cordas não vizinhas: som de piano e de arranjo.",
+"sections": [
+{
+"t": "goal",
+"text": "Abrir as tríades em cordas não vizinhas e usá-las para conduzir vozes com som amplo."
+},
+{
+"t": "concept",
+"h": "Como se abre uma tríade",
+"p": [
+"Pegue a tríade fechada e leve a nota do meio uma oitava para cima. O acorde ocupa mais de uma oitava e as cordas usadas pulam uma: 6-4-3, 5-3-2 ou 4-2-1.",
+"O som fica mais aberto, como cordas de orquestra ou o piano de música erudita. E sobra espaço entre as vozes para uma melodia passar no meio ou no alto.",
+"As três posições continuam existindo: 1-5-3, 3-1-5 e 5-3-1, de baixo para cima."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "C, Am, F, G em tríades abertas",
+"caption": "Cordas 5-3-2, condução pela nota mais próxima.",
+"gen": "chords",
+"prog": "C Am F G",
+"dist": "spread",
+"set": 1,
+"beats": 2,
+"bpm": 66
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"No explorador, escolha tríades abertas e o grupo 5-3-2. Aprenda Dó maior nas três posições.",
+"O mesmo em 6-4-3 e 4-2-1.",
+"Toque C, Am, F, G em abertas, ouvindo a voz de cima andar por graus.",
+"Arpeje cada acorde com p-i-m em vez de tocar junto.",
+"Toque uma melodia simples na voz de cima, mudando a inversão para cada nota."
+]
+},
+{
+"t": "tool",
+"tool": "voicings",
+"cfg": {
+"root": 0,
+"q": "",
+"dist": "spread",
+"set": 1
+}
+},
+{
+"t": "criteria",
+"items": [
+"Três posições em dois grupos sem diagrama.",
+"Você abafa as cordas puladas sem pensar."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"As cordas do meio soam junto.",
+"Encoste levemente o dedo da corda vizinha na corda que deve ficar muda, ou toque com p-i-m só nas cordas certas."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use tríades abertas na introdução da música-núcleo, arpejadas."
+},
+{
+"t": "challenge",
+"p": "Harmonize a escala de Dó maior subindo com tríades abertas, uma por nota, nas cordas 5-3-2."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Numa tríade aberta 1-5-3, qual é o intervalo entre a nota mais grave e a mais aguda?",
+"o": [
+"Uma terça",
+"Uma quinta",
+"Uma décima",
+"Uma oitava"
+],
+"a": 2,
+"why": "A terça subiu uma oitava: terça mais oitava é uma décima."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-drop3": {
+"id": "h-drop3",
+"ax": "H",
+"title": "V5 · Drop 3",
+"min": 35,
+"mods": [
+"H16"
+],
+"summary": "Baixo grave e uma corda pulada: o voicing do violão de jazz e de bossa.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar tétrades em drop 3 com baixo nas cordas 6 e 5 e conduzir um II–V–I com elas."
+},
+{
+"t": "concept",
+"h": "De onde vem o nome",
+"p": [
+"Pegue a tétrade fechada (quatro notas dentro de uma oitava) e desça a terceira voz, contando de cima, uma oitava. Ela vira o baixo e abre um buraco: uma corda fica pulada.",
+"No violão aparecem dois grupos: 6-4-3-2 e 5-3-2-1. O primeiro é o voicing clássico de bossa e de jazz para baixo na corda 6.",
+"Comparado ao drop 2, o drop 3 tem o baixo mais separado das outras vozes. Por isso soa bem sozinho, sem baixista."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Drop 3 com baixo na corda 6 e na 5",
+"set": [
+{
+"n": "C7M",
+"f": [
+8,
+"x",
+9,
+9,
+8,
+"x"
+]
+},
+{
+"n": "G7",
+"f": [
+3,
+"x",
+3,
+4,
+3,
+"x"
+]
+},
+{
+"n": "Dm7",
+"f": [
+"x",
+5,
+"x",
+5,
+6,
+5
+]
+},
+{
+"n": "Am7",
+"f": [
+5,
+"x",
+5,
+5,
+5,
+"x"
+]
+}
+]
+}
+},
+{
+"t": "ex",
+"cfg": {
+"title": "II–V–I em drop 3",
+"caption": "Dm7, G7, C7M nas cordas 6-4-3-2, cada voz para a nota mais próxima.",
+"gen": "chords",
+"prog": "Dm7 G7 C7M",
+"dist": "drop3",
+"set": 0,
+"beats": 4,
+"bpm": 66
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Aprenda C7M, G7, Dm7 e Am7 do quadro acima e diga o grau de cada corda.",
+"No explorador, veja as quatro inversões de C7M em drop 3 no grupo 6-4-3-2.",
+"Toque o II–V–I do exemplo devagar. Note que o baixo faz Ré, Sol, Dó: fundamentais.",
+"Agora o mesmo II–V–I com baixo na corda 5 (grupo 5-3-2-1).",
+"Toque em bossa: polegar no baixo e i-m-a nas três de cima, com a levada da Fase 0."
+]
+},
+{
+"t": "tool",
+"tool": "voicings",
+"cfg": {
+"root": 0,
+"q": "7M",
+"dist": "drop3",
+"set": 0
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 G7 | C7M",
+"bpm": 72,
+"style": "bossa"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Quatro qualidades em drop 3 com baixo na 6 e na 5.",
+"A corda pulada nunca soa.",
+"O II–V–I sai em duas regiões."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A corda 5 soa no grupo 6-4-3-2.",
+"O dedo que aperta a corda 6 encosta de leve na 5 e abafa. Treine sem tocar a 6 até ouvir silêncio."
+],
+[
+"Você confunde drop 3 com drop 2.",
+"Drop 3 tem corda pulada; drop 2 usa quatro cordas vizinhas."
+]
+]
+},
+{
+"t": "apply",
+"p": "Troque os acordes de um trecho da música-núcleo por drop 3 com baixo na corda 6 e compare o peso do som."
+},
+{
+"t": "challenge",
+"p": "Toque o ciclo de II–V–I em Dó, Fá, Sib e Mib usando só drop 3."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "No drop 3, qual voz da tétrade fechada desce uma oitava?",
+"o": [
+"A de cima",
+"A segunda de cima",
+"A terceira de cima",
+"A de baixo"
+],
+"a": 2,
+"why": "Por isso o nome: drop 3."
+},
+{
+"q": "Qual é o grupo de cordas do drop 3 com baixo na corda 6?",
+"o": [
+"6-5-4-3",
+"6-4-3-2",
+"6-5-3-2",
+"6-4-2-1"
+],
+"a": 1,
+"why": "O baixo fica na 6, a 5 é pulada e as outras três vozes ficam em 4, 3 e 2."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"greene"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-tensoes": {
+"id": "h-tensoes",
+"ax": "H",
+"title": "V6 · Sem fundamental, tensões e alterações",
+"min": 40,
+"mods": [
+"H17"
+],
+"summary": "9, 11 e 13 por substituição; b9, #9, #11 e b13 nos dominantes.",
+"sections": [
+{
+"t": "goal",
+"text": "Pôr tensões nos voicings que você já conhece trocando notas, e saber quais tensões cabem em cada tipo de acorde."
+},
+{
+"t": "concept",
+"h": "A regra da troca",
+"p": [
+"Num voicing de quatro notas não cabe tudo. A saída é trocar: a 9 entra no lugar da fundamental, a 13 entra no lugar da 5ª. A 3ª e a 7ª ficam, porque são elas que dizem o tipo do acorde.",
+"Quando a fundamental some, o acorde continua claro se a 3ª e a 7ª estiverem lá e o baixo (ou o contexto) der a fundamental. No violão solo, toque o baixo antes e o voicing sem fundamental depois.",
+"Exemplo: C7M(9) sem fundamental é Mi, Sol, Si, Ré, que é igual a um Em7. É por isso que se diz que Em7 sobre Dó soa como C7M(9)."
+]
+},
+{
+"t": "concept",
+"h": "Quais tensões cabem em cada acorde",
+"p": [
+"7M: 9, #11 e 13. A 11 natural choca com a 3ª e é evitada.",
+"m7: 9 e 11. A 13 aparece no dórico (m6, m13).",
+"7 (dominante): 9 e 13 naturais; alteradas b9, #9, #11 e b13. As alteradas aparecem sobretudo quando o dominante vai para um acorde menor ou quando se quer mais tensão.",
+"m7(b5): 11 e b13; 9 natural só com cuidado."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "II–V–I com tensões",
+"set": [
+{
+"n": "Dm7(9)",
+"f": [
+"x",
+5,
+3,
+5,
+5,
+"x"
+]
+},
+{
+"n": "G7(13)",
+"f": [
+3,
+"x",
+3,
+4,
+5,
+"x"
+]
+},
+{
+"n": "C7M(9)",
+"f": [
+"x",
+3,
+2,
+4,
+3,
+"x"
+]
+}
+]
+}
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Dominantes alterados",
+"set": [
+{
+"n": "G7(b9)",
+"f": [
+3,
+"x",
+3,
+4,
+3,
+4
+]
+},
+{
+"n": "E7(#9)",
+"f": [
+"x",
+7,
+6,
+7,
+8,
+"x"
+]
+},
+{
+"n": "A7(b13)",
+"f": [
+5,
+"x",
+5,
+6,
+6,
+"x"
+]
+}
+]
+}
+},
+{
+"t": "compare",
+"title": "Mesmo shape, cor diferente",
+"items": [
+{
+"label": "G7(13)",
+"chords": {
+"root": 7,
+"set": [
+{
+"n": "G7(13)",
+"f": [
+3,
+"x",
+3,
+4,
+5,
+"x"
+]
+}
+]
+}
+},
+{
+"label": "G7(b13)",
+"chords": {
+"root": 7,
+"set": [
+{
+"n": "G7(b13)",
+"f": [
+3,
+"x",
+3,
+4,
+4,
+"x"
+]
+}
+]
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque os três acordes do II–V–I com tensões. Para cada corda, diga o grau. Os diagramas mostram 2 para a 9 e 6 para a 13.",
+"Toque G7(13) e mexa só a nota de cima: 13 (casa 5), b13 (casa 4). Ouça a mudança.",
+"Ache o G7(b9) sem fundamental: tire o baixo. O que sobra (Fá, Si, Ré, Láb) é um diminuto.",
+"No explorador, compare 7(9), 7(13), 7(b9) e 7(#9) com a mesma fundamental.",
+"Toque o II–V–I menor: Bm7(b5), E7(b9), Am7, com o acompanhamento."
+]
+},
+{
+"t": "tool",
+"tool": "voicings",
+"cfg": {
+"root": 7,
+"q": "7(13)",
+"dist": "drop2",
+"set": 1
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Bm7(b5) E7(b9) | Am7",
+"bpm": 70,
+"style": "balada"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você diz quais tensões cabem em cada tipo de acorde.",
+"Você troca 1 por 9 e 5 por 13 em qualquer drop 2 que já conhece.",
+"Você ouve a diferença entre 13 e b13."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você põe 11 natural num acorde maior.",
+"A 11 fica a um semitom acima da 3ª e choca. Use #11."
+],
+[
+"Você tira a 3ª para caber a tensão.",
+"Nunca tire a 3ª ou a 7ª. Tire a fundamental ou a 5ª."
+]
+]
+},
+{
+"t": "apply",
+"p": "Na música-núcleo, escolha os três acordes mais longos e troque o voicing por uma versão com tensão. Grave antes e depois."
+},
+{
+"t": "challenge",
+"p": "Toque um II–V–I em Fá maior com 9 no II, 13 no V e 9 no I, sem fundamental em nenhum."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "No voicing de quatro notas, qual nota costuma sair para a 9 entrar?",
+"o": [
+"A 3ª",
+"A 5ª",
+"A fundamental",
+"A 7ª"
+],
+"a": 2,
+"why": "A 3ª e a 7ª definem o acorde; a fundamental pode vir do baixo."
+},
+{
+"q": "Qual tensão é evitada sobre um acorde 7M?",
+"o": [
+"9",
+"11",
+"#11",
+"13"
+],
+"a": 1,
+"why": "A 11 natural fica meio tom acima da 3ª maior e choca com ela."
+},
+{
+"q": "G7(b9) sem a fundamental forma qual acorde?",
+"o": [
+"Bm7(b5)",
+"Bdim7",
+"Dm7",
+"Fm"
+],
+"a": 1,
+"why": "Si, Ré, Fá e Láb: um diminuto com sétima diminuta."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"chediak",
+"greene"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-cordas-soltas": {
+"id": "h-cordas-soltas",
+"ax": "H",
+"title": "V7 · Cordas soltas",
+"min": 30,
+"mods": [
+"H20"
+],
+"summary": "Segundas, uníssonos e pedais que só o violão faz.",
+"sections": [
+{
+"t": "goal",
+"text": "Usar cordas soltas dentro dos voicings para criar segundas, uníssonos e notas pedal."
+},
+{
+"t": "concept",
+"h": "O som de violão",
+"p": [
+"Uma corda solta soando ao lado de uma nota presa perto dela cria intervalos que seriam impossíveis só com dedos: segundas coladas, uníssonos em cordas diferentes, campainhas.",
+"As tonalidades das cordas soltas são as mais generosas: Mi, Lá, Ré, Sol, e os seus relativos. Em Mi maior, por exemplo, Si e Mi soltos cabem em quase todos os acordes.",
+"A técnica pede deixar soar: a mão esquerda arqueada, sem encostar nas cordas soltas."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Voicings com cordas soltas",
+"set": [
+{
+"n": "A7M(9)",
+"f": [
+"x",
+0,
+6,
+6,
+0,
+0
+]
+},
+{
+"n": "E(add9)",
+"f": [
+0,
+2,
+4,
+1,
+0,
+0
+]
+},
+{
+"n": "F#m7(11)",
+"f": [
+2,
+"x",
+2,
+2,
+0,
+0
+]
+},
+{
+"n": "G6/9",
+"f": [
+3,
+"x",
+2,
+2,
+3,
+0
+]
+}
+]
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque os quatro voicings devagar, arpejados, ouvindo cada corda solta soar até o fim.",
+"Para cada um, diga os graus. Onde está a segunda colada?",
+"Faça a sequência E(add9), A7M(9), F#m7(11) e volte. É uma progressão I–IV–IIm em Mi.",
+"Ache dois voicings próprios em Ré maior usando Ré e Lá soltos.",
+"Toque um pedal: a corda 1 solta soando em cima de uma sequência de quatro acordes diferentes."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Toque cada nota para ouvir",
+"set": [
+{
+"n": "A7M(9)",
+"f": [
+"x",
+0,
+6,
+6,
+0,
+0
+]
+},
+{
+"n": "E(add9)",
+"f": [
+0,
+2,
+4,
+1,
+0,
+0
+]
+}
+]
+}
+},
+{
+"t": "criteria",
+"items": [
+"As cordas soltas soam até o fim, sem abafar.",
+"Você achou dois voicings próprios em Ré."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Um dedo encosta na corda solta.",
+"Arqueie mais a mão esquerda; o dedo toca a corda só com a ponta."
+]
+]
+},
+{
+"t": "apply",
+"p": "Reescreva a introdução da música-núcleo num tom com cordas soltas e use dois desses voicings."
+},
+{
+"t": "challenge",
+"p": "Componha uma progressão de quatro acordes em Mi maior em que as cordas 1 e 2 soltas soem em todos."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "No A7M(9) com Si e Mi soltos, qual corda solta é a 9 do acorde?",
+"o": [
+"Mi (corda 1)",
+"Si (corda 2)",
+"Lá (corda 5)",
+"Nenhuma"
+],
+"a": 1,
+"why": "Si é a 9ª de Lá."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-drop24": {
+"id": "h-drop24",
+"ax": "H",
+"title": "V8 · Drop 2+4 e voicings amplos",
+"min": 35,
+"mods": [
+"H21"
+],
+"summary": "Aberturas de cinco e seis cordas para o arranjo solo.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar tétrades em drop 2+4 e montar voicings de cinco e seis cordas para arranjo solo."
+},
+{
+"t": "concept",
+"h": "Drop 2+4",
+"p": [
+"Da tétrade fechada, descem uma oitava a segunda e a quarta vozes contando de cima. O acorde fica muito aberto, com duas cordas puladas no meio: grupos 6-5-3-2 e 5-4-2-1.",
+"É o som de naipe de metais ou de cordas: amplo e equilibrado. Funciona melhor em acordes longos e finais."
+]
+},
+{
+"t": "concept",
+"h": "Voicings amplos",
+"p": [
+"Com cinco ou seis cordas, a regra é: baixo bem grave (fundamental ou outra nota escolhida), as notas-guia (3ª e 7ª) no meio e tensões e melodia em cima.",
+"Não dobre a 3ª. Dobre a fundamental ou a 5ª, ou use uma tensão no lugar."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "I–VI–II–V em drop 2+4",
+"caption": "Cordas 5-4-2-1.",
+"gen": "chords",
+"prog": "C7M Am7 Dm7 G7",
+"dist": "drop24",
+"set": 1,
+"beats": 4,
+"bpm": 60
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"No explorador, escolha drop 2+4 e aprenda C7M e G7 nos dois grupos.",
+"Toque o exemplo arpejado (p-i-m-a) e depois plaqué.",
+"Monte um C7M(9) de cinco cordas: Dó na corda 5, Si e Mi no meio, Ré em cima.",
+"Monte o acorde final de uma música sua com seis cordas, seguindo a regra baixo, guias, tensões."
+]
+},
+{
+"t": "tool",
+"tool": "voicings",
+"cfg": {
+"root": 0,
+"q": "7M",
+"dist": "drop24",
+"set": 1
+}
+},
+{
+"t": "criteria",
+"items": [
+"Dois grupos de drop 2+4 sem diagrama.",
+"Você monta um voicing de cinco cordas pela regra."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"As cordas puladas soam.",
+"Use só p-i-m-a nas cordas certas; não faça rasgueado com esses voicings."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use drop 2+4 nos acordes longos do seu arranjo solo."
+},
+{
+"t": "challenge",
+"p": "Monte voicings de seis cordas para I, IV e V em Mi maior aproveitando as cordas soltas."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Quais vozes descem uma oitava no drop 2+4?",
+"o": [
+"A 1ª e a 3ª",
+"A 2ª e a 4ª",
+"A 2ª e a 3ª",
+"Só a 4ª"
+],
+"a": 1,
+"why": "Contando de cima, a segunda e a quarta."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"greene"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-quartais": {
+"id": "h-quartais",
+"ax": "H",
+"title": "V9 · Quartais",
+"min": 30,
+"mods": [
+"H22"
+],
+"summary": "Pilhas de quartas, o voicing de So What e o planejamento modal.",
+"sections": [
+{
+"t": "goal",
+"text": "Montar voicings em quartas e movê-los dentro de um modo, como no jazz modal."
+},
+{
+"t": "concept",
+"h": "Acordes em quartas",
+"p": [
+"Em vez de empilhar terças, empilham-se quartas. O resultado não tem terça clara, então o acorde fica ambíguo: serve para vários contextos.",
+"Nas cordas 6, 5 e 4 (e 5, 4, 3) as cordas vizinhas já estão a uma quarta: uma pestana na mesma casa dá uma pilha de quartas.",
+"O voicing de So What (Miles Davis, com Bill Evans ao piano): três quartas e uma terça maior em cima. Sobre Ré menor: Mi, Lá, Ré, Sol, Si."
+]
+},
+{
+"t": "concept",
+"h": "Planejamento (planing)",
+"p": [
+"Mover a mesma pilha de quartas pela escala, nota por nota, mantendo as notas dentro do modo. Em Ré dórico, as pilhas nas cordas 6-5-4 caem em casas iguais quase sempre, mas não em todas: no Fá, a quarta Fá–Si é aumentada.",
+"O efeito é de harmonia que se move sem mudar de função: típico do jazz modal e de trilhas."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Pilhas de quartas em Ré dórico (cordas 6-5-4)",
+"caption": "Mi–Lá–Ré solto, Fá–Si–Mi, Sol–Dó–Fá e Lá–Ré–Sol.",
+"gen": "notes",
+"n": [
+[
+0,
+6,
+0,
+1,
+"p",
+"",
+false
+],
+[
+0,
+5,
+0,
+1,
+"i",
+"",
+false
+],
+[
+0,
+4,
+0,
+1,
+"m",
+"",
+false
+],
+[
+1,
+6,
+1,
+1,
+"p",
+"",
+false
+],
+[
+1,
+5,
+2,
+1,
+"i",
+"",
+false
+],
+[
+1,
+4,
+2,
+1,
+"m",
+"",
+false
+],
+[
+2,
+6,
+3,
+1,
+"p",
+"",
+false
+],
+[
+2,
+5,
+3,
+1,
+"i",
+"",
+false
+],
+[
+2,
+4,
+3,
+1,
+"m",
+"",
+false
+],
+[
+3,
+6,
+5,
+1,
+"p",
+"",
+false
+],
+[
+3,
+5,
+5,
+1,
+"i",
+"",
+false
+],
+[
+3,
+4,
+5,
+1,
+"m",
+"",
+false
+],
+[
+4,
+6,
+3,
+1,
+"p",
+"",
+false
+],
+[
+4,
+5,
+3,
+1,
+"i",
+"",
+false
+],
+[
+4,
+4,
+3,
+1,
+"m",
+"",
+false
+],
+[
+5,
+6,
+1,
+1,
+"p",
+"",
+false
+],
+[
+5,
+5,
+2,
+1,
+"i",
+"",
+false
+],
+[
+5,
+4,
+2,
+1,
+"m",
+"",
+false
+],
+[
+6,
+6,
+0,
+1,
+"p",
+"",
+false
+],
+[
+6,
+5,
+0,
+1,
+"i",
+"",
+false
+],
+[
+6,
+4,
+0,
+1,
+"m",
+"",
+false
+]
+],
+"bpm": 60
+}
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "O voicing de So What sobre Ré",
+"set": [
+{
+"n": "Ré menor: 9, 5, 1, 11, 13",
+"f": [
+"x",
+7,
+7,
+7,
+8,
+7
+]
+}
+],
+"root": 2
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque as pilhas do exemplo e diga as três notas de cada uma.",
+"Suba as pilhas de Ré dórico nas cordas 5-4-3. Atenção: a corda 3 para a 2 não é quarta, então use só 5-4-3.",
+"Toque o voicing de So What e mova-o um tom abaixo: Dó dórico.",
+"Sobre o vamp de Dm7, faça um acompanhamento só com quartais, mudando de pilha a cada dois tempos.",
+"No explorador, veja os quartais de 7sus4."
+]
+},
+{
+"t": "tool",
+"tool": "voicings",
+"cfg": {
+"root": 2,
+"q": "7sus4",
+"dist": "quartal",
+"set": 1
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7",
+"bpm": 96,
+"style": "swing"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você move as pilhas dentro do modo sem sair dele.",
+"O So What sai em duas tonalidades."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você mantém a mesma forma e sai do modo.",
+"Confira cada nota com a escala; ajuste a forma onde a quarta é aumentada."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use quartais para acompanhar um trecho modal ou um vamp da música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Componha uma introdução de oito compassos só com quartais em Mi dórico."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Por que um acorde quartal é ambíguo?",
+"o": [
+"Não tem fundamental",
+"Não tem terça clara",
+"Tem notas demais",
+"Só existe em menor"
+],
+"a": 1,
+"why": "Sem terça, o ouvido não decide se é maior ou menor."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-sobrepostas": {
+"id": "h-sobrepostas",
+"ax": "H",
+"title": "V10 · Tríades sobrepostas",
+"min": 35,
+"mods": [
+"H23"
+],
+"summary": "Uma tríade em cima de outro baixo: 9, #11, 13 e alterações em formas que você já sabe.",
+"sections": [
+{
+"t": "goal",
+"text": "Usar tríades conhecidas em cima de baixos ou notas-guia para gerar acordes com tensões."
+},
+{
+"t": "concept",
+"h": "Como funciona",
+"p": [
+"Uma tríade tocada sobre outra fundamental vira as tensões daquele acorde. Ré maior sobre Dó: Ré, Fá#, Lá são 9, #11 e 13 de Dó. O som é de Dó lídio.",
+"Sobre um dominante, com a 3ª e a 7ª no baixo: Mi maior sobre G7 dá 13, b9 e 3; Lá maior sobre G7 dá 9, #11 e 13; Mib maior sobre G7 dá b13, 1 e #9.",
+"A vantagem: você pensa em tríades simples (que já conhece em todas as inversões) e obtém acordes complexos."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Tríades sobre G7 (baixo Sol e Fá)",
+"set": [
+{
+"n": "G7(b9,13) · Mi/G7",
+"f": [
+3,
+"x",
+3,
+1,
+0,
+0
+]
+},
+{
+"n": "G7(9,#11,13) · Lá/G7",
+"f": [
+3,
+"x",
+3,
+2,
+2,
+0
+]
+},
+{
+"n": "G7(#9,b13) · Mib/G7",
+"f": [
+3,
+"x",
+3,
+3,
+4,
+3
+]
+}
+],
+"root": 7
+}
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Ré maior sobre Dó",
+"set": [
+{
+"n": "C6(9,#11) · Ré/Dó",
+"f": [
+"x",
+3,
+"x",
+2,
+3,
+2
+]
+}
+],
+"root": 0
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque os três dominantes do quadro e resolva cada um em C7M. Qual tensão resolve em qual nota?",
+"Ré/Dó: arpeje e ouça a cor lídia.",
+"Pegue as tríades de Mi, Lá e Mib nas três inversões nas cordas 3-2-1 e toque-as sobre o baixo Sol solto (ou gravado).",
+"Faça um II–V–I em Dó em que o V é sempre uma tríade sobreposta diferente."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 | G7 | C7M",
+"bpm": 66,
+"style": "balada"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Três tríades sobre G7 e você sabe as tensões de cada uma.",
+"Você resolve as tensões por grau conjunto."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O acorde soa como outra coisa.",
+"Sem a 3ª e a 7ª do acorde de baixo, a tríade de cima manda. Mantenha Fá e Si (ou o baixo) soando."
+]
+]
+},
+{
+"t": "apply",
+"p": "Troque o dominante mais importante da música-núcleo por uma tríade sobreposta."
+},
+{
+"t": "challenge",
+"p": "Para cada tríade maior de Dó a Si, descubra que tensões ela forma sobre um G7."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Lá maior sobre G7 dá quais tensões?",
+"o": [
+"b9, 3, 13",
+"9, #11, 13",
+"b13, 1, #9",
+"11, 13, 9"
+],
+"a": 1,
+"why": "Lá é 9, Dó# é #11 e Mi é 13 de Sol."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-clusters": {
+"id": "h-clusters",
+"ax": "H",
+"title": "V11 · Clusters",
+"min": 25,
+"mods": [
+"H24"
+],
+"summary": "Segundas apertadas com cordas soltas: o som do violão instrumental brasileiro.",
+"sections": [
+{
+"t": "goal",
+"text": "Montar acordes com segundas coladas, usando cordas soltas para chegar onde os dedos não chegam."
+},
+{
+"t": "concept",
+"h": "Cluster",
+"p": [
+"Cluster é um acorde com notas vizinhas, a um tom ou semitom de distância. No piano é fácil; no violão, as cordas soltas ajudam: uma nota presa ao lado de uma solta pode estar a um tom.",
+"Ouça como o som fica brilhante e com batimento, como sinos. É muito usado no violão brasileiro instrumental e no pop moderno."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Clusters com cordas soltas",
+"set": [
+{
+"n": "Cadd9",
+"f": [
+"x",
+3,
+2,
+0,
+3,
+0
+]
+},
+{
+"n": "Dsus2",
+"f": [
+"x",
+"x",
+0,
+2,
+3,
+0
+]
+},
+{
+"n": "A7M(9)",
+"f": [
+"x",
+0,
+6,
+6,
+0,
+0
+]
+},
+{
+"n": "G6/9",
+"f": [
+3,
+"x",
+2,
+2,
+3,
+0
+]
+}
+]
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque cada cluster arpejado e ache a segunda colada em cada um.",
+"Toque plaqué com p-i-m-a e ouça o batimento.",
+"Monte um cluster novo em Mi: ponha uma nota presa colada numa corda solta. Por exemplo, Fá# na corda 2 (casa 7) contra o Mi solto da corda 1, ou Ré# na corda 2 (casa 4) contra o mesmo Mi.",
+"Faça uma progressão de quatro acordes em Ré só com clusters."
+]
+},
+{
+"t": "criteria",
+"items": [
+"Você acha a segunda em qualquer cluster.",
+"As soltas soam até o fim."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O cluster soa como erro.",
+"Ponha a segunda nas vozes de dentro, não no baixo, e toque mais suave."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use um cluster no acorde final de um arranjo."
+},
+{
+"t": "challenge",
+"p": "Componha quatro compassos em que todo acorde tem pelo menos uma segunda."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "No Cadd9 (x32030), quais notas formam a segunda?",
+"o": [
+"Dó e Ré",
+"Ré e Mi",
+"Mi e Sol",
+"Sol e Dó"
+],
+"a": 1,
+"why": "Ré na corda 2 (casa 3) e Mi na corda 1 solta."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-rearm": {
+"id": "h-rearm",
+"ax": "H",
+"title": "Rearmonização: sete ferramentas",
+"min": 40,
+"mods": [
+"H25"
+],
+"summary": "Como trocar os acordes de uma melodia mantendo-a reconhecível.",
+"sections": [
+{
+"t": "goal",
+"text": "Rearmonizar uma melodia conhecida com ferramentas concretas, sabendo por que cada troca funciona."
+},
+{
+"t": "concept",
+"h": "As ferramentas",
+"p": [
+"1. Substituição diatônica: acordes que dividem notas trocam de lugar. I com IIIm7 ou VIm7; IV com IIm7.",
+"2. Dominante secundária: qualquer acorde pode ser preparado pelo seu V7. Antes de Dm7, A7.",
+"3. II–V antes do alvo: em vez de só o V7, IIm7 V7. Antes de Dm7: Em7(b5) A7.",
+"4. SubV: troca o V7 pelo dominante a um trítono. Em vez de G7, Db7. A 3ª e a 7ª são as mesmas, trocadas.",
+"5. Diminuto de passagem: entre dois acordes um tom distantes, o diminuto do meio. C7M, C#dim7, Dm7.",
+"6. Empréstimo modal: acordes do tom homônimo menor. Fm6 em lugar de F7M, Bb7 antes de C.",
+"7. Pedal e aproximação cromática: o baixo fica parado ou os acordes deslizam por semitom até o alvo."
+]
+},
+{
+"t": "concept",
+"h": "A regra de ouro",
+"p": [
+"A nota da melodia precisa caber no acorde novo, como nota do acorde ou tensão disponível. Confira cada troca contra a melodia antes de tocar."
+]
+},
+{
+"t": "compare",
+"title": "Mesma melodia, duas harmonias",
+"items": [
+{
+"label": "Original",
+"ex": {
+"gen": "chords",
+"prog": "C7M Am7 Dm7 G7",
+"dist": "drop2",
+"set": 1,
+"beats": 4,
+"bpm": 66
+}
+},
+{
+"label": "Rearmonizada: diminuto e subV",
+"ex": {
+"gen": "chords",
+"prog": "C7M C#dim7 Dm7 Db7",
+"dist": "drop2",
+"set": 1,
+"beats": 4,
+"bpm": 66
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha uma melodia de 8 compassos que você saiba cantar. Escreva a harmonia original com os graus.",
+"Aplique uma ferramenta por vez: escreva a versão 1 (substituição diatônica), a 2 (dominantes secundárias), a 3 (subV), e assim por diante.",
+"Confira cada acorde novo contra a nota da melodia naquele tempo.",
+"Toque as versões no acompanhamento e grave as duas que mais gostar.",
+"Escreva a versão final misturando no máximo três ferramentas."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "C7M C#dim7 | Dm7 Db7 | C7M",
+"bpm": 70,
+"style": "bossa"
+}
+},
+{
+"t": "field",
+"id": "rearm-versoes",
+"label": "Melodia escolhida e as versões que você criou"
+},
+{
+"t": "criteria",
+"items": [
+"Cada acorde novo cabe na melodia.",
+"Você explica por que cada troca funciona.",
+"A melodia continua reconhecível."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A rearmonização esconde a melodia.",
+"Use menos trocas; deixe os compassos de cadência mais próximos do original."
+],
+[
+"O subV choca com a melodia.",
+"O subV tem #11 e b9 do dominante original. Se a melodia tiver a 5ª ou a 9ª naturais, escolha outra ferramenta."
+]
+]
+},
+{
+"t": "apply",
+"p": "Rearmonize oito compassos da música-núcleo e grave voz ou melodia com a harmonia nova."
+},
+{
+"t": "challenge",
+"p": "Rearmonize a mesma melodia de três jeitos: um só com diatônicos, um com dominantes e um com cromatismo."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "O subV de G7 é:",
+"o": [
+"C#7",
+"Db7",
+"D7",
+"Ab7"
+],
+"a": 1,
+"why": "Um trítono acima de Sol: Réb. Db7 tem Fá e Dó♭ (Si), as mesmas notas-guia de G7."
+},
+{
+"q": "Que diminuto passa entre C7M e Dm7?",
+"o": [
+"Bdim7",
+"C#dim7",
+"D#dim7",
+"Ebdim7"
+],
+"a": 1,
+"why": "O diminuto meio tom abaixo do alvo, que funciona como A7(b9) sem fundamental."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"chediak"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-mov-interno": {
+"id": "h-mov-interno",
+"ax": "H",
+"title": "V12 · Movimento interno",
+"min": 30,
+"mods": [
+"H26"
+],
+"summary": "Uma voz anda enquanto as outras ficam: o acorde ganha vida.",
+"sections": [
+{
+"t": "goal",
+"text": "Fazer uma voz interna se mover por graus dentro de um acorde parado, e usar baixo em movimento contrário à melodia."
+},
+{
+"t": "concept",
+"h": "O clichê de linha",
+"p": [
+"Num acorde que dura muitos compassos, uma voz desce ou sobe por semitom: Am, Am(7M), Am7, Am6. O acorde é o mesmo, mas a linha de dentro conta uma história.",
+"No violão, essa voz costuma ficar na corda 4 ou 3, entre o baixo e a melodia."
+]
+},
+{
+"t": "concept",
+"h": "Movimento contrário",
+"p": [
+"Quando a melodia sobe, o baixo desce, e vice-versa. É o jeito mais simples de deixar um arranjo solo com cara de duas pessoas tocando."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Lá menor com a linha na corda 4",
+"caption": "Lá, Sol#, Sol, Fá# na corda 4, o resto parado.",
+"gen": "arp",
+"seq": [
+{
+"f": [
+"x",
+0,
+7,
+5,
+5,
+5
+]
+},
+{
+"f": [
+"x",
+0,
+6,
+5,
+5,
+5
+]
+},
+{
+"f": [
+"x",
+0,
+5,
+5,
+5,
+5
+]
+},
+{
+"f": [
+"x",
+0,
+4,
+5,
+5,
+5
+]
+}
+],
+"pat": "p i m a m i",
+"map": {
+"p": 5,
+"i": 4,
+"m": 3,
+"a": 2
+},
+"reps": 1,
+"dur": 0.5,
+"bpm": 72
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque o exemplo devagar e ouça só a voz da corda 4.",
+"Faça a mesma linha em Ré menor (corda 4, a partir da casa 12 ou no grupo 5-4-3).",
+"Num acorde maior, faça a linha subir: C, C(#5), C6, C7.",
+"Escreva quatro compassos em que o baixo desce por graus e a melodia sobe."
+]
+},
+{
+"t": "criteria",
+"items": [
+"Você ouve e controla a voz interna separada do resto.",
+"O movimento contrário aparece no seu arranjo."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A voz interna some.",
+"Toque-a com um pouco mais de força que as outras, com o i."
+]
+]
+},
+{
+"t": "apply",
+"p": "No arranjo solo, ache um acorde longo e dê a ele uma linha interna."
+},
+{
+"t": "challenge",
+"p": "Harmonize uma melodia de quatro notas com baixo em movimento contrário em cada nota."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Na sequência Am, Am(7M), Am7, Am6, qual nota é a 6ª?",
+"o": [
+"Fá",
+"Fá#",
+"Sol",
+"Mi"
+],
+"a": 1,
+"why": "Fá# é a 6ª maior de Lá. Am6 tem Lá, Dó, Mi, Fá#."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-arranjo": {
+"id": "h-arranjo",
+"ax": "H",
+"title": "Harmonia no arranjo solo",
+"min": 35,
+"mods": [
+"H26"
+],
+"summary": "Juntar tudo da trilha de voicings num arranjo de verdade.",
+"sections": [
+{
+"t": "goal",
+"text": "Escolher voicings para cada compasso de um arranjo solo pela melodia, pelo baixo e pela condução, usando toda a trilha V1 a V12."
+},
+{
+"t": "concept",
+"h": "Três perguntas por compasso",
+"p": [
+"Qual é a nota da melodia? Ela precisa estar em cima, na corda mais aguda do voicing.",
+"Qual é o baixo? Fundamental, inversão ou pedal, escolhido para andar bem até o próximo compasso.",
+"O que cabe no meio? Notas-guia (3ª e 7ª) primeiro, depois tensões se sobrar dedo e corda."
+]
+},
+{
+"t": "concept",
+"h": "Textura",
+"p": [
+"Nem todo compasso precisa de acorde cheio. Alterne: melodia sozinha, melodia com baixo, melodia com notas-guia, acorde completo nos pontos de chegada."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha 16 compassos de uma melodia que você queira arranjar.",
+"Escreva a melodia e a harmonia. Marque as notas de melodia de cada tempo forte.",
+"Para cada tempo forte, escolha o voicing com a melodia em cima. Use o explorador para achar opções.",
+"Defina a textura de cada frase: onde fica leve, onde fica cheio.",
+"Grave o arranjo inteiro e marque os compassos que ainda soam presos."
+]
+},
+{
+"t": "tool",
+"tool": "voicings",
+"cfg": {
+"root": 0,
+"q": "7M",
+"dist": "drop2",
+"set": 0
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Arranjo solo"
+}
+},
+{
+"t": "field",
+"id": "arranjo-plano",
+"label": "Plano do arranjo: compasso, melodia, voicing escolhido"
+},
+{
+"t": "criteria",
+"items": [
+"A melodia está sempre em cima e se ouve.",
+"As vozes andam por graus entre os acordes.",
+"Há variação de textura."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A melodia afoga no acorde.",
+"Toque a corda de cima com mais força (a) e as outras mais leves."
+],
+[
+"Todo compasso tem o mesmo peso.",
+"Planeje onde é o ponto alto e guarde os voicings mais cheios para ele."
+]
+]
+},
+{
+"t": "apply",
+"p": "Este é o arranjo do projeto autoral. Volte a ele a cada ciclo da Fase 4."
+},
+{
+"t": "challenge",
+"p": "Faça um segundo arranjo da mesma melodia com outra tonalidade e outra textura."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Num arranjo solo, onde a melodia deve ficar?",
+"o": [
+"No baixo",
+"Na voz de cima",
+"No meio",
+"Tanto faz"
+],
+"a": 1,
+"why": "Em cima ela soa mais e o ouvido a segue naturalmente."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-samba": {
+"id": "r-samba",
+"ax": "R",
+"title": "Samba: polegar, células e baixarias",
+"min": 35,
+"mods": [
+"R30"
+],
+"summary": "O surdo no polegar, as semicolcheias nos dedos e as linhas de baixo que ligam os acordes.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar samba em 2/4 com polegar firme marcando o surdo, dedos em semicolcheias com acentos, e começar a criar baixarias."
+},
+{
+"t": "concept",
+"h": "O polegar é o surdo",
+"p": [
+"O samba é escrito em 2/4. O polegar toca nos dois tempos, como os surdos: o primeiro tempo mais leve, o segundo mais forte. Esse peso no 2 é o que faz o samba balançar.",
+"O polegar alterna fundamental e quinta (ou outra nota do acorde) e não para nunca, como um metrônomo com peso."
+]
+},
+{
+"t": "concept",
+"h": "Os dedos são o tamborim e o cavaquinho",
+"p": [
+"Por cima do polegar, os dedos (i-m-a juntos, em pinça) tocam nas semicolcheias. Não existe uma única levada certa: cada violonista tem a sua, tirada do tamborim, do pandeiro e do cavaquinho.",
+"Começamos por uma célula de estudo, com todos os ataques dos dedos fora dos tempos (na segunda e na quarta semicolcheia de cada tempo). Ela não é a levada tradicional; serve para separar a mão e dar o balanço. Depois você tira levadas reais de gravações e escreve na grade."
+]
+},
+{
+"t": "concept",
+"h": "Baixaria",
+"p": [
+"Linha de baixo que liga um acorde ao seguinte, típica do violão de sete cordas no samba e no choro. Na prática: no último tempo antes da troca, o polegar sai da fundamental e caminha por graus (escala ou cromatismo) até a fundamental do acorde novo."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Célula de estudo: Am7 e D7 em 2/4",
+"caption": "Polegar nos tempos (o 2 mais forte), dedos nas semicolcheias fora do tempo.",
+"gen": "notes",
+"n": [
+[
+0,
+6,
+5,
+1,
+"p",
+"",
+false
+],
+[
+1,
+5,
+7,
+1,
+"p",
+"",
+false
+],
+[
+2,
+5,
+5,
+1,
+"p",
+"",
+false
+],
+[
+3,
+6,
+5,
+1,
+"p",
+"",
+false
+],
+[
+0.25,
+4,
+5,
+0.25,
+"i",
+"",
+false
+],
+[
+0.25,
+3,
+5,
+0.25,
+"m",
+"",
+false
+],
+[
+0.25,
+2,
+5,
+0.25,
+"a",
+"",
+false
+],
+[
+0.75,
+4,
+5,
+0.25,
+"i",
+"",
+false
+],
+[
+0.75,
+3,
+5,
+0.25,
+"m",
+"",
+false
+],
+[
+0.75,
+2,
+5,
+0.25,
+"a",
+"",
+false
+],
+[
+1.25,
+4,
+5,
+0.25,
+"i",
+"",
+false
+],
+[
+1.25,
+3,
+5,
+0.25,
+"m",
+"",
+false
+],
+[
+1.25,
+2,
+5,
+0.25,
+"a",
+"",
+false
+],
+[
+1.75,
+4,
+5,
+0.25,
+"i",
+"",
+false
+],
+[
+1.75,
+3,
+5,
+0.25,
+"m",
+"",
+false
+],
+[
+1.75,
+2,
+5,
+0.25,
+"a",
+"",
+false
+],
+[
+2.25,
+4,
+4,
+0.25,
+"i",
+"",
+false
+],
+[
+2.25,
+3,
+5,
+0.25,
+"m",
+"",
+false
+],
+[
+2.25,
+2,
+7,
+0.25,
+"a",
+"",
+false
+],
+[
+2.75,
+4,
+4,
+0.25,
+"i",
+"",
+false
+],
+[
+2.75,
+3,
+5,
+0.25,
+"m",
+"",
+false
+],
+[
+2.75,
+2,
+7,
+0.25,
+"a",
+"",
+false
+],
+[
+3.25,
+4,
+4,
+0.25,
+"i",
+"",
+false
+],
+[
+3.25,
+3,
+5,
+0.25,
+"m",
+"",
+false
+],
+[
+3.25,
+2,
+7,
+0.25,
+"a",
+"",
+false
+],
+[
+3.75,
+4,
+4,
+0.25,
+"i",
+"",
+false
+],
+[
+3.75,
+3,
+5,
+0.25,
+"m",
+"",
+false
+],
+[
+3.75,
+2,
+7,
+0.25,
+"a",
+"",
+false
+]
+],
+"bpm": 70,
+"beatsPerBar": 2
+}
+},
+{
+"t": "tool",
+"tool": "groove",
+"cfg": {
+"sixteenth": true,
+"save": "samba-estudo",
+"prog": "Am7 D7",
+"bpm": 76,
+"rows": {
+"bass": [
+0,
+4,
+8,
+12
+],
+"chord": [
+1,
+3,
+5,
+7,
+9,
+11,
+13,
+15
+],
+"acc": [
+4,
+12
+]
+},
+"caption": "Grade em semicolcheias: tire ou ponha ataques dos dedos e crie a sua célula."
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Só polegar: Am7 e D7, fundamental no 1 e quinta no 2, com o 2 mais forte. Metrônomo a 60, dois minutos.",
+"Toque a célula de estudo do exemplo a 60. Depois suba de 4 em 4 até 80.",
+"Na grade, tire dois ataques dos dedos e acentue outros dois. Salve a sua versão.",
+"Ouça um samba de sua escolha (Paulinho da Viola, Cartola ou outro) e tente escrever na grade o que o violão faz num compasso.",
+"Baixaria: na troca de Am7 para D7, toque no 2º tempo do Am7 as notas Lá, Si, Dó# (semicolcheias) chegando ao Ré.",
+"Toque 16 compassos de samba com uma baixaria a cada quatro compassos."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 60,
+"sub": 4,
+"beats": 2,
+"mode": "normal"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O polegar não falha nem acelera durante os 16 compassos.",
+"O 2º tempo soa mais pesado que o 1º.",
+"Você tem uma célula própria salva e uma tirada de gravação."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O polegar segue os dedos e sai do lugar.",
+"Treine só o polegar com o metrônomo e depois ponha um ataque dos dedos de cada vez."
+],
+[
+"Tudo soa com o mesmo peso.",
+"Exagere o 2 no início. Depois equilibre."
+],
+[
+"A baixaria atrasa a chegada.",
+"A nota de chegada cai exatamente no 1 do compasso novo. Conte a baixaria de trás para a frente."
+]
+]
+},
+{
+"t": "apply",
+"p": "Se a música-núcleo permitir, toque um trecho em samba. Se não, escolha um samba curto como música de apoio do ciclo."
+},
+{
+"t": "challenge",
+"p": "Toque um samba conhecido de cor com três baixarias diferentes nas mesmas trocas."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Em que tempo do samba o surdo (e o polegar) pesa mais?",
+"o": [
+"No 1",
+"No 2",
+"Nos dois igual",
+"No contratempo"
+],
+"a": 1,
+"why": "O surdo de primeira marca o 2; é esse peso que dá o balanço."
+},
+{
+"q": "O que é uma baixaria?",
+"o": [
+"Um acorde mais grave",
+"Uma linha de baixo que liga dois acordes",
+"Uma levada lenta",
+"Um tipo de pestana"
+],
+"a": 1,
+"why": "É a linha melódica do baixo entre as trocas, típica do sete cordas."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"pereira"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-rnb": {
+"id": "r-rnb",
+"ax": "R",
+"title": "R&B e neo-soul: semicolcheias, ghost notes e pocket",
+"min": 35,
+"mods": [
+"R32"
+],
+"summary": "Groove de semicolcheia com notas abafadas e o tempo levemente atrás.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar acompanhamento de R&B e neo-soul com subdivisão de semicolcheia, ghost notes e controle do pocket."
+},
+{
+"t": "concept",
+"h": "Semicolcheia sempre ligada",
+"p": [
+"No R&B a mão direita pensa em semicolcheias o tempo todo, mesmo quando não toca. Os ataques caem em lugares sincopados, e as pausas entre eles têm o mesmo peso.",
+"O swing de semicolcheia: a segunda e a quarta semicolcheia de cada tempo chegam um pouco atrasadas. Não é tercina; é um meio-termo. O acompanhamento neo-soul do app tem esse swing."
+]
+},
+{
+"t": "concept",
+"h": "Ghost notes e abafados",
+"p": [
+"Ghost note é um ataque abafado: a mão esquerda alivia a pressão sem tirar os dedos, e a direita toca. Sai um estalo sem nota, que preenche o groove.",
+"No violão de nylon, o abafado também pode vir da palma da mão direita perto do cavalete."
+]
+},
+{
+"t": "concept",
+"h": "Pocket",
+"p": [
+"Tocar levemente atrás do tempo, relaxado, sem atrasar de verdade. Treine com o metrônomo só no 2 e no 4 e sinta a nota cair no fundo do clique."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Comping de neo-soul: Dm7(9) e G7(13)",
+"caption": "Ataques sincopados; nos espaços, ghost notes (não escritas aqui).",
+"gen": "notes",
+"n": [
+[
+0,
+5,
+5,
+0.75,
+"p",
+"",
+false
+],
+[
+0,
+4,
+3,
+0.75,
+"i",
+"",
+false
+],
+[
+0,
+3,
+5,
+0.75,
+"m",
+"",
+false
+],
+[
+0,
+2,
+5,
+0.75,
+"a",
+"",
+false
+],
+[
+0.75,
+5,
+5,
+1.75,
+"p",
+"",
+false
+],
+[
+0.75,
+4,
+3,
+1.75,
+"i",
+"",
+false
+],
+[
+0.75,
+3,
+5,
+1.75,
+"m",
+"",
+false
+],
+[
+0.75,
+2,
+5,
+1.75,
+"a",
+"",
+false
+],
+[
+2.5,
+5,
+5,
+0.75,
+"p",
+"",
+false
+],
+[
+2.5,
+4,
+3,
+0.75,
+"i",
+"",
+false
+],
+[
+2.5,
+3,
+5,
+0.75,
+"m",
+"",
+false
+],
+[
+2.5,
+2,
+5,
+0.75,
+"a",
+"",
+false
+],
+[
+3.25,
+5,
+5,
+1,
+"p",
+"",
+false
+],
+[
+3.25,
+4,
+3,
+1,
+"i",
+"",
+false
+],
+[
+3.25,
+3,
+5,
+1,
+"m",
+"",
+false
+],
+[
+3.25,
+2,
+5,
+1,
+"a",
+"",
+false
+],
+[
+4,
+6,
+3,
+0.75,
+"p",
+"",
+false
+],
+[
+4,
+4,
+3,
+0.75,
+"i",
+"",
+false
+],
+[
+4,
+3,
+4,
+0.75,
+"m",
+"",
+false
+],
+[
+4,
+2,
+5,
+0.75,
+"a",
+"",
+false
+],
+[
+4.75,
+6,
+3,
+1.75,
+"p",
+"",
+false
+],
+[
+4.75,
+4,
+3,
+1.75,
+"i",
+"",
+false
+],
+[
+4.75,
+3,
+4,
+1.75,
+"m",
+"",
+false
+],
+[
+4.75,
+2,
+5,
+1.75,
+"a",
+"",
+false
+],
+[
+6.5,
+6,
+3,
+0.75,
+"p",
+"",
+false
+],
+[
+6.5,
+4,
+3,
+0.75,
+"i",
+"",
+false
+],
+[
+6.5,
+3,
+4,
+0.75,
+"m",
+"",
+false
+],
+[
+6.5,
+2,
+5,
+0.75,
+"a",
+"",
+false
+],
+[
+7.25,
+6,
+3,
+1,
+"p",
+"",
+false
+],
+[
+7.25,
+4,
+3,
+1,
+"i",
+"",
+false
+],
+[
+7.25,
+3,
+4,
+1,
+"m",
+"",
+false
+],
+[
+7.25,
+2,
+5,
+1,
+"a",
+"",
+false
+]
+],
+"bpm": 76
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Metrônomo em semicolcheias a 60. Toque o comping do exemplo e conte 1 e & a em voz alta.",
+"Preencha os espaços com ghost notes: mão esquerda aliviada, mão direita continua.",
+"Mude o metrônomo para só 2 e 4 e toque o mesmo groove por 2 minutos.",
+"Ligue o acompanhamento neo-soul e varie os ataques sem perder o lugar dos acentos.",
+"Tire de ouvido o comping de um trecho de uma música de referência sua (D'Angelo, Erykah Badu, H.E.R. ou outra) e escreva os ataques."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 60,
+"sub": 4,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7(9) | G7(13)",
+"bpm": 78,
+"style": "neo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O groove não acelera nos espaços.",
+"As ghost notes são mais baixas que as notas e não soam afinadas.",
+"Com o metrônomo no 2 e 4 você continua no lugar."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você corre nos espaços vazios.",
+"Conte as semicolcheias em voz alta, ou faça ghost notes em todos os espaços no começo."
+],
+[
+"As ghost notes soam como nota.",
+"A mão esquerda alivia mais: o dedo encosta sem apertar."
+]
+]
+},
+{
+"t": "apply",
+"p": "Toque a música-núcleo de R&B com esse comping no verso e um mais denso no refrão."
+},
+{
+"t": "challenge",
+"p": "Crie três células de comping diferentes para o mesmo II–V e alterne a cada quatro compassos."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "O que é uma ghost note?",
+"o": [
+"Uma nota muito aguda",
+"Um ataque abafado sem altura definida",
+"Uma nota ligada",
+"Uma nota fora do tom"
+],
+"a": 1,
+"why": "É percussão dentro do acorde: preenche o groove sem soar como nota."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"ireal"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-pop": {
+"id": "r-pop",
+"ax": "R",
+"title": "Pop, indie e lo-fi no fingerstyle",
+"min": 30,
+"mods": [
+"R33"
+],
+"summary": "Polegar alternado, pinças e o balanço solto da semicolcheia.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar acompanhamento fingerstyle de pop, indie e lo-fi com polegar alternado e dedos sincopados."
+},
+{
+"t": "concept",
+"h": "Polegar alternado (Travis picking)",
+"p": [
+"O polegar alterna entre duas cordas graves em semínimas, sem parar, e os dedos tocam as cordas agudas no contratempo ou junto com o polegar (pinça).",
+"É a base de muita música folk, pop e indie no violão. O desafio é a independência: o polegar é automático e os dedos são livres."
+]
+},
+{
+"t": "concept",
+"h": "Lo-fi",
+"p": [
+"Acordes de 7M e 9 tocados com pouco ataque, swing de semicolcheia e um pouco atrás do tempo. O timbre é escuro: toque mais perto do braço e com a polpa."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Polegar alternado: C e Am",
+"caption": "Polegar nas cordas 5 e 4, dedos i e m nas cordas 3 e 2.",
+"gen": "notes",
+"n": [
+[
+0,
+5,
+3,
+1,
+"p",
+"",
+false
+],
+[
+0,
+2,
+1,
+0.5,
+"m",
+"",
+false
+],
+[
+0.5,
+3,
+0,
+0.5,
+"i",
+"",
+false
+],
+[
+1,
+4,
+2,
+1,
+"p",
+"",
+false
+],
+[
+1.5,
+2,
+1,
+0.5,
+"m",
+"",
+false
+],
+[
+2,
+5,
+3,
+1,
+"p",
+"",
+false
+],
+[
+2.5,
+3,
+0,
+0.5,
+"i",
+"",
+false
+],
+[
+3,
+4,
+2,
+1,
+"p",
+"",
+false
+],
+[
+3.5,
+2,
+1,
+0.5,
+"m",
+"",
+false
+],
+[
+4,
+5,
+0,
+1,
+"p",
+"",
+false
+],
+[
+4,
+2,
+1,
+0.5,
+"m",
+"",
+false
+],
+[
+4.5,
+3,
+2,
+0.5,
+"i",
+"",
+false
+],
+[
+5,
+4,
+2,
+1,
+"p",
+"",
+false
+],
+[
+5.5,
+2,
+1,
+0.5,
+"m",
+"",
+false
+],
+[
+6,
+5,
+0,
+1,
+"p",
+"",
+false
+],
+[
+6.5,
+3,
+2,
+0.5,
+"i",
+"",
+false
+],
+[
+7,
+4,
+2,
+1,
+"p",
+"",
+false
+],
+[
+7.5,
+2,
+1,
+0.5,
+"m",
+"",
+false
+]
+],
+"bpm": 84
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Só polegar alternando cordas 5 e 4 em Dó, 2 minutos, metrônomo a 70.",
+"Toque o exemplo. Depois troque a ordem dos dedos: m antes de i.",
+"Leve o padrão para G (polegar nas cordas 6 e 4) e para Em.",
+"Lo-fi: C7M(9) e Am7(9) arpejados com swing de semicolcheia a 75, mais perto do braço.",
+"Escolha uma música indie ou pop de referência e tire a levada de violão do verso."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 2,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "C7M | Am7 | Dm7 | G7",
+"bpm": 75,
+"style": "neo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O polegar continua igual enquanto os dedos mudam.",
+"Você toca o padrão em três acordes sem parar."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O polegar para quando os dedos entram.",
+"Toque o polegar com o metrônomo e conte os tempos; ponha um ataque dos dedos por vez."
+]
+]
+},
+{
+"t": "apply",
+"p": "Faça uma versão fingerstyle de uma música pop da sua lista com polegar alternado."
+},
+{
+"t": "challenge",
+"p": "Toque o polegar alternado com uma melodia nas cordas 1 e 2 por cima."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "No polegar alternado, o polegar toca em que figura?",
+"o": [
+"Colcheias sincopadas",
+"Semínimas constantes",
+"Tercinas",
+"Só no 1"
+],
+"a": 1,
+"why": "Semínimas constantes, como um baixo; os dedos é que fazem a síncope."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-partido": {
+"id": "r-partido",
+"ax": "R",
+"title": "Partido-alto e samba-jazz",
+"min": 35,
+"mods": [
+"R34"
+],
+"summary": "Células de dois compassos e o samba com harmonia de jazz.",
+"sections": [
+{
+"t": "goal",
+"text": "Entender a lógica das células de partido-alto e tirar, de gravações, duas levadas para usar no violão."
+},
+{
+"t": "concept",
+"h": "A lógica do partido-alto",
+"p": [
+"O partido-alto é tocado em células de dois compassos de 2/4, em semicolcheias, com ataques assimétricos: o primeiro compasso pergunta e o segundo responde.",
+"No violão, o polegar segue firme nos tempos (com o peso no 2, como no samba) e os dedos, em pinça, desenham a célula por cima. A célula muda de músico para músico e de gravação para gravação."
+]
+},
+{
+"t": "concept",
+"h": "Samba-jazz",
+"p": [
+"Nos anos 1960, músicos brasileiros levaram a harmonia do jazz (tétrades, tensões, II–V) para o samba, em andamentos rápidos e com a bateria tocando com vassouras e baquetas. No violão, isso pede voicings drop 2 e drop 3 com levada de samba."
+]
+},
+{
+"t": "concept",
+"h": "Por que você vai tirar a célula",
+"p": [
+"Aqui não há uma célula escrita para copiar: o objetivo é você ouvir, contar e escrever a célula na grade. Esse é o mesmo trabalho que os violonistas fazem com o pandeiro e o tamborim, e é o que vai fazer o partido-alto soar seu."
+]
+},
+{
+"t": "steps",
+"h": "Método de transcrição de levada",
+"items": [
+"Escolha uma gravação de partido-alto ou samba-jazz de que você goste. Isole 4 segundos em que o violão ou o cavaquinho esteja claro.",
+"Ache o pulso e o 2 do surdo. Conte em voz alta: 1 e & a, 2 e & a.",
+"Bata na perna os ataques que você ouve, por cima da contagem, até repetir igual três vezes.",
+"Marque esses ataques na grade abaixo, em dois compassos. Toque junto com a gravação e corrija.",
+"Passe para o violão: polegar nos tempos, dedos na célula, sobre Am7 e D7.",
+"Repita com uma segunda gravação e compare as duas células."
+]
+},
+{
+"t": "tool",
+"tool": "groove",
+"cfg": {
+"sixteenth": true,
+"save": "partido-1",
+"prog": "Am7 D7",
+"bpm": 72,
+"rows": {
+"bass": [
+0,
+4,
+8,
+12
+],
+"chord": [],
+"acc": []
+},
+"caption": "Grade em semicolcheias: escreva a célula que você tirou."
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Am7 D7 | Gm7 C7 | F7M",
+"bpm": 96,
+"style": "bossa"
+}
+},
+{
+"t": "field",
+"id": "partido-celulas",
+"label": "Gravações usadas e as células que você tirou"
+},
+{
+"t": "criteria",
+"items": [
+"Duas células tiradas de gravação, salvas na grade.",
+"O polegar continua firme enquanto os dedos fazem a célula.",
+"Você toca a célula em andamento de gravação."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A célula vira um amontoado de ataques.",
+"Escreva só o que ouve com certeza. Uma célula com quatro ataques certos vale mais que uma com dez duvidosos."
+],
+[
+"Você perde o 1 depois de alguns compassos.",
+"Acentue o 2 com o polegar: ele é a âncora."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use uma das células num trecho da música-núcleo, mesmo que ela não seja samba: as células funcionam como variação rítmica."
+},
+{
+"t": "challenge",
+"p": "Toque um II–V–I em samba-jazz a 110 com drop 2 e a sua célula."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Em quantos compassos de 2/4 costuma girar a célula de partido-alto?",
+"o": [
+"Um",
+"Dois",
+"Quatro",
+"Oito"
+],
+"a": 1,
+"why": "Dois compassos: pergunta e resposta."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"pereira"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-sincope": {
+"id": "r-sincope",
+"ax": "R",
+"title": "Síncopes e antecipações",
+"min": 30,
+"mods": [
+"R35"
+],
+"summary": "Quando o acorde chega antes do tempo.",
+"sections": [
+{
+"t": "goal",
+"text": "Antecipar trocas de acorde em meio tempo e decidir quando antecipar a partir da melodia e da letra."
+},
+{
+"t": "concept",
+"h": "Antecipação",
+"p": [
+"O acorde do próximo compasso é atacado um pouco antes, na última colcheia (ou semicolcheia) do compasso anterior, e fica soando por cima da barra.",
+"Na música brasileira e no pop isso é a regra: a melodia antecipa, e o acompanhamento antecipa junto. Tocar a troca sempre em cima do 1 deixa tudo quadrado."
+]
+},
+{
+"t": "concept",
+"h": "Como decidir",
+"p": [
+"Ouça a melodia: se a sílaba ou a nota importante chega antes do 1, o acorde vai junto. Se a melodia espera, o acorde espera.",
+"Um bom teste é cantar a melodia e tocar só o acorde no lugar onde a sílaba forte cai."
+]
+},
+{
+"t": "compare",
+"title": "No tempo e antecipado",
+"items": [
+{
+"label": "Troca em cima do 1",
+"ex": {
+"gen": "notes",
+"bpm": 80,
+"n": [
+[
+0,
+5,
+3,
+1.5,
+"p",
+"",
+false
+],
+[
+0,
+4,
+5,
+1.5,
+"i",
+"",
+false
+],
+[
+0,
+3,
+4,
+1.5,
+"m",
+"",
+false
+],
+[
+0,
+2,
+5,
+1.5,
+"a",
+"",
+false
+],
+[
+1.5,
+5,
+3,
+1,
+"p",
+"",
+false
+],
+[
+1.5,
+4,
+5,
+1,
+"i",
+"",
+false
+],
+[
+1.5,
+3,
+4,
+1,
+"m",
+"",
+false
+],
+[
+1.5,
+2,
+5,
+1,
+"a",
+"",
+false
+],
+[
+4,
+6,
+5,
+1.5,
+"p",
+"",
+false
+],
+[
+4,
+4,
+5,
+1.5,
+"i",
+"",
+false
+],
+[
+4,
+3,
+5,
+1.5,
+"m",
+"",
+false
+],
+[
+4,
+2,
+5,
+1.5,
+"a",
+"",
+false
+],
+[
+5.5,
+6,
+5,
+1,
+"p",
+"",
+false
+],
+[
+5.5,
+4,
+5,
+1,
+"i",
+"",
+false
+],
+[
+5.5,
+3,
+5,
+1,
+"m",
+"",
+false
+],
+[
+5.5,
+2,
+5,
+1,
+"a",
+"",
+false
+]
+]
+}
+},
+{
+"label": "Troca antecipada em meio tempo",
+"ex": {
+"gen": "notes",
+"bpm": 80,
+"n": [
+[
+0,
+5,
+3,
+1.5,
+"p",
+"",
+false
+],
+[
+0,
+4,
+5,
+1.5,
+"i",
+"",
+false
+],
+[
+0,
+3,
+4,
+1.5,
+"m",
+"",
+false
+],
+[
+0,
+2,
+5,
+1.5,
+"a",
+"",
+false
+],
+[
+1.5,
+5,
+3,
+1,
+"p",
+"",
+false
+],
+[
+1.5,
+4,
+5,
+1,
+"i",
+"",
+false
+],
+[
+1.5,
+3,
+4,
+1,
+"m",
+"",
+false
+],
+[
+1.5,
+2,
+5,
+1,
+"a",
+"",
+false
+],
+[
+3.5,
+6,
+5,
+2.0,
+"p",
+"",
+false
+],
+[
+3.5,
+4,
+5,
+2.0,
+"i",
+"",
+false
+],
+[
+3.5,
+3,
+5,
+2.0,
+"m",
+"",
+false
+],
+[
+3.5,
+2,
+5,
+2.0,
+"a",
+"",
+false
+],
+[
+5.5,
+6,
+5,
+1,
+"p",
+"",
+false
+],
+[
+5.5,
+4,
+5,
+1,
+"i",
+"",
+false
+],
+[
+5.5,
+3,
+5,
+1,
+"m",
+"",
+false
+],
+[
+5.5,
+2,
+5,
+1,
+"a",
+"",
+false
+]
+]
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque as duas versões do exemplo, alternando a cada quatro compassos, com metrônomo a 70.",
+"Pegue a harmonia da música-núcleo e marque, cantando, onde a melodia antecipa.",
+"Toque a música só com acordes nos lugares marcados.",
+"Faça a mesma coisa numa bossa conhecida."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 2,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você antecipa sem acelerar o compasso seguinte.",
+"Você sabe dizer por que antecipou em cada lugar."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Depois de antecipar, você chega cedo em tudo.",
+"O 1 seguinte continua no lugar: conte em voz alta."
+]
+]
+},
+{
+"t": "apply",
+"p": "Marque as antecipações da música-núcleo na partitura de harmonia."
+},
+{
+"t": "challenge",
+"p": "Toque um blues de 12 compassos antecipando todas as trocas em uma semicolcheia."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Numa antecipação de colcheia, o acorde novo cai onde?",
+"o": [
+"No 1 do compasso novo",
+"No último & do compasso anterior",
+"No 2 do compasso novo",
+"No 4 do compasso anterior"
+],
+"a": 1,
+"why": "Meio tempo antes da barra, no último contratempo."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-desloc": {
+"id": "r-desloc",
+"ax": "R",
+"title": "Deslocamentos e polirritmia",
+"min": 35,
+"mods": [
+"R36"
+],
+"summary": "Acentos deslocados, 3 contra 2 e 3 contra 4.",
+"sections": [
+{
+"t": "goal",
+"text": "Deslocar um motivo rítmico dentro do compasso e sustentar agrupamentos de 3 sobre um pulso de 4."
+},
+{
+"t": "concept",
+"h": "Deslocamento",
+"p": [
+"O mesmo motivo começa uma colcheia (ou semicolcheia) depois. As notas são as mesmas; a sensação muda completamente, porque os acentos caem em outros lugares do compasso."
+]
+},
+{
+"t": "concept",
+"h": "3 contra 4 e 3 contra 2",
+"p": [
+"Agrupe semicolcheias de três em três num compasso de 4/4: o acento cai em lugares diferentes a cada tempo e o ciclo só fecha depois de três tempos (doze semicolcheias).",
+"3 contra 2: três notas iguais no espaço de duas. A tercina de semínima sobre dois tempos é o exemplo mais comum, e a base de muita música africana e brasileira."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Arpejo em grupos de 3 sobre 4/4",
+"caption": "p-i-m em semicolcheias sobre Lá menor: o polegar cai num lugar diferente a cada tempo.",
+"gen": "arp",
+"seq": [
+{
+"f": [
+"x",
+0,
+2,
+2,
+1,
+0
+]
+}
+],
+"pat": "p i m",
+"map": {
+"p": 5,
+"i": 3,
+"m": 2
+},
+"dur": 0.25,
+"reps": 16,
+"bpm": 66
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque o exemplo com o metrônomo em semínimas a 60. Conte os tempos em voz alta, não os grupos.",
+"Bata 3 contra 2: mão direita na perna três vezes, mão esquerda duas, no mesmo espaço.",
+"Escolha um motivo de quatro notas e toque-o começando no 1, depois no & do 1, depois no e do 1.",
+"Sobre um vamp, improvise com grupos de 3 colcheias por dois compassos e volte ao normal.",
+"Leve um deslocamento para a levada da música-núcleo."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 60,
+"sub": 4,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Am7 | D7",
+"bpm": 80,
+"style": "neo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O pulso não muda enquanto você agrupa de 3.",
+"Você sabe em que tempo está em qualquer momento do agrupamento."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você muda o pulso junto com o agrupamento.",
+"Bata o pé no tempo e não pare; o pé manda."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ponha um compasso de 3 contra 4 numa virada da música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Toque 8 compassos de arpejo em grupos de 5 semicolcheias sobre 4/4."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Agrupando semicolcheias de 3 em 3 em 4/4, depois de quantos tempos o ciclo fecha?",
+"o": [
+"2",
+"3",
+"4",
+"6"
+],
+"a": 1,
+"why": "Doze semicolcheias: 4 grupos de 3 = 3 tempos."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-baiao": {
+"id": "r-baiao",
+"ax": "R",
+"title": "Baião, ijexá e comping de jazz",
+"min": 35,
+"mods": [
+"R37"
+],
+"summary": "Três linguagens novas: o Nordeste, o terreiro e o swing.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar a base do baião, aprender o ijexá de ouvido e acompanhar jazz com comping de swing."
+},
+{
+"t": "concept",
+"h": "Baião",
+"p": [
+"Em 2/4. A figura de baixo mais conhecida é colcheia pontuada, semicolcheia e semínima, como a zabumba. Por cima, os dedos tocam no contratempo.",
+"Muitas variações dividem o compasso em 3 + 3 + 2 semicolcheias. Ouça Luiz Gonzaga para o modelo."
+]
+},
+{
+"t": "concept",
+"h": "Ijexá",
+"p": [
+"Ritmo dos afoxés da Bahia, ligado ao candomblé, que entrou na MPB com força nos anos 1970. A melhor fonte é a gravação: Filhos de Gandhi (Gilberto Gil) e É d'Oxum (Gerônimo) são boas referências.",
+"No violão, o trabalho é o mesmo do partido-alto: ouvir o agogô e o atabaque, escrever a célula na grade e levar para o polegar e os dedos."
+]
+},
+{
+"t": "concept",
+"h": "Comping de swing",
+"p": [
+"No jazz, o violão acompanha de duas maneiras: quatro tempos curtos e iguais com shells (à moda de Freddie Green) ou ataques sincopados. O ritmo de Charleston (no 1 e no & do 2) é a célula de comping mais comum."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Baixo de baião em Mi e Lá",
+"caption": "Colcheia pontuada, semicolcheia, semínima.",
+"gen": "notes",
+"n": [
+[
+0,
+6,
+0,
+0.75,
+"p",
+"",
+false
+],
+[
+0.75,
+5,
+2,
+0.25,
+"p",
+"",
+false
+],
+[
+1,
+4,
+2,
+1,
+"p",
+"",
+false
+],
+[
+2,
+6,
+0,
+0.75,
+"p",
+"",
+false
+],
+[
+2.75,
+5,
+2,
+0.25,
+"p",
+"",
+false
+],
+[
+3,
+4,
+2,
+1,
+"p",
+"",
+false
+],
+[
+4,
+5,
+0,
+0.75,
+"p",
+"",
+false
+],
+[
+4.75,
+4,
+2,
+0.25,
+"p",
+"",
+false
+],
+[
+5,
+3,
+2,
+1,
+"p",
+"",
+false
+],
+[
+6,
+5,
+0,
+0.75,
+"p",
+"",
+false
+],
+[
+6.75,
+4,
+2,
+0.25,
+"p",
+"",
+false
+],
+[
+7,
+3,
+2,
+1,
+"p",
+"",
+false
+]
+],
+"bpm": 90,
+"beatsPerBar": 2
+}
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Charleston com shells: G7 e C7M",
+"caption": "Ataques no 1 e no & do 2.",
+"gen": "notes",
+"n": [
+[
+0,
+6,
+3,
+1.5,
+"p",
+"",
+false
+],
+[
+0,
+4,
+3,
+1.5,
+"i",
+"",
+false
+],
+[
+0,
+3,
+4,
+1.5,
+"m",
+"",
+false
+],
+[
+1.5,
+6,
+3,
+1,
+"p",
+"",
+false
+],
+[
+1.5,
+4,
+3,
+1,
+"i",
+"",
+false
+],
+[
+1.5,
+3,
+4,
+1,
+"m",
+"",
+false
+],
+[
+4,
+5,
+3,
+1.5,
+"p",
+"",
+false
+],
+[
+4,
+4,
+2,
+1.5,
+"i",
+"",
+false
+],
+[
+4,
+3,
+4,
+1.5,
+"m",
+"",
+false
+],
+[
+5.5,
+5,
+3,
+1,
+"p",
+"",
+false
+],
+[
+5.5,
+4,
+2,
+1,
+"i",
+"",
+false
+],
+[
+5.5,
+3,
+4,
+1,
+"m",
+"",
+false
+]
+],
+"bpm": 110
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Baião: só o baixo do exemplo, a 80. Depois ponha os dedos nos contratempos.",
+"Ijexá: siga o método do partido-alto com uma das gravações sugeridas e salve a célula na grade.",
+"Comping: shells nos quatro tempos, curtos, sobre o acompanhamento swing.",
+"Comping: Charleston sobre o mesmo acompanhamento. Depois misture as duas."
+]
+},
+{
+"t": "tool",
+"tool": "groove",
+"cfg": {
+"sixteenth": true,
+"save": "ijexa-1",
+"prog": "C7M F7M",
+"bpm": 84,
+"rows": {
+"bass": [
+0,
+4,
+8,
+12
+],
+"chord": [],
+"acc": []
+},
+"caption": "Escreva aqui a célula de ijexá que você tirou."
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 G7 | C7M A7 | Dm7 G7 | C7M",
+"bpm": 120,
+"style": "swing"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O baixo do baião sai sem pensar a 90.",
+"Você tem uma célula de ijexá tirada de gravação.",
+"O comping de swing fica no tempo a 120."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"No baião a semicolcheia vira colcheia.",
+"Conte 1 e & a: a semicolcheia cai no a do 1."
+],
+[
+"No comping de quatro tempos, os acordes soam longos.",
+"Solte a pressão da mão esquerda logo depois de cada ataque."
+]
+]
+},
+{
+"t": "apply",
+"p": "Escolha uma das três linguagens e leve para um trecho da música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Toque um baião de 16 compassos com uma melodia simples por cima."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual é o ritmo de comping chamado Charleston?",
+"o": [
+"Ataques no 1 e no 3",
+"Ataques no 1 e no & do 2",
+"Quatro tempos iguais",
+"Só no 2 e no 4"
+],
+"a": 1,
+"why": "Semínima pontuada e colcheia: o segundo ataque cai no & do 2."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"pereira"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-percussivo": {
+"id": "r-percussivo",
+"ax": "R",
+"title": "Recursos percussivos",
+"min": 25,
+"mods": [
+"R38"
+],
+"summary": "Tapa, golpe no tampo e abafados para o violão solo virar banda.",
+"sections": [
+{
+"t": "goal",
+"text": "Incorporar tapas, golpes no tampo e abafados ao acompanhamento sem perder o som do violão."
+},
+{
+"t": "concept",
+"h": "Os recursos",
+"p": [
+"Golpe no tampo: a ponta dos dedos ou a lateral do polegar bate no tampo perto do cavalete ou da boca, como caixa no 2 e no 4.",
+"Tapa: o polegar (ou a palma) bate nas cordas graves, que estalam contra os trastes. Funciona como bumbo.",
+"Abafado: a lateral da mão direita encosta nas cordas perto do cavalete e o polegar toca: som curto e grave.",
+"Cuidado com o tampo: bata com a polpa e com pouca força. O som vem da precisão, não da força."
+]
+},
+{
+"t": "tip",
+"p": "O app não imita o som de tampo. Use o gravador para se ouvir: é a melhor maneira de calibrar o volume de cada recurso."
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Metrônomo no 2 e 4 a 70. Golpe no tampo junto com cada clique.",
+"Polegar no baixo nos tempos 1 e 3, golpe no 2 e 4: uma bateria básica.",
+"Acrescente um acorde no & do 2.",
+"Experimente o abafado na levada de pop da aula anterior.",
+"Grave 1 minuto e equilibre os volumes."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 2,
+"beats": 4,
+"mode": "24"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Recursos percussivos"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O golpe soa como caixa e não como pancada.",
+"O acorde depois do golpe soa limpo."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você machuca a unha ou o dedo.",
+"Bata com a polpa e deixe a mão solta."
+],
+[
+"O golpe abafa o acorde.",
+"Tire a mão do tampo logo depois do golpe."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ponha percussão num trecho da música-núcleo onde o violão está sozinho."
+},
+{
+"t": "challenge",
+"p": "Toque 16 compassos de levada com baixo, golpe e acorde, sem parar."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Onde costuma cair o golpe no tampo numa levada pop?",
+"o": [
+"No 1 e no 3",
+"No 2 e no 4",
+"Em todas as colcheias",
+"Só no 1"
+],
+"a": 1,
+"why": "Faz o papel da caixa da bateria."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"r-autoral": {
+"id": "r-autoral",
+"ax": "R",
+"title": "Levadas autorais",
+"min": 30,
+"mods": [
+"R39"
+],
+"summary": "Juntar células de referência numa levada que soa sua.",
+"sections": [
+{
+"t": "goal",
+"text": "Criar uma levada própria a partir de duas referências e usá-la dentro de um arranjo solo."
+},
+{
+"t": "concept",
+"h": "Como nasce uma levada",
+"p": [
+"Quase nenhuma levada é inventada do zero: ela mistura células conhecidas. Uma mão vem de um gênero, a outra de outro; um acento muda de lugar; um ataque some.",
+"Exemplo de processo: o polegar do baião, os dedos do ijexá e um golpe de tampo no 4."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha duas levadas que você já tirou e salvou (samba, partido, ijexá, bossa, R&B).",
+"Na grade, combine o baixo de uma com os acordes da outra.",
+"Mude um acento de lugar e tire um ataque. Toque e ouça.",
+"Salve a versão que soar melhor com um nome próprio.",
+"Toque a levada numa música do projeto autoral e grave."
+]
+},
+{
+"t": "tool",
+"tool": "groove",
+"cfg": {
+"save": "autoral",
+"prog": "Am7 D7",
+"bpm": 84
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Levada autoral"
+}
+},
+{
+"t": "field",
+"id": "levada-autoral",
+"label": "Ingredientes da sua levada e onde ela vai ser usada"
+},
+{
+"t": "criteria",
+"items": [
+"A levada tem nome, está salva e você a toca sem a grade.",
+"Ela funciona com melodia por cima."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A levada fica carregada.",
+"Tire ataques até sobrar só o essencial; depois ponha de volta um por vez."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use a levada no arranjo principal do projeto autoral."
+},
+{
+"t": "challenge",
+"p": "Crie uma segunda levada autoral em compasso diferente (3/4 ou 6/8)."
+},
+{
+"t": "layers"
+}
+]
+},
+"r-autoral-2": {
+"id": "r-autoral-2",
+"ax": "R",
+"title": "Groove no arranjo solo",
+"min": 30,
+"mods": [
+"R39"
+],
+"summary": "Baixo, harmonia, melodia e percussão ao mesmo tempo.",
+"sections": [
+{
+"t": "goal",
+"text": "Manter o groove vivo enquanto a melodia é tocada por cima, no arranjo solo."
+},
+{
+"t": "concept",
+"h": "A hierarquia",
+"p": [
+"No arranjo solo, a melodia manda, o baixo segura o pulso e a harmonia preenche o que sobra. Quando a melodia está ocupada, a levada simplifica; quando ela respira, a levada aparece.",
+"Pense em três camadas e decida, frase por frase, qual delas fica em primeiro plano."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Pegue 8 compassos do seu arranjo e toque só melodia e baixo, no tempo.",
+"Acrescente a levada só nos espaços da melodia.",
+"Acrescente um recurso percussivo nos finais de frase.",
+"Grave e ouça como se fosse de outra pessoa: o groove continua quando a melodia está tocando?"
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 2,
+"beats": 4,
+"mode": "24"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Groove no arranjo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O pulso não oscila entre as partes com e sem melodia.",
+"A melodia continua em primeiro plano."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O baixo some quando a melodia fica difícil.",
+"Estude o trecho só com melodia e baixo até ficar automático."
+]
+]
+},
+{
+"t": "apply",
+"p": "Aplique a todo o arranjo do projeto autoral."
+},
+{
+"t": "challenge",
+"p": "Toque o arranjo com metrônomo só no 4 (um clique por compasso)."
+},
+{
+"t": "layers"
+}
+]
+},
+"i-arpejos": {
+"id": "i-arpejos",
+"ax": "I",
+"title": "Arpejos sobre II–V–I",
+"min": 35,
+"mods": [
+"I43"
+],
+"summary": "Tocar o acorde em linha e ligar os arpejos pela nota mais próxima.",
+"sections": [
+{
+"t": "goal",
+"text": "Improvisar com arpejos sobre um II–V–I, ligando cada arpejo ao seguinte pela nota mais próxima e resolvendo 7ª em 3ª."
+},
+{
+"t": "concept",
+"h": "A ideia",
+"p": [
+"Sobre cada acorde, as notas do arpejo são os alvos mais seguros. Tocadas em linha, elas desenham a harmonia: quem ouve sabe que acorde está soando sem precisar do acompanhamento.",
+"O segredo é a ligação. Quando o acorde muda, vá para a nota do acorde novo mais próxima da última nota que você tocou. A ligação mais forte é a 7ª de um acorde descendo meio tom para a 3ª do próximo (Fá de G7 indo para Mi de C7M)."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Dm7, G7, C7M na posição V",
+"caption": "O G7 termina em Fá (7ª), que desce para Mi (3ª de C7M).",
+"gen": "notes",
+"n": [
+[
+0.0,
+5,
+5,
+0.5,
+"i",
+"1",
+false
+],
+[
+0.5,
+5,
+8,
+0.5,
+"m",
+"4",
+false
+],
+[
+1.0,
+4,
+7,
+0.5,
+"i",
+"3",
+false
+],
+[
+1.5,
+3,
+5,
+0.5,
+"m",
+"1",
+false
+],
+[
+2.0,
+3,
+7,
+0.5,
+"i",
+"3",
+false
+],
+[
+2.5,
+2,
+6,
+0.5,
+"m",
+"2",
+false
+],
+[
+3.0,
+1,
+5,
+0.5,
+"i",
+"1",
+false
+],
+[
+3.5,
+1,
+8,
+0.5,
+"m",
+"4",
+false
+],
+[
+4.0,
+1,
+7,
+0.5,
+"i",
+"3",
+false
+],
+[
+4.5,
+2,
+8,
+0.5,
+"m",
+"4",
+false
+],
+[
+5.0,
+2,
+6,
+0.5,
+"i",
+"2",
+false
+],
+[
+5.5,
+3,
+7,
+0.5,
+"m",
+"3",
+false
+],
+[
+6.0,
+3,
+4,
+0.5,
+"i",
+"1",
+false
+],
+[
+6.5,
+3,
+7,
+0.5,
+"m",
+"3",
+false
+],
+[
+7.0,
+2,
+8,
+0.5,
+"i",
+"4",
+false
+],
+[
+7.5,
+2,
+6,
+0.5,
+"m",
+"2",
+false
+],
+[
+8.0,
+2,
+5,
+0.5,
+"i",
+"1",
+false
+],
+[
+8.5,
+2,
+8,
+0.5,
+"m",
+"4",
+false
+],
+[
+9.0,
+1,
+7,
+0.5,
+"i",
+"3",
+false
+],
+[
+9.5,
+1,
+8,
+0.5,
+"m",
+"4",
+false
+],
+[
+10.0,
+1,
+7,
+0.5,
+"i",
+"3",
+false
+],
+[
+10.5,
+2,
+8,
+0.5,
+"m",
+"4",
+false
+],
+[
+11.0,
+2,
+5,
+0.5,
+"i",
+"1",
+false
+],
+[
+11.5,
+3,
+5,
+1,
+"m",
+"1",
+false
+]
+],
+"bpm": 80,
+"labels": "notes"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque o exemplo devagar e diga o grau de cada nota em relação ao acorde do momento.",
+"Com o acompanhamento, toque só arpejos, um por compasso, subindo e descendo.",
+"Agora comece cada arpejo pela nota mais próxima da anterior, e não pela fundamental.",
+"Faça a resolução 7ª → 3ª em todas as trocas: Dó de Dm7 para Si de G7, Fá de G7 para Mi de C7M.",
+"Improvise 3 minutos misturando arpejos e escala, mas chegando sempre numa nota de arpejo no 1 de cada compasso."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 | G7 | C7M | C7M",
+"bpm": 80,
+"style": "swing"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Toda troca de acorde é marcada por uma nota de arpejo.",
+"Você resolve 7ª em 3ª sem pensar em quatro tonalidades."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você recomeça cada arpejo pela fundamental.",
+"Proíba a fundamental no 1 de cada compasso por uma semana."
+],
+[
+"As linhas soam como exercício.",
+"Varie o ritmo: comece no & do 1, faça pausas, repita notas."
+]
+]
+},
+{
+"t": "apply",
+"p": "Improvise sobre a harmonia da música-núcleo usando arpejos nas trocas mais importantes."
+},
+{
+"t": "challenge",
+"p": "Faça o II–V–I em Dó, Fá, Sib e Mib sem sair da posição V."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual é a resolução mais forte entre G7 e C7M?",
+"o": [
+"Sol para Dó",
+"Ré para Mi",
+"Fá para Mi",
+"Si para Dó"
+],
+"a": 2,
+"why": "A 7ª do dominante desce meio tom para a 3ª da tônica."
+},
+{
+"q": "Quais notas formam o Dm7?",
+"o": [
+"Ré Fá Lá Dó",
+"Ré Fá# Lá Dó",
+"Ré Fá Lá Dó#",
+"Ré Fá Láb Dó"
+],
+"a": 0,
+"why": "Fundamental, terça menor, quinta justa e sétima menor."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"faria"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"i-modos": {
+"id": "i-modos",
+"ax": "I",
+"title": "Modos da maior em contexto",
+"min": 35,
+"mods": [
+"I44"
+],
+"summary": "Dórico, mixolídio, lídio e frígio pela nota característica.",
+"sections": [
+{
+"t": "goal",
+"text": "Reconhecer e usar os modos dórico, mixolídio, lídio e frígio pela nota que dá cor a cada um."
+},
+{
+"t": "concept",
+"h": "Modo é cor sobre um acorde",
+"p": [
+"Os modos têm as mesmas notas da escala maior, começando em outro grau. O que importa na prática não é o desenho, é a nota que diferencia cada modo do maior ou do menor comum.",
+"Dórico: menor com 6ª maior (Lá dórico tem Fá#). Mixolídio: maior com 7ª menor (Sol mixolídio tem Fá). Lídio: maior com 4ª aumentada (Fá lídio tem Si). Frígio: menor com 2ª menor (Mi frígio tem Fá)."
+]
+},
+{
+"t": "concept",
+"h": "Como usar",
+"p": [
+"Sobre um vamp de dois acordes, ponha a nota característica em lugar de destaque: tempo forte, nota longa, fim de frase. Se ela não aparecer, o modo não aparece.",
+"Vamps típicos: dórico em Am7–D7; mixolídio em G7–F; frígio em Em–F; lídio em F7M–G/F."
+]
+},
+{
+"t": "compare",
+"title": "Lá dórico e Lá menor natural",
+"items": [
+{
+"label": "Dórico: 6ª maior (Fá#)",
+"ex": {
+"gen": "scale",
+"root": 9,
+"scale": "dórico",
+"region": "pos:4-8",
+"fromRoot": true,
+"bpm": 72,
+"dir": "up"
+}
+},
+{
+"label": "Menor natural: 6ª menor (Fá)",
+"ex": {
+"gen": "scale",
+"root": 9,
+"scale": "menor natural",
+"region": "pos:4-8",
+"fromRoot": true,
+"bpm": 72,
+"dir": "up"
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Dórico: sobre Am7–D7, improvise 2 minutos e ponha o Fá# em todas as frases.",
+"Mixolídio: sobre G7–F, mesma coisa com o Fá natural.",
+"Frígio: sobre Em–F, com o Fá.",
+"Grave um minuto de cada e ouça se a cor aparece.",
+"Diga em voz alta, para cada modo, a nota característica em Dó: Ré dórico (Si), Sol mixolídio (Fá), Fá lídio (Si), Mi frígio (Fá)."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Am7 | D7",
+"bpm": 84,
+"style": "neo"
+}
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "G7 | F",
+"bpm": 92,
+"style": "balada"
+}
+},
+{
+"t": "tool",
+"tool": "fretboard",
+"cfg": {
+"root": 9,
+"scale": "dórico",
+"labels": "degrees",
+"explorer": true
+}
+},
+{
+"t": "criteria",
+"items": [
+"A nota característica aparece em tempo forte em cada frase.",
+"Você ouve a diferença entre dórico e menor natural."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você toca o desenho do modo e soa como a escala maior.",
+"Comece e termine as frases na fundamental do modo e destaque a nota característica."
+]
+]
+},
+{
+"t": "apply",
+"p": "Descubra o modo de um trecho da música-núcleo e improvise nele."
+},
+{
+"t": "challenge",
+"p": "Improvise sobre um vamp lídio (F7M e G/F) por 2 minutos sem tocar Si bemol."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual é a nota característica do dórico em relação ao menor natural?",
+"o": [
+"2ª menor",
+"6ª maior",
+"7ª maior",
+"4ª aumentada"
+],
+"a": 1,
+"why": "O dórico é menor com 6ª maior."
+},
+{
+"q": "Sol mixolídio tem quais notas?",
+"o": [
+"Sol Lá Si Dó Ré Mi Fá",
+"Sol Lá Si Dó Ré Mi Fá#",
+"Sol Lá Sib Dó Ré Mi Fá",
+"Sol Lá Si Dó# Ré Mi Fá#"
+],
+"a": 0,
+"why": "As notas de Dó maior a partir de Sol: Fá natural é a 7ª menor."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"faria"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"i-harmonica": {
+"id": "i-harmonica",
+"ax": "I",
+"title": "Menor harmônica sobre o V7",
+"min": 30,
+"mods": [
+"I45"
+],
+"summary": "O dominante indo para o acorde menor.",
+"sections": [
+{
+"t": "goal",
+"text": "Usar a menor harmônica do tom sobre o dominante que resolve em menor, mirando a b9 e a 3ª."
+},
+{
+"t": "concept",
+"h": "Por que a harmônica",
+"p": [
+"Em Lá menor, o V é E7. A escala de Lá menor natural tem Sol, e não Sol#: não serve para E7. A menor harmônica (Lá Si Dó Ré Mi Fá Sol#) resolve isso.",
+"Começando de Mi, ela soa como Mi frígio dominante: Mi Fá Sol# Lá Si Dó Ré. Sobre E7 isso dá 1, b9, 3, 4, 5, b13, b7. A b9 (Fá) e a b13 (Dó) dão o som tenso do dominante menor."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "E7(b9) resolvendo em Am",
+"caption": "Sobe pela harmônica e resolve no Lá.",
+"gen": "notes",
+"n": [
+[
+0.0,
+2,
+5,
+0.5,
+"i",
+"",
+false
+],
+[
+0.5,
+2,
+6,
+0.5,
+"m",
+"",
+false
+],
+[
+1.0,
+1,
+4,
+0.5,
+"i",
+"",
+false
+],
+[
+1.5,
+1,
+5,
+0.5,
+"m",
+"",
+false
+],
+[
+2.0,
+1,
+7,
+0.5,
+"i",
+"",
+false
+],
+[
+2.5,
+1,
+8,
+0.5,
+"m",
+"",
+false
+],
+[
+3.0,
+1,
+7,
+0.5,
+"i",
+"",
+false
+],
+[
+3.5,
+1,
+4,
+0.5,
+"m",
+"",
+false
+],
+[
+4,
+1,
+5,
+2,
+"i",
+"",
+false
+],
+[
+6,
+2,
+5,
+1,
+"m",
+"",
+false
+],
+[
+7,
+3,
+5,
+1,
+"i",
+"",
+false
+]
+],
+"bpm": 76,
+"labels": "notes"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque Lá menor harmônica nas casas 4 a 8 (aula de escalas simétricas) começando e terminando em Mi.",
+"Sobre o acompanhamento, toque só no E7: frases que terminam em Sol# ou Fá, resolvendo no Am.",
+"Faça a resolução Fá → Mi e Sol# → Lá em todas as voltas.",
+"Improvise 3 minutos alternando menor natural (sobre Am) e harmônica (sobre E7)."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Bm7(b5) E7(b9) | Am7 | Bm7(b5) E7(b9) | Am7",
+"bpm": 80,
+"style": "balada"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O Sol# aparece sobre o E7 e o Sol natural sobre o Am.",
+"Suas frases resolvem por semitom no Am."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você toca harmônica também sobre o Am e o Sol# soa estranho.",
+"Sobre Am7 o som pede Sol natural. Troque a escala junto com o acorde."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ache um II–V menor na música-núcleo ou numa bossa e aplique."
+},
+{
+"t": "challenge",
+"p": "Toque a mesma frase em Ré menor (A7 para Dm) e Mi menor (B7 para Em)."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Sobre E7 indo para Am, qual nota da menor harmônica é a b9?",
+"o": [
+"Fá",
+"Sol#",
+"Dó",
+"Ré"
+],
+"a": 0,
+"why": "Fá está meio tom acima de Mi."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"i-cromatico": {
+"id": "i-cromatico",
+"ax": "I",
+"title": "Aproximações cromáticas",
+"min": 30,
+"mods": [
+"I46"
+],
+"summary": "Enclosures e notas de passagem: como chegar no alvo.",
+"sections": [
+{
+"t": "goal",
+"text": "Chegar nas notas-alvo por aproximações cromáticas e enclosures, mantendo o alvo no tempo forte."
+},
+{
+"t": "concept",
+"h": "Três ferramentas",
+"p": [
+"Aproximação cromática: a nota meio tom abaixo (ou acima) chega no alvo. Ré# para Mi.",
+"Enclosure: o alvo é cercado. Nota de cima da escala, nota cromática de baixo, alvo. Fá, Ré#, Mi.",
+"Nota de passagem: um cromatismo entre duas notas da escala para que o alvo caia no tempo forte."
+]
+},
+{
+"t": "concept",
+"h": "A regra",
+"p": [
+"A nota cromática fica no tempo fraco; o alvo cai no tempo forte. É isso que faz o cromatismo soar intencional e não errado."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "G7 com enclosure em Mi (3ª de C7M)",
+"caption": "Fá e Ré# cercam o Mi, que cai no 1 do C7M.",
+"gen": "notes",
+"n": [
+[
+0,
+1,
+7,
+0.5,
+"i",
+"",
+false
+],
+[
+0.5,
+2,
+8,
+0.5,
+"m",
+"",
+false
+],
+[
+1,
+2,
+6,
+0.5,
+"i",
+"",
+false
+],
+[
+1.5,
+3,
+7,
+0.5,
+"m",
+"",
+false
+],
+[
+2,
+3,
+4,
+0.5,
+"i",
+"",
+false
+],
+[
+2.5,
+3,
+7,
+0.5,
+"m",
+"",
+false
+],
+[
+3,
+2,
+6,
+0.5,
+"i",
+"",
+false
+],
+[
+3.5,
+2,
+4,
+0.5,
+"m",
+"",
+false
+],
+[
+4,
+2,
+5,
+2,
+"i",
+"",
+false
+],
+[
+6,
+3,
+5,
+2,
+"m",
+"",
+false
+]
+],
+"bpm": 80,
+"labels": "notes"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha a 3ª de cada acorde do II–V–I como alvo e chegue nela por meio tom abaixo.",
+"Agora por enclosure: nota de cima, cromática de baixo, alvo.",
+"Improvise 2 minutos com uma enclosure por compasso.",
+"Transcreva uma enclosure de um solo de que você goste e toque em três tons."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 | G7 | C7M | A7",
+"bpm": 90,
+"style": "swing"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Os alvos caem no tempo forte.",
+"As cromáticas soam de passagem."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O cromatismo cai no tempo forte e soa errado.",
+"Conte: a cromática vai no & e o alvo no tempo."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ponha duas enclosures no solo da música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Faça uma linha de 4 compassos de colcheias em que todo tempo forte é nota do acorde."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Numa enclosure de Mi, quais notas cercam o alvo?",
+"o": [
+"Ré e Fá#",
+"Fá e Ré#",
+"Mi e Fá",
+"Dó e Sol"
+],
+"a": 1,
+"why": "Nota de cima (Fá, da escala) e cromática de baixo (Ré#)."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"faria"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"i-melodica": {
+"id": "i-melodica",
+"ax": "I",
+"title": "Menor melódica: lídio b7 e alterado",
+"min": 40,
+"mods": [
+"I48"
+],
+"summary": "As duas cores do dominante moderno.",
+"sections": [
+{
+"t": "goal",
+"text": "Usar o lídio b7 e o alterado sobre dominantes, sabendo de que menor melódica cada um sai."
+},
+{
+"t": "concept",
+"h": "Dois modos, uma escala",
+"p": [
+"Lídio b7 é o 4º modo da menor melódica: sobre G7, a escala de Ré menor melódica (Sol Lá Si Dó# Ré Mi Fá). Dá 9, #11 e 13: dominante que não resolve, aberto. Use em G7(#11) e em dominantes que não vão para o I.",
+"Alterado é o 7º modo: sobre G7, Láb menor melódica (Sol Láb Sib Si Réb Mib Fá). Tem todas as alterações: b9, #9, #11 (b5) e b13. Use quando o dominante resolve, sobretudo em menor.",
+"Atalho: alterado = menor melódica meio tom acima da fundamental. Lídio b7 = menor melódica uma quinta acima."
+]
+},
+{
+"t": "compare",
+"title": "Sol lídio b7 e Sol alterado",
+"items": [
+{
+"label": "Lídio b7",
+"ex": {
+"gen": "scale",
+"root": 7,
+"scale": "lídio b7",
+"region": "pos:2-6",
+"fromRoot": true,
+"bpm": 72,
+"dir": "up"
+}
+},
+{
+"label": "Alterado",
+"ex": {
+"gen": "scale",
+"root": 7,
+"scale": "alterada",
+"region": "pos:2-6",
+"fromRoot": true,
+"bpm": 72,
+"dir": "up"
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque Sol lídio b7 e Sol alterado nas casas 2 a 6 dizendo os graus.",
+"Sobre G7 indo para C7M, toque o alterado só no G7 e resolva na 3ª ou na 9ª de C7M.",
+"Sobre um vamp de D7 parado, use Ré lídio b7 (Lá menor melódica).",
+"Escreva duas frases curtas no alterado e leve para três tons."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 | G7 | C7M | C7M",
+"bpm": 84,
+"style": "swing"
+}
+},
+{
+"t": "tool",
+"tool": "fretboard",
+"cfg": {
+"root": 7,
+"scale": "alterada",
+"labels": "degrees",
+"explorer": true
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você diz de que melódica sai cada modo, em qualquer tom.",
+"O alterado resolve por semitom."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O alterado soa como erro.",
+"Ele só funciona se resolver: termine a frase no acorde seguinte."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use o alterado no dominante mais importante da música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Toque o alterado em três notas por corda em duas regiões."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Sol alterado tem as mesmas notas de qual menor melódica?",
+"o": [
+"Sol",
+"Ré",
+"Láb",
+"Dó"
+],
+"a": 2,
+"why": "Meio tom acima da fundamental."
+},
+{
+"q": "Sobre G7(#11) que não resolve, qual escala?",
+"o": [
+"Alterada",
+"Lídio b7",
+"Menor harmônica",
+"Pentatônica menor"
+],
+"a": 1,
+"why": "Lídio b7: a #11 sem as alterações de 9 e 13."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"faria"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"i-simetricas": {
+"id": "i-simetricas",
+"ax": "I",
+"title": "Diminuta e tons inteiros no solo",
+"min": 30,
+"mods": [
+"I49"
+],
+"summary": "Desenhos que se repetem: frases que andam em terças menores e em tons.",
+"sections": [
+{
+"t": "goal",
+"text": "Usar a diminuta semitom-tom sobre 7(b9) e os tons inteiros sobre 7(#5), aproveitando a simetria."
+},
+{
+"t": "concept",
+"h": "Diminuta dominante",
+"p": [
+"Começando com semitom: Sol Láb Sib Si Dó# Ré Mi Fá. Sobre G7 dá b9, #9, 3, #11, 5, 13 e b7. Diferente do alterado, tem 5ª e 13 naturais.",
+"Ela se repete a cada três casas: uma frase tocada em Sol pode ser repetida em Sib, Dó# e Mi e continua dentro da escala."
+]
+},
+{
+"t": "concept",
+"h": "Tons inteiros",
+"p": [
+"Sol Lá Si Dó# Ré# Fá. Sobre G7(#5) ou G7(b13). Repete a cada duas casas. O som é flutuante e sem direção, por isso é bom em passagens curtas."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Motivo diminuto subindo em terças menores (corda 1)",
+"caption": "Sol Láb Sib, Sib Si Réb, Réb Ré Mi: tudo dentro de Sol diminuta dominante.",
+"gen": "notes",
+"n": [
+[
+0.0,
+1,
+3,
+0.5,
+"i",
+"",
+false
+],
+[
+0.5,
+1,
+4,
+0.5,
+"m",
+"",
+true
+],
+[
+1.0,
+1,
+6,
+0.5,
+"i",
+"",
+false
+],
+[
+1.5,
+1,
+6,
+0.5,
+"m",
+"",
+false
+],
+[
+2.0,
+1,
+7,
+0.5,
+"i",
+"",
+true
+],
+[
+2.5,
+1,
+9,
+0.5,
+"m",
+"",
+false
+],
+[
+3.0,
+1,
+9,
+0.5,
+"i",
+"",
+false
+],
+[
+3.5,
+1,
+10,
+0.5,
+"m",
+"",
+true
+],
+[
+4.0,
+1,
+12,
+0.5,
+"i",
+"",
+false
+]
+],
+"bpm": 80,
+"labels": "notes"
+}
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Sol tons inteiros",
+"gen": "scale",
+"root": 7,
+"scale": "tons inteiros",
+"region": "pos:2-6",
+"fromRoot": true,
+"bpm": 72,
+"dir": "up"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque o motivo do exemplo e invente outro de três notas; suba-o em terças menores.",
+"Sobre G7(b9) indo para C7M, use a diminuta no G7.",
+"Sobre G7(#5), toque tons inteiros e resolva.",
+"Compare: a mesma frase em diminuta e em alterado sobre o mesmo G7."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 | G7(b9) | C7M | C7M",
+"bpm": 84,
+"style": "swing"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você move motivos pela simetria sem errar notas.",
+"As frases resolvem."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A frase vira sequência mecânica.",
+"Use a simetria por dois ou três passos e saia dela."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ponha uma frase diminuta no dominante de um II–V da música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Faça uma frase de tons inteiros que desce pelo braço em três posições."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "De quantas em quantas casas a diminuta se repete?",
+"o": [
+"2",
+"3",
+"4",
+"6"
+],
+"a": 1,
+"why": "A cada terça menor."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"i-standards": {
+"id": "i-standards",
+"ax": "I",
+"title": "Solos com forma sobre standards e MPB",
+"min": 40,
+"mods": [
+"I50"
+],
+"summary": "Começo, desenvolvimento, clímax e resolução.",
+"sections": [
+{
+"t": "goal",
+"text": "Improvisar um chorus inteiro com forma clara sobre uma música com harmonia funcional."
+},
+{
+"t": "concept",
+"h": "Forma de solo",
+"p": [
+"Começo: pouco, com espaço; um motivo simples, de preferência ligado à melodia.",
+"Desenvolvimento: o motivo é variado; o registro sobe; a densidade de notas aumenta aos poucos.",
+"Clímax: por volta de dois terços do chorus; nota mais aguda, mais intensidade.",
+"Resolução: desce, desacelera e termina com clareza."
+]
+},
+{
+"t": "concept",
+"h": "Material",
+"p": [
+"Uma boa escolha para começar é a harmonia da primeira parte de Autumn Leaves (Joseph Kosma): dois II–V, um para o relativo maior e outro para o menor. Ou uma bossa como Wave (Tom Jobim).",
+"Antes de improvisar, toque a melodia até saber de cor. O solo fica melhor quando a melodia está na cabeça."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque a melodia da música escolhida três vezes, sem errar.",
+"Desenhe a forma do solo: em que compasso começa o desenvolvimento, onde é o clímax.",
+"Improvise um chorus seguindo o plano. Grave.",
+"Ouça a gravação e marque onde a forma apareceu e onde se perdeu.",
+"Repita até três vezes e guarde a melhor."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Cm7 F7 | Bb7M Eb7M | Am7(b5) D7 | Gm7",
+"bpm": 120,
+"style": "swing"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Solo com forma"
+}
+},
+{
+"t": "field",
+"id": "solo-forma",
+"label": "Música escolhida e o plano do solo"
+},
+{
+"t": "criteria",
+"items": [
+"Quem ouve sabe onde é o começo, o clímax e o fim.",
+"Pelo menos um motivo é desenvolvido."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você toca o máximo desde o começo.",
+"Obrigue-se a tocar só 4 notas nos primeiros quatro compassos."
+]
+]
+},
+{
+"t": "apply",
+"p": "Faça o solo da música-núcleo com o mesmo plano."
+},
+{
+"t": "challenge",
+"p": "Faça dois chorus seguidos, o segundo começando onde o primeiro terminou."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Onde costuma ficar o clímax de um solo bem construído?",
+"o": [
+"No começo",
+"Por volta de dois terços",
+"No último compasso",
+"Em qualquer lugar"
+],
+"a": 1,
+"why": "Depois do desenvolvimento e antes da resolução."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"crook"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"i-vocab": {
+"id": "i-vocab",
+"ax": "I",
+"title": "Vocabulário próprio: transcrições incorporadas",
+"min": 35,
+"mods": [
+"I51"
+],
+"summary": "Da frase transcrita à frase sua.",
+"sections": [
+{
+"t": "goal",
+"text": "Transformar frases transcritas em vocabulário que sai no seu improviso, variadas e em vários tons."
+},
+{
+"t": "concept",
+"h": "O processo",
+"p": [
+"1. Tirar a frase de ouvido e tocar igual. 2. Entender sobre que acorde e por quê funciona. 3. Tocar em vários tons. 4. Variar: ritmo, começo, final. 5. Usar em contexto até sair sem planejar.",
+"Uma frase só entra no vocabulário quando aparece num improviso sem você ter decidido tocá-la."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha três frases curtas (de solos que você transcreveu ou de músicas de referência).",
+"Para cada uma, anote o acorde, a função e as notas-alvo.",
+"Toque cada frase em pelo menos três tons.",
+"Crie duas variações de cada.",
+"Improvise 3 minutos tentando usar as três, com variações.",
+"Registre no caderno de vocabulário."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7 G7 | C7M A7 | Dm7 G7 | C7M",
+"bpm": 100,
+"style": "swing"
+}
+},
+{
+"t": "field",
+"id": "caderno-vocabulario",
+"label": "Caderno de vocabulário: frase, origem, acorde, variações"
+},
+{
+"t": "criteria",
+"items": [
+"Três frases em três tons.",
+"Pelo menos uma apareceu no improviso sem planejar."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você só toca a frase igual à gravação.",
+"Mude pelo menos o ritmo antes de usar."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use o vocabulário no improviso do projeto autoral."
+},
+{
+"t": "challenge",
+"p": "Leve uma frase de um gênero (jazz) para outro (samba ou R&B)."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Quando uma frase passou a ser vocabulário seu?",
+"o": [
+"Quando você toca igual à gravação",
+"Quando aparece no improviso sem planejar",
+"Quando você escreve",
+"Quando toca em 12 tons"
+],
+"a": 1,
+"why": "O teste é o uso espontâneo."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"crook"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"i-vocab-2": {
+"id": "i-vocab-2",
+"ax": "I",
+"title": "Improviso gravado com forma",
+"min": 35,
+"mods": [
+"I51"
+],
+"summary": "O improviso do projeto autoral, do plano à gravação.",
+"sections": [
+{
+"t": "goal",
+"text": "Gravar um improviso de dois chorus com forma, vocabulário próprio e motivos desenvolvidos."
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha a base: uma música do projeto autoral ou um standard.",
+"Planeje: motivo de abertura, onde entra o vocabulário, onde é o clímax.",
+"Grave três tomadas sem parar.",
+"Ouça no dia seguinte e escolha a melhor, sem editar.",
+"Escreva o que funcionou e o que vai mudar na próxima."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Am7 D7 | Gm7 C7 | F7M | E7(b9)",
+"bpm": 96,
+"style": "bossa"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Improviso do projeto"
+}
+},
+{
+"t": "field",
+"id": "improviso-avaliacao",
+"label": "O que funcionou e o que mudar"
+},
+{
+"t": "criteria",
+"items": [
+"Forma clara nos dois chorus.",
+"Vocabulário próprio variado, não copiado."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você repete a tomada até cansar.",
+"Três tomadas por dia, no máximo. A quarta é sempre pior."
+]
+]
+},
+{
+"t": "apply",
+"p": "Este é o improviso que entra no projeto autoral."
+},
+{
+"t": "challenge",
+"p": "Grave um improviso só com dois motivos, sem nenhuma frase pronta."
+},
+{
+"t": "layers"
+}
+]
+},
+"t-picado": {
+"id": "t-picado",
+"ax": "T",
+"title": "Picado em velocidade: rajadas",
+"min": 15,
+"mods": [
+"T56"
+],
+"summary": "Alternância rápida em rajadas curtas, com descanso entre elas.",
+"sections": [
+{
+"t": "goal",
+"text": "Ganhar velocidade na alternância i-m com rajadas curtas: poucas notas rápidas, uma parada, e de novo."
+},
+{
+"t": "concept",
+"h": "Por que rajadas",
+"p": [
+"Tocar uma escala inteira rápida mistura tudo: tensão, erro de sincronia, cansaço. A rajada isola o gesto: 2, 3 ou 4 notas na velocidade-alvo, seguidas de uma nota longa onde a mão relaxa.",
+"A sincronia entre as mãos é o que limita o picado, mais do que a mão direita sozinha. A mão esquerda prepara a nota antes do ataque."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Rajadas de 4 notas em Lá menor",
+"caption": "Quatro semicolcheias e uma nota longa. Repita em cada grupo de notas da escala.",
+"gen": "notes",
+"n": [
+[
+0,
+1,
+5,
+0.25,
+"i",
+"1",
+false
+],
+[
+0.25,
+1,
+7,
+0.25,
+"m",
+"3",
+false
+],
+[
+0.5,
+1,
+8,
+0.25,
+"i",
+"4",
+false
+],
+[
+0.75,
+1,
+7,
+0.25,
+"m",
+"3",
+false
+],
+[
+1,
+1,
+5,
+1,
+"i",
+"1",
+false
+],
+[
+2,
+2,
+5,
+0.25,
+"m",
+"1",
+false
+],
+[
+2.25,
+2,
+6,
+0.25,
+"i",
+"2",
+false
+],
+[
+2.5,
+2,
+8,
+0.25,
+"m",
+"4",
+false
+],
+[
+2.75,
+2,
+6,
+0.25,
+"i",
+"2",
+false
+],
+[
+3,
+2,
+5,
+1,
+"m",
+"1",
+false
+]
+],
+"bpm": 80,
+"labels": "notes"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Metrônomo a 80 em semicolcheias. Rajada de 2 notas e nota longa, em cada corda.",
+"Rajada de 4 notas, como no exemplo, começando com i e depois com m.",
+"Escala de Lá menor nas casas 5 a 8 em semicolcheias, a 60, sem parar.",
+"Suba o metrônomo de 4 em 4 só quando a rajada sair três vezes seguidas sem tensão.",
+"Registre o BPM limpo da escala contínua."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 80,
+"sub": 4,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "log",
+"kind": "bpm",
+"ex": "picado",
+"label": "BPM limpo da escala em semicolcheias"
+},
+{
+"t": "criteria",
+"items": [
+"A nota longa depois da rajada soa relaxada.",
+"As notas da rajada têm o mesmo volume.",
+"As duas mãos atacam juntas."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A mão endurece na rajada.",
+"Volte 8 BPM e faça rajadas de 2 notas."
+],
+[
+"As notas saem embaralhadas.",
+"A mão esquerda está atrasada. Toque só a esquerda, em ligado, no mesmo ritmo."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ache o trecho mais rápido da música de choro ou samba do ciclo e estude em rajadas."
+},
+{
+"t": "challenge",
+"p": "Escala de duas oitavas em semicolcheias a 100."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "O que mais limita o picado rápido?",
+"o": [
+"A força do dedo",
+"A sincronia entre as mãos",
+"O tamanho da unha",
+"A corda"
+],
+"a": 1,
+"why": "A mão esquerda precisa chegar antes do ataque da direita."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"pumping"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"t-tremolo": {
+"id": "t-tremolo",
+"ax": "T",
+"title": "Trêmolo p-a-m-i",
+"min": 15,
+"mods": [
+"T57"
+],
+"summary": "Polegar no baixo e três notas iguais na mesma corda.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar o trêmolo p-a-m-i com as três repetições iguais em volume e tempo."
+},
+{
+"t": "concept",
+"h": "O gesto",
+"p": [
+"O polegar toca uma nota grave e a, m e i tocam três vezes a mesma nota aguda. As quatro notas formam semicolcheias iguais. A melodia está nas notas repetidas e deve soar como uma nota longa contínua.",
+"A peça mais conhecida de trêmolo é Recuerdos de la Alhambra, de Francisco Tárrega, em domínio público."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Trêmolo em Am e E7",
+"caption": "p no baixo, a-m-i na corda 1.",
+"gen": "arp",
+"seq": [
+{
+"f": [
+"x",
+0,
+2,
+2,
+1,
+0
+]
+},
+{
+"f": [
+0,
+2,
+0,
+1,
+0,
+0
+]
+}
+],
+"pat": "p a m i",
+"map": {
+"a": 1,
+"m": 1,
+"i": 1
+},
+"dur": 0.25,
+"reps": 4,
+"bpm": 60
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Sem polegar: a-m-i na corda 1 solta, em tercinas, a 60. Igualdade antes de velocidade.",
+"Com polegar: p-a-m-i sobre Am e E7 como no exemplo, a 50.",
+"Ponha a melodia na corda 2.",
+"Grave e ouça: as três notas parecem uma só nota contínua?",
+"Suba 4 BPM por dia, só se a gravação estiver igual."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 50,
+"sub": 4,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Trêmolo"
+}
+},
+{
+"t": "log",
+"kind": "bpm",
+"ex": "tremolo",
+"label": "BPM limpo do trêmolo (semínima)"
+},
+{
+"t": "criteria",
+"items": [
+"As três repetições têm o mesmo volume.",
+"O polegar não atrasa o a."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O a sai mais fraco.",
+"Estude a-m-i começando por m-i-a e por i-a-m para dar peso ao a."
+],
+[
+"Galope: as notas não são iguais.",
+"Metrônomo nas semicolcheias e mais devagar."
+]
+]
+},
+{
+"t": "apply",
+"p": "Faça uma frase de trêmolo de quatro compassos sobre a harmonia da música do ciclo."
+},
+{
+"t": "challenge",
+"p": "Trêmolo com melodia mudando de corda (1 e 2)."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "No trêmolo p-a-m-i, quantas vezes a nota aguda é repetida?",
+"o": [
+"2",
+"3",
+"4",
+"6"
+],
+"a": 1,
+"why": "a, m e i: três vezes."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"t-velocidade": {
+"id": "t-velocidade",
+"ax": "T",
+"title": "Velocidade em frases reais",
+"min": 15,
+"mods": [
+"T59"
+],
+"summary": "Saltos de corda, trechos do repertório e ritmos pontuados.",
+"sections": [
+{
+"t": "goal",
+"text": "Levar a velocidade da técnica isolada para trechos reais de músicas, incluindo saltos de corda."
+},
+{
+"t": "concept",
+"h": "Estratégias",
+"p": [
+"Isole 2 a 4 notas onde está a dificuldade. Toque esse pedaço rápido, pare, e só depois junte com as notas vizinhas.",
+"Ritmos pontuados: toque o trecho em colcheia pontuada e semicolcheia, depois ao contrário. Cada par de notas fica rápido metade das vezes, e o trecho limpa.",
+"Salto de corda: o dedo que muda de corda prepara o movimento antes. Na alternância, prefira que o dedo que fica mais perto da corda nova faça o salto."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Salto de cordas: Lá menor entre as cordas 3 e 1",
+"caption": "i na corda 3, m e a na corda 1.",
+"gen": "notes",
+"n": [
+[
+0.0,
+3,
+2,
+0.25,
+"i",
+"",
+false
+],
+[
+0.25,
+1,
+0,
+0.25,
+"a",
+"",
+false
+],
+[
+0.5,
+2,
+1,
+0.25,
+"m",
+"",
+false
+],
+[
+0.75,
+1,
+0,
+0.25,
+"a",
+"",
+false
+],
+[
+1.0,
+3,
+2,
+0.25,
+"i",
+"",
+false
+],
+[
+1.25,
+1,
+0,
+0.25,
+"a",
+"",
+false
+],
+[
+1.5,
+2,
+1,
+0.25,
+"m",
+"",
+false
+],
+[
+1.75,
+1,
+0,
+0.25,
+"a",
+"",
+false
+],
+[
+2.0,
+3,
+1,
+0.25,
+"i",
+"",
+false
+],
+[
+2.25,
+1,
+0,
+0.25,
+"a",
+"",
+false
+],
+[
+2.5,
+2,
+0,
+0.25,
+"m",
+"",
+false
+],
+[
+2.75,
+1,
+0,
+0.25,
+"a",
+"",
+false
+],
+[
+3.0,
+3,
+1,
+0.25,
+"i",
+"",
+false
+],
+[
+3.25,
+1,
+0,
+0.25,
+"a",
+"",
+false
+],
+[
+3.5,
+2,
+0,
+0.25,
+"m",
+"",
+false
+],
+[
+3.75,
+1,
+0,
+0.25,
+"a",
+"",
+false
+]
+],
+"bpm": 70
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha o trecho mais rápido de uma música do ciclo.",
+"Isole as notas difíceis e toque em ritmos pontuados, nas duas direções.",
+"Toque o trecho em rajadas: até a nota difícil, parada; depois a partir dela.",
+"Junte e toque a 70% do andamento final, depois 85%, depois 100%.",
+"Registre o andamento alcançado."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 4,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "log",
+"kind": "bpm",
+"ex": "frase-rapida",
+"label": "BPM alcançado no trecho difícil"
+},
+{
+"t": "criteria",
+"items": [
+"O trecho sai no andamento da música três vezes seguidas.",
+"Os saltos de corda não fazem barulho."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você toca sempre o trecho inteiro.",
+"Estude só a parte difícil; o resto já sai."
+]
+]
+},
+{
+"t": "apply",
+"p": "Aplique no repertório do ciclo."
+},
+{
+"t": "challenge",
+"p": "Leve o trecho a 110% do andamento original."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Para que serve estudar em ritmos pontuados?",
+"o": [
+"Para ficar mais lento",
+"Para que cada par de notas seja tocado rápido",
+"Para mudar a música",
+"Para afinar"
+],
+"a": 1,
+"why": "Metade dos pares sai rápida de cada vez, e o trecho se organiza."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"pumping"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"t-rasgueado": {
+"id": "t-rasgueado",
+"ax": "T",
+"title": "Rasgueado e percussão de mão direita",
+"min": 15,
+"mods": [
+"T60"
+],
+"summary": "O leque de dedos, o polegar para baixo e para cima e a tambora.",
+"sections": [
+{
+"t": "goal",
+"text": "Fazer rasgueados com abertura dos dedos em leque e golpes de polegar, controlando o ritmo."
+},
+{
+"t": "concept",
+"h": "Recursos",
+"p": [
+"Rasgueado em leque: a mão fechada abre os dedos um a um sobre as cordas, do mindinho (ou do a) ao indicador, cada um tocando todas as cordas. Sai um ataque em rajada.",
+"Polegar para baixo e para cima: o polegar varre as cordas e volta.",
+"Indicador para cima e para baixo: o gesto mais simples de rasgueado, como a palhetada.",
+"Tambora: a lateral do polegar cai sobre as cordas perto do cavalete. Soa como tambor e harpa ao mesmo tempo.",
+"Esses recursos vêm do flamenco e aparecem muito no violão brasileiro e latino-americano."
+]
+},
+{
+"t": "tip",
+"p": "Use o gravador: o rasgueado limpo tem cada dedo audível, como uma rajada de notas e não como um borrão."
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Mão fechada sobre Am. Abra só o indicador, depois só o médio, depois só o anelar, cada um tocando as seis cordas.",
+"Leque completo: a-m-i, no tempo 1, e acorde parado nos outros tempos. Metrônomo a 60.",
+"Polegar para baixo e para cima em colcheias.",
+"Tambora: quatro golpes por compasso em Mi maior.",
+"Combine: leque no 1, polegar no 2, tambora no 3, indicador no 4."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 60,
+"sub": 2,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Rasgueado"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você ouve cada dedo no leque.",
+"O rasgueado cai no tempo."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Os dedos saem juntos.",
+"Abra mais devagar e conte os dedos."
+],
+[
+"A unha prende.",
+"Ataque com o dedo estendido, de leve; a força vem do punho solto."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use um rasgueado num final de frase do arranjo."
+},
+{
+"t": "challenge",
+"p": "Rasgueado em leque em tercinas, a 60."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "O que é a tambora?",
+"o": [
+"Um rasgueado com quatro dedos",
+"Um golpe da lateral do polegar sobre as cordas perto do cavalete",
+"Bater no tampo",
+"Um trêmolo"
+],
+"a": 1,
+"why": "Soa como um tambor sobre o acorde."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"t-repertorio": {
+"id": "t-repertorio",
+"ax": "T",
+"title": "Peça de exigência: plano de estudo",
+"min": 20,
+"mods": [
+"T61"
+],
+"summary": "Como levar uma peça difícil do primeiro dia à gravação.",
+"sections": [
+{
+"t": "goal",
+"text": "Montar e seguir um plano de estudo para uma peça tecnicamente exigente."
+},
+{
+"t": "concept",
+"h": "O plano",
+"p": [
+"Mapa: divida a peça em seções de 4 a 8 compassos e marque cada uma: fácil, média ou difícil.",
+"Digitação: decida as digitações das duas mãos antes de tocar rápido. Escreva na partitura.",
+"Ordem: comece pelas seções difíceis, no começo da sessão, com a cabeça fresca.",
+"Andamento: 60% do final por uma semana, depois 75%, 85% e 100%.",
+"Memória: memorize por seção, do fim para o começo, para que o final fique tão seguro quanto o início."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha a peça (uma das sugeridas no ciclo ou uma que você quer muito tocar).",
+"Faça o mapa e escreva as digitações.",
+"Estude a seção mais difícil por 10 minutos, com metrônomo.",
+"Registre o andamento de cada seção.",
+"A cada semana, grave a peça inteira, no andamento que der."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 60,
+"sub": 2,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "field",
+"id": "peca-plano",
+"label": "Peça, mapa de seções, digitações e andamentos"
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Peça de exigência"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Toda seção tem digitação escrita.",
+"O andamento de cada seção está registrado."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você sempre começa do início.",
+"Comece pela seção mais difícil."
+]
+]
+},
+{
+"t": "apply",
+"p": "A peça entra no recital ou na gravação final do projeto."
+},
+{
+"t": "challenge",
+"p": "Toque a peça inteira de memória para alguém."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Por que memorizar do fim para o começo?",
+"o": [
+"É mais fácil",
+"Para o final ficar tão seguro quanto o começo",
+"Porque a peça é ao contrário",
+"Não importa"
+],
+"a": 1,
+"why": "Normalmente o começo é o mais repetido e o fim o mais frágil."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"pumping"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"t-manutencao": {
+"id": "t-manutencao",
+"ax": "T",
+"title": "Rotina de manutenção técnica",
+"min": 15,
+"mods": [
+"T61"
+],
+"summary": "Quinze minutos que mantêm tudo o que você construiu.",
+"sections": [
+{
+"t": "goal",
+"text": "Ter uma rotina técnica curta, que você faz todos os dias, e que mantém o nível conquistado."
+},
+{
+"t": "concept",
+"h": "O que manter",
+"p": [
+"Alternância i-m e a-m. Arpejos (um Giuliani por dia, em rodízio). Ligados. Trêmolo. Picado em rajadas. Polegar independente.",
+"A ideia não é progredir em todos ao mesmo tempo, é não perder. Progrida em um por ciclo."
+]
+},
+{
+"t": "steps",
+"h": "A rotina de 15 minutos",
+"items": [
+"2 min: arpejo p-i-m-a lento, só som.",
+"3 min: alternância em rajadas.",
+"3 min: um Giuliani do rodízio.",
+"2 min: ligados.",
+"3 min: trêmolo ou polegar independente (alterne os dias).",
+"2 min: o trecho técnico da peça atual."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 4,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "tool",
+"tool": "timer",
+"cfg": {
+"min": 15
+}
+},
+{
+"t": "criteria",
+"items": [
+"A rotina cabe em 15 minutos.",
+"Você sabe qual técnica está em progressão neste ciclo."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A rotina cresce e come a sessão.",
+"Use o cronômetro e pare quando ele tocar."
+]
+]
+},
+{
+"t": "apply",
+"p": "Esta é a técnica-base de todas as sessões da Fase 4."
+},
+{
+"t": "challenge",
+"p": "Monte sua própria rotina de 10 minutos para dias curtos."
+},
+{
+"t": "layers"
+}
+]
+},
+"p-extensoes": {
+"id": "p-extensoes",
+"ax": "P",
+"title": "Extensões de ouvido: 9, 11 e 13",
+"min": 20,
+"mods": [
+"P65"
+],
+"summary": "Ouvir a cor que a tensão acrescenta ao acorde.",
+"sections": [
+{
+"t": "goal",
+"text": "Reconhecer de ouvido a 9, a 11 e a 13 sobre acordes maiores, menores e dominantes."
+},
+{
+"t": "concept",
+"h": "O que ouvir",
+"p": [
+"A 9 dá brilho e abertura (C7M para C7M(9)). A 11 sobre menor dá um som suspenso e moderno (Am7 para Am7(11)). A 13 sobre dominante dá doçura (G7 para G7(13)).",
+"Para ouvir, compare sempre o mesmo acorde com e sem a tensão. Depois cante a tensão sozinha sobre o acorde."
+]
+},
+{
+"t": "compare",
+"title": "Mesmo acorde, uma nota diferente",
+"items": [
+{
+"label": "C7M",
+"chords": {
+"set": [
+{
+"n": "C7M",
+"f": [
+"x",
+3,
+2,
+4,
+5,
+"x"
+]
+}
+]
+}
+},
+{
+"label": "C7M(9)",
+"chords": {
+"set": [
+{
+"n": "C7M(9)",
+"f": [
+"x",
+3,
+2,
+4,
+3,
+"x"
+]
+}
+]
+}
+}
+]
+},
+{
+"t": "compare",
+"title": "Dominante com e sem 13",
+"items": [
+{
+"label": "G7",
+"chords": {
+"set": [
+{
+"n": "G7",
+"f": [
+3,
+"x",
+3,
+4,
+3,
+"x"
+]
+}
+]
+}
+},
+{
+"label": "G7(13)",
+"chords": {
+"set": [
+{
+"n": "G7(13)",
+"f": [
+3,
+"x",
+3,
+4,
+5,
+"x"
+]
+}
+]
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque cada par acima várias vezes e cante a nota que muda.",
+"Peça a alguém (ou use gravações suas) para tocar um dos dois sem dizer qual; acerte.",
+"Escute uma música de referência neo-soul e anote três acordes com 9 ou 11.",
+"Treine qualidade de tétrades no treino de ouvido por 5 minutos."
+]
+},
+{
+"t": "tool",
+"tool": "ear",
+"cfg": {
+"mode": "chord"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você acerta com e sem tensão em 8 de 10.",
+"Você canta a tensão sobre o acorde."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você confunde 9 com 13.",
+"A 9 está perto da fundamental (um tom acima); a 13 está perto da 5ª (um tom acima dela)."
+]
+]
+},
+{
+"t": "apply",
+"p": "Identifique as tensões dos acordes da música-núcleo de ouvido antes de olhar a cifra."
+},
+{
+"t": "challenge",
+"p": "Transcreva os acordes de 8 compassos de uma música neo-soul com todas as tensões."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual tensão fica um tom acima da fundamental?",
+"o": [
+"9",
+"11",
+"13",
+"b9"
+],
+"a": 0,
+"why": "Ré sobre Dó: a 9 (a 2 uma oitava acima)."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"fet"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"p-baixos": {
+"id": "p-baixos",
+"ax": "P",
+"title": "Baixos e inversões",
+"min": 20,
+"mods": [
+"P66"
+],
+"summary": "Ouvir o baixo separado do acorde.",
+"sections": [
+{
+"t": "goal",
+"text": "Reconhecer de ouvido qual nota do acorde está no baixo: fundamental, 3ª, 5ª ou 7ª."
+},
+{
+"t": "concept",
+"h": "Ouvir de baixo para cima",
+"p": [
+"O baixo é a nota mais grave e a que mais define o efeito do acorde. Com a 3ª no baixo, o acorde fica mais leve e de passagem; com a 5ª, instável; com a 7ª, pede resolução descendo.",
+"Treino: cante a nota mais grave antes de tentar dizer o acorde."
+]
+},
+{
+"t": "tool",
+"tool": "ear",
+"cfg": {
+"mode": "inversion"
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Faça 10 perguntas no treino de inversões. Cante o baixo antes de responder.",
+"Numa música conhecida, cante só a linha do baixo por 8 compassos.",
+"Toque C, C/E, C/G e C7/Bb no violão e ouça a diferença.",
+"Tire o baixo de 8 compassos de uma gravação e escreva."
+]
+},
+{
+"t": "criteria",
+"items": [
+"8 de 10 no treino de inversões.",
+"Você canta a linha de baixo de uma música conhecida."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você ouve a nota de cima e não a de baixo.",
+"Cante grave, junto com o baixo, antes de responder."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ao transcrever a harmonia da música-núcleo, escreva primeiro o baixo e depois o acorde."
+},
+{
+"t": "challenge",
+"p": "Tire a linha de baixo de um samba de 16 compassos."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Com a 7ª no baixo, o acorde tende a resolver como?",
+"o": [
+"Subindo",
+"Descendo por grau",
+"Não resolve",
+"Por salto"
+],
+"a": 1,
+"why": "A 7ª no baixo desce, por exemplo C7/Bb para F/A."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"p-transcricao": {
+"id": "p-transcricao",
+"ax": "P",
+"title": "Transcrição de frases e levadas",
+"min": 25,
+"mods": [
+"P67"
+],
+"summary": "O método das sextas: ouvir, cantar, achar, escrever.",
+"sections": [
+{
+"t": "goal",
+"text": "Transcrever toda semana uma frase, uma levada ou uma harmonia curta, com método."
+},
+{
+"t": "concept",
+"h": "O método",
+"p": [
+"1. Escolha pouco: 2 a 8 segundos.",
+"2. Ouça até cantar igual. Se não canta, não tira.",
+"3. Ache a primeira nota no violão e depois o caminho. Para harmonia, o baixo primeiro.",
+"4. Desacelere sem mudar a altura (o Transcribe! faz isso; muitos players também).",
+"5. Escreva ritmo e notas. Toque junto com a gravação e corrija.",
+"6. Toque em outro tom e use num improviso ou arranjo."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha o trecho e anote de onde é.",
+"Cante até sair igual (máximo 10 minutos).",
+"Ache no violão e escreva.",
+"Toque junto com a gravação três vezes.",
+"Registre no caderno de transcrições."
+]
+},
+{
+"t": "field",
+"id": "transcricoes",
+"label": "Caderno de transcrições: música, trecho, o que você tirou"
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Transcrição"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você toca junto com a gravação sem diferença.",
+"A transcrição está escrita."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você tenta tirar 30 segundos de uma vez.",
+"Pare em 8 segundos; termine e só depois pegue mais."
+]
+]
+},
+{
+"t": "apply",
+"p": "Toda sexta, a transcrição vem da música-núcleo ou de uma referência do ciclo."
+},
+{
+"t": "challenge",
+"p": "Tire a harmonia completa de um refrão e escreva na sua partitura de harmonia."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual é o primeiro passo depois de escolher o trecho?",
+"o": [
+"Achar no violão",
+"Cantar até sair igual",
+"Escrever",
+"Desacelerar"
+],
+"a": 1,
+"why": "Se você não canta, ainda não ouviu de verdade."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"transcribe"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"p-alterados": {
+"id": "p-alterados",
+"ax": "P",
+"title": "Dominantes alterados de ouvido",
+"min": 20,
+"mods": [
+"P68"
+],
+"summary": "b9, #9, #11 e b13 em contexto.",
+"sections": [
+{
+"t": "goal",
+"text": "Reconhecer as alterações do dominante e as rearmonizações mais comuns de ouvido."
+},
+{
+"t": "concept",
+"h": "O que distingue cada uma",
+"p": [
+"b9: tensão escura, meio tom acima da fundamental. #9: som de blues, choca com a 3ª. #11: aberto, flutuante. b13: melancólico, meio tom acima da 5ª.",
+"O jeito mais rápido de aprender é comparar o mesmo shape mudando uma única nota."
+]
+},
+{
+"t": "compare",
+"title": "Uma nota muda",
+"items": [
+{
+"label": "G7(9)",
+"chords": {
+"root": 7,
+"set": [
+{
+"n": "G7(9)",
+"f": [
+3,
+"x",
+3,
+2,
+0,
+"x"
+]
+}
+]
+}
+},
+{
+"label": "G7(b9)",
+"chords": {
+"root": 7,
+"set": [
+{
+"n": "G7(b9)",
+"f": [
+3,
+"x",
+3,
+1,
+0,
+"x"
+]
+}
+]
+}
+}
+]
+},
+{
+"t": "compare",
+"title": "13 e b13",
+"items": [
+{
+"label": "G7(13)",
+"chords": {
+"root": 7,
+"set": [
+{
+"n": "G7(13)",
+"f": [
+3,
+"x",
+3,
+4,
+5,
+"x"
+]
+}
+]
+}
+},
+{
+"label": "G7(b13)",
+"chords": {
+"root": 7,
+"set": [
+{
+"n": "G7(b13)",
+"f": [
+3,
+"x",
+3,
+4,
+4,
+"x"
+]
+}
+]
+}
+}
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque cada par, cante a nota que muda.",
+"Ouça um II–V–I numa gravação de bossa ou jazz e diga se o dominante é natural ou alterado.",
+"Reconheça subV e diminuto de passagem numa música conhecida.",
+"Treine qualidade de acordes no treino de ouvido."
+]
+},
+{
+"t": "tool",
+"tool": "ear",
+"cfg": {
+"mode": "chord"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você distingue 9 de b9 e 13 de b13.",
+"Você reconhece um subV de ouvido."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Tudo soa alterado.",
+"Compare sempre com a versão natural antes."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ao transcrever, marque os dominantes alterados da música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Transcreva a harmonia de uma bossa com todos os dominantes alterados identificados."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual alteração fica meio tom acima da 5ª?",
+"o": [
+"b9",
+"#9",
+"#11",
+"b13"
+],
+"a": 3,
+"why": "A b13 (ou #5)."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"p-leitura-alta": {
+"id": "p-leitura-alta",
+"ax": "P",
+"title": "Leitura em posições altas e rítmica sincopada",
+"min": 20,
+"mods": [
+"P69"
+],
+"summary": "Posições 8 a 12 e síncopes à primeira vista.",
+"sections": [
+{
+"t": "goal",
+"text": "Ler à primeira vista nas posições 8 a 12 e ler ritmos sincopados sem parar."
+},
+{
+"t": "concept",
+"h": "Duas frentes",
+"p": [
+"Posição alta: escolha uma posição (casa 8, por exemplo) e leia sem sair dela. Saber onde estão as notas na posição é mais importante que achar cada nota no braço.",
+"Rítmica: leia o ritmo antes das notas. Bata o ritmo na perna com o metrônomo; só depois toque."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Gere uma leitura nova e leia na posição V, depois a mesma na posição VIII.",
+"Bata o ritmo de uma linha sincopada com o metrônomo a 60.",
+"Leia 5 minutos de material novo por dia, sem repetir.",
+"Registre o BPM e quantas paradas."
+]
+},
+{
+"t": "tool",
+"tool": "reading",
+"cfg": {}
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 60,
+"sub": 2,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você lê na posição VIII sem olhar o braço.",
+"As síncopes saem no lugar."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você para para achar nota.",
+"Diminua o andamento até não parar. Errar e seguir é melhor que parar."
+]
+]
+},
+{
+"t": "apply",
+"p": "Leia a melodia da música do ciclo em duas posições diferentes."
+},
+{
+"t": "challenge",
+"p": "Leia uma peça curta inteira na posição IX."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "O que ler primeiro numa linha sincopada difícil?",
+"o": [
+"As notas",
+"O ritmo",
+"A dinâmica",
+"A digitação"
+],
+"a": 1,
+"why": "Ritmo resolvido, notas encaixam."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"leavitt"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"p-solo": {
+"id": "p-solo",
+"ax": "P",
+"title": "Transcrição de solo completo: o plano",
+"min": 30,
+"mods": [
+"P70"
+],
+"summary": "Escolher, dividir e tirar um solo inteiro.",
+"sections": [
+{
+"t": "goal",
+"text": "Tirar um solo completo (um chorus ou mais) com método, em várias sessões."
+},
+{
+"t": "concept",
+"h": "O plano",
+"p": [
+"Escolha um solo que você ama e que esteja no seu alcance técnico.",
+"Divida em frases. Uma frase por sessão.",
+"Cante cada frase junto com o solista antes de tocar.",
+"Toque junto com a gravação até soar igual, incluindo articulação e dinâmica.",
+"Só no fim, escreva."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha o solo e anote a gravação.",
+"Marque o início de cada frase (tempo da gravação).",
+"Hoje: tire a primeira frase.",
+"Registre o progresso."
+]
+},
+{
+"t": "field",
+"id": "solo-plano",
+"label": "Solo escolhido, frases e progresso"
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Transcrição de solo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"A frase do dia soa igual à gravação.",
+"O plano de frases está escrito."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você pula frases difíceis.",
+"Desacelere para 50% e tire nota por nota; não pule."
+]
+]
+},
+{
+"t": "apply",
+"p": "O solo transcrito alimenta o caderno de vocabulário."
+},
+{
+"t": "challenge",
+"p": "Toque o solo inteiro junto com a gravação."
+},
+{
+"t": "materials",
+"ids": [
+"transcribe"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"p-solo-2": {
+"id": "p-solo-2",
+"ax": "P",
+"title": "Da transcrição à partitura",
+"min": 30,
+"mods": [
+"P70"
+],
+"summary": "Escrever o que você tirou: notas, ritmo, articulação e cifra.",
+"sections": [
+{
+"t": "goal",
+"text": "Escrever a transcrição de solo em partitura e tablatura legíveis, com a harmonia por cima."
+},
+{
+"t": "concept",
+"h": "O que escrever",
+"p": [
+"Cifra acima da pauta, compasso por compasso. Notas com a digitação que você realmente usa. Articulações: ligados, slides, staccato. Marcas de dinâmica quando forem claras.",
+"Siga o seu modelo de partitura (pauta única, cifras completas, forma compacta) para que tudo o que você transcreve fique no mesmo padrão."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escreva a harmonia do trecho primeiro.",
+"Escreva o ritmo de cada frase, depois as notas.",
+"Toque a partir do papel, sem a gravação, e corrija.",
+"Revise no dia seguinte."
+]
+},
+{
+"t": "field",
+"id": "solo-escrita",
+"label": "Observações da escrita"
+},
+{
+"t": "criteria",
+"items": [
+"Alguém que não ouviu a gravação toca o solo pela sua partitura.",
+"Cifras completas, sem simplificar."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O ritmo escrito não bate com o tocado.",
+"Escreva o ritmo batendo palmas com a gravação."
+]
+]
+},
+{
+"t": "apply",
+"p": "A partitura entra no portfólio do projeto autoral."
+},
+{
+"t": "challenge",
+"p": "Escreva também a linha de baixo do trecho."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-livre": {
+"id": "c-livre",
+"ax": "C",
+"title": "Música-núcleo livre: escolher e mapear",
+"min": 25,
+"mods": [
+"C72"
+],
+"summary": "Qualquer gênero, inclusive regional: como escolher e o que tirar de cada eixo.",
+"sections": [
+{
+"t": "goal",
+"text": "Escolher a música-núcleo do ciclo e definir o que cada eixo vai trabalhar nela."
+},
+{
+"t": "concept",
+"h": "Como escolher",
+"p": [
+"A música-núcleo é onde tudo converge. Ela precisa ter: harmonia que você ainda não domina por completo, uma levada característica, um trecho para solo ou melodia, e vontade sua de tocar.",
+"Música regional entra com todo direito: uma toada de boi-bumbá ou uma ciranda tem levada, harmonia e melodia para estudar a fundo."
+]
+},
+{
+"t": "steps",
+"h": "Mapa da música",
+"items": [
+"Escolha a música e a gravação de referência.",
+"Escreva a forma (introdução, partes, refrão).",
+"Escreva a harmonia, com graus.",
+"Para cada eixo, uma meta: voicings, levada, solo ou melodia, transcrição de um trecho.",
+"Defina como vai soar a gravação do fim do ciclo."
+]
+},
+{
+"t": "field",
+"id": "nucleo-mapa",
+"label": "Mapa da música-núcleo: forma, harmonia e metas por eixo"
+},
+{
+"t": "criteria",
+"items": [
+"Mapa escrito com uma meta por eixo.",
+"Gravação de referência escolhida."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A música é fácil demais.",
+"Se você já toca bem, escolha outra ou um arranjo mais ambicioso dela."
+]
+]
+},
+{
+"t": "apply",
+"p": "Toda sessão termina com 25 minutos nesta música."
+},
+{
+"t": "challenge",
+"p": "Faça o mapa de duas candidatas e escolha pela que tiver mais material novo."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-choro": {
+"id": "c-choro",
+"ax": "C",
+"title": "Choro ou samba instrumental",
+"min": 30,
+"mods": [
+"C73"
+],
+"summary": "Forma em rondó, picado, leitura e baixarias.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar um choro ou samba instrumental completo: melodia lida, picado limpo e acompanhamento com baixarias."
+},
+{
+"t": "concept",
+"h": "O choro",
+"p": [
+"A forma tradicional tem três partes em rondó: A A B B A C C A. Cada parte costuma ter 16 compassos, e a parte C muitas vezes muda de tom (para o homônimo ou o relativo).",
+"A melodia é rápida e cheia de notas: é onde o picado é posto à prova. O acompanhamento tem baixarias de sete cordas e levada de samba ou de polca.",
+"Repertório em domínio público para começar: Ernesto Nazareth (Odeon, Brejeiro). Depois, Pixinguinha, Jacob do Bandolim e Waldir Azevedo."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha o choro e leia a parte A, devagar, com metrônomo.",
+"Estude os trechos rápidos com rajadas (técnica do ciclo).",
+"Acompanhe a parte A com levada e uma baixaria a cada troca de acorde.",
+"Toque a forma completa, mesmo devagar.",
+"Grave melodia e, se possível, o acompanhamento por cima."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Am E7 | Am A7 | Dm Am | E7 Am",
+"bpm": 80,
+"style": "balada"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Choro do ciclo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"A forma completa sai sem parar.",
+"O picado é limpo no andamento escolhido."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você toca tudo no mesmo andamento lento.",
+"Defina o andamento de gravação e trabalhe trechos até lá."
+]
+]
+},
+{
+"t": "apply",
+"p": "Esta é a música-núcleo do ciclo de choro."
+},
+{
+"t": "challenge",
+"p": "Toque a parte A em dois andamentos: o lento de estudo e o de roda."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual é a forma tradicional do choro em três partes?",
+"o": [
+"A B C",
+"A A B B A C C A",
+"A B A B",
+"A A B A"
+],
+"a": 1,
+"why": "Rondó: a parte A volta entre as outras."
+}
+]
+},
+{
+"t": "materials",
+"ids": [
+"pereira"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"c-arranjo": {
+"id": "c-arranjo",
+"ax": "C",
+"title": "Primeiro arranjo solo",
+"min": 35,
+"mods": [
+"C74"
+],
+"summary": "Melodia em cima, baixo embaixo, harmonia no meio.",
+"sections": [
+{
+"t": "goal",
+"text": "Fazer o primeiro arranjo solo completo de uma música, do zero."
+},
+{
+"t": "concept",
+"h": "Quatro camadas, nesta ordem",
+"p": [
+"1. Melodia sozinha, no tom escolhido. Escolha o tom pelo violão: cordas soltas no baixo das notas mais importantes ajudam muito.",
+"2. Melodia mais baixo nos tempos fortes.",
+"3. Notas-guia preenchendo os acordes longos.",
+"4. Textura: arpejo, levada ou acorde cheio, conforme a parte."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha a música e o tom. Toque a melodia na região mais aguda que soar bem.",
+"Acrescente o baixo no 1 de cada compasso.",
+"Acrescente as notas-guia onde a melodia está parada.",
+"Decida a textura de cada parte.",
+"Grave o arranjo inteiro."
+]
+},
+{
+"t": "tool",
+"tool": "voicings",
+"cfg": {
+"root": 0,
+"q": "7M",
+"dist": "drop2",
+"set": 0
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Primeiro arranjo"
+}
+},
+{
+"t": "field",
+"id": "arranjo-1",
+"label": "Arranjo: tom, decisões por parte"
+},
+{
+"t": "criteria",
+"items": [
+"A melodia se ouve sempre.",
+"O arranjo funciona sem cantor nem banda."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você trava em acordes impossíveis.",
+"Tire notas: melodia e baixo bastam naquele ponto."
+]
+]
+},
+{
+"t": "apply",
+"p": "Este arranjo é a música-núcleo do ciclo."
+},
+{
+"t": "challenge",
+"p": "Faça uma introdução de 4 compassos para o arranjo."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-mpb": {
+"id": "c-mpb",
+"ax": "C",
+"title": "MPB com rearmonização",
+"min": 30,
+"mods": [
+"C75"
+],
+"summary": "Uma música conhecida com harmonia nova.",
+"sections": [
+{
+"t": "goal",
+"text": "Rearmonizar uma música de MPB que você já toca e gravar a versão nova."
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha uma música de MPB que você toca bem.",
+"Escreva a harmonia original com graus.",
+"Aplique as ferramentas da aula de rearmonização em pelo menos três pontos.",
+"Mantenha a melodia reconhecível: confira cada acorde com a nota da melodia.",
+"Toque as duas versões, grave e escolha."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "C7M | A7 | Dm7 | G7",
+"bpm": 76,
+"style": "bossa"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "MPB rearmonizada"
+}
+},
+{
+"t": "field",
+"id": "mpb-rearm",
+"label": "Música, harmonia original e rearmonização"
+},
+{
+"t": "criteria",
+"items": [
+"Três pontos rearmonizados que soam intencionais.",
+"A melodia continua reconhecível."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A versão nova é só mais complicada.",
+"Cada troca precisa dizer algo: mais tensão, mais luz, mais surpresa."
+]
+]
+},
+{
+"t": "apply",
+"p": "A versão rearmonizada é a música-núcleo do ciclo."
+},
+{
+"t": "challenge",
+"p": "Faça uma segunda versão para outro clima (mais escura ou mais leve)."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-standard": {
+"id": "c-standard",
+"ax": "C",
+"title": "Standard de jazz: forma, harmonia e improviso",
+"min": 35,
+"mods": [
+"C76"
+],
+"summary": "Melodia, comping e dois chorus de solo.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar um standard completo: melodia, acompanhamento e improviso, sabendo a forma de cor."
+},
+{
+"t": "concept",
+"h": "Forma",
+"p": [
+"Os standards costumam ter 32 compassos em AABA ou ABAC. Saber onde você está na forma é obrigatório: perder a forma é o erro mais grave numa roda.",
+"Faça a análise com graus: os II–V aparecem em toda parte, e cada um aponta para um centro tonal."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha o standard e analise a harmonia com graus.",
+"Toque a melodia de cor.",
+"Acompanhe a forma inteira com shells e com drop 2.",
+"Improvise dois chorus com o acompanhamento.",
+"Grave: melodia, um chorus de solo, melodia."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Cm7 F7 | Bb7M Eb7M | Am7(b5) D7 | Gm7",
+"bpm": 120,
+"style": "swing"
+}
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Standard"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você sabe em que compasso da forma está em qualquer momento.",
+"Melodia, comping e solo saem."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você se perde na ponte.",
+"Toque só a ponte por um dia inteiro."
+]
+]
+},
+{
+"t": "apply",
+"p": "Música-núcleo do ciclo de standard."
+},
+{
+"t": "challenge",
+"p": "Toque o standard em outro tom."
+},
+{
+"t": "materials",
+"ids": [
+"crook",
+"ireal"
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"c-instrumental": {
+"id": "c-instrumental",
+"ax": "C",
+"title": "Violão instrumental brasileiro",
+"min": 35,
+"mods": [
+"C77"
+],
+"summary": "Cordas soltas, clusters e técnica a serviço da composição.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar ou arranjar uma peça de violão instrumental brasileiro usando cordas soltas, clusters e recursos de mão direita."
+},
+{
+"t": "concept",
+"h": "A tradição",
+"p": [
+"Baden Powell, Egberto Gismonti, Guinga, Paulo Bellinati, Marco Pereira, Yamandu Costa: cada um criou uma linguagem a partir do violão, com harmonia rica, cordas soltas e levadas brasileiras.",
+"Ouça pelo menos duas peças de dois desses violonistas antes de escolher."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha uma peça (lida ou de ouvido) ou faça um arranjo instrumental de uma música brasileira.",
+"Marque onde há cordas soltas, clusters e recursos de mão direita.",
+"Estude por seções.",
+"Grave a peça."
+]
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Violão instrumental"
+}
+},
+{
+"t": "field",
+"id": "instrumental-peca",
+"label": "Peça escolhida e o que ela ensina"
+},
+{
+"t": "criteria",
+"items": [
+"Os recursos do ciclo aparecem na peça.",
+"A gravação soa como violão solo, não como acompanhamento."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A peça é difícil demais.",
+"Escolha um trecho de 16 compassos e faça bem."
+]
+]
+},
+{
+"t": "apply",
+"p": "Música-núcleo do ciclo."
+},
+{
+"t": "challenge",
+"p": "Componha uma introdução no estilo da peça."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-composicao": {
+"id": "c-composicao",
+"ax": "C",
+"title": "Composição curta",
+"min": 35,
+"mods": [
+"C78"
+],
+"summary": "De um motivo a 16 ou 32 compassos.",
+"sections": [
+{
+"t": "goal",
+"text": "Compor uma peça curta (16 a 32 compassos) para violão, com forma, harmonia e título."
+},
+{
+"t": "concept",
+"h": "Um método",
+"p": [
+"Motivo: 2 a 4 notas com ritmo próprio. Frase: o motivo repetido e variado em 4 compassos. Parte A: duas frases, pergunta e resposta. Parte B: contraste (outro registro, outra harmonia, outro ritmo). Volta ao A.",
+"Harmonia: comece simples e use o que estudou (rearmonização, tensões, cordas soltas) para dar cor no fim."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Improvise 5 minutos e grave. Escolha o motivo mais interessante.",
+"Escreva a parte A.",
+"Escreva a parte B em contraste.",
+"Harmonize e escreva a partitura de harmonia.",
+"Dê um título e grave."
+]
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Composição"
+}
+},
+{
+"t": "field",
+"id": "composicao",
+"label": "Motivo, forma, harmonia e título"
+},
+{
+"t": "criteria",
+"items": [
+"Forma clara com contraste.",
+"A peça está escrita e gravada."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você descarta tudo.",
+"Termine a primeira versão antes de julgar; depois revise."
+]
+]
+},
+{
+"t": "apply",
+"p": "A composição entra no projeto autoral."
+},
+{
+"t": "challenge",
+"p": "Faça um arranjo da sua composição em outro gênero."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-projeto-1": {
+"id": "c-projeto-1",
+"ax": "C",
+"title": "Projeto autoral: planejamento",
+"min": 30,
+"mods": [
+"C79"
+],
+"summary": "Três arranjos, uma composição e um improviso gravados.",
+"sections": [
+{
+"t": "goal",
+"text": "Planejar o projeto autoral dos três últimos ciclos: repertório, prazos e padrão de gravação."
+},
+{
+"t": "concept",
+"h": "O projeto",
+"p": [
+"Três arranjos solo, uma composição e um improviso, gravados com a melhor qualidade que você conseguir. É a síntese do ano: cada eixo precisa aparecer.",
+"Ciclo 10: arranjos 1 e 2. Ciclo 11: arranjo 3 e composição. Ciclo 12: improviso, revisão e gravação final."
+]
+},
+{
+"t": "steps",
+"h": "Plano",
+"items": [
+"Liste os candidatos a arranjo (músicas de que você gosta e que mostram eixos diferentes).",
+"Escolha os três e justifique cada um por eixo.",
+"Defina prazos por semana.",
+"Defina o padrão de gravação: microfone, lugar, edição mínima."
+]
+},
+{
+"t": "field",
+"id": "projeto-plano",
+"label": "Plano do projeto: repertório, eixos, prazos e gravação"
+},
+{
+"t": "criteria",
+"items": [
+"Plano escrito com prazos.",
+"Cada eixo aparece no repertório."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Projeto grande demais.",
+"Três arranjos curtos e bem feitos valem mais que cinco pela metade."
+]
+]
+},
+{
+"t": "apply",
+"p": "O plano guia as músicas-núcleo dos ciclos 10 a 12."
+},
+{
+"t": "challenge",
+"p": "Escreva uma frase que descreva o som que você quer para o projeto."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-projeto-2": {
+"id": "c-projeto-2",
+"ax": "C",
+"title": "Projeto autoral: arranjos",
+"min": 35,
+"mods": [
+"C79"
+],
+"summary": "Do esboço à versão final de cada arranjo.",
+"sections": [
+{
+"t": "goal",
+"text": "Levar cada arranjo do projeto do esboço à versão final, com escrita e gravação."
+},
+{
+"t": "steps",
+"h": "Por arranjo",
+"items": [
+"Esboço: melodia, baixo e harmonia (aula de harmonia no arranjo).",
+"Levada e textura (aula de groove no arranjo).",
+"Introdução e final.",
+"Partitura de harmonia no seu modelo.",
+"Gravação de trabalho e revisão.",
+"Gravação final."
+]
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Arranjos do projeto"
+}
+},
+{
+"t": "field",
+"id": "projeto-arranjos",
+"label": "Status de cada arranjo"
+},
+{
+"t": "criteria",
+"items": [
+"Cada arranjo tem partitura e gravação.",
+"Você ouviu cada gravação no dia seguinte antes de aprovar."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você revisa para sempre.",
+"Data de entrega por arranjo, e cumpra."
+]
+]
+},
+{
+"t": "apply",
+"p": "Arranjos do projeto autoral."
+},
+{
+"t": "challenge",
+"p": "Faça uma versão alternativa de um dos arranjos."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-projeto-3": {
+"id": "c-projeto-3",
+"ax": "C",
+"title": "Projeto autoral: composição e improviso",
+"min": 35,
+"mods": [
+"C79"
+],
+"summary": "A peça própria e o improviso que fecham o projeto.",
+"sections": [
+{
+"t": "goal",
+"text": "Finalizar a composição e gravar o improviso do projeto."
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Revise a composição curta: forma, harmonia, título.",
+"Grave a composição.",
+"Escolha a base do improviso e o plano de forma.",
+"Grave três tomadas do improviso e escolha uma."
+]
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Composição e improviso"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Composição gravada e escrita.",
+"Improviso com forma gravado."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A composição nunca fica pronta.",
+"Uma versão gravada é a versão pronta deste ano."
+]
+]
+},
+{
+"t": "apply",
+"p": "Projeto autoral."
+},
+{
+"t": "challenge",
+"p": "Improvise sobre a sua composição."
+},
+{
+"t": "layers"
+}
+]
+},
+"c-projeto-4": {
+"id": "c-projeto-4",
+"ax": "C",
+"title": "Gravação final, revisão e segundo ano",
+"min": 35,
+"mods": [
+"C79"
+],
+"summary": "Fechar o ano e desenhar o próximo.",
+"sections": [
+{
+"t": "goal",
+"text": "Gravar o projeto final, ouvir tudo o que foi gravado no ano e desenhar o segundo ano."
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Ouça a gravação do checkpoint da Fase 0 e a do projeto, em sequência.",
+"Para cada eixo, escreva o que mudou.",
+"Refaça o diagnóstico completo (avaliações) e compare.",
+"Escolha o foco do segundo ano: um ou dois eixos em profundidade.",
+"Escreva o projeto do segundo ano."
+]
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Projeto final"
+}
+},
+{
+"t": "field",
+"id": "segundo-ano",
+"label": "O que mudou em cada eixo e o desenho do segundo ano"
+},
+{
+"t": "criteria",
+"items": [
+"Projeto gravado.",
+"Comparação escrita com a Fase 0.",
+"Segundo ano desenhado."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você só ouve os defeitos.",
+"Para cada defeito anotado, anote uma conquista."
+]
+]
+},
+{
+"t": "apply",
+"p": "Fim do primeiro ano."
+},
+{
+"t": "challenge",
+"p": "Toque o projeto inteiro para alguém, ao vivo."
+},
+{
+"t": "layers"
+}
+]
+},
+"x-pegada": {
+"id": "x-pegada",
+"ax": "X",
+"title": "Palheta: pegada e palhetada alternada",
+"min": 15,
+"mods": [
+"X80"
+],
+"summary": "Na guitarra, como recurso complementar.",
+"sections": [
+{
+"t": "goal",
+"text": "Segurar a palheta com firmeza sem tensão e fazer palhetada alternada regular numa corda."
+},
+{
+"t": "concept",
+"h": "Pegada",
+"p": [
+"A palheta fica entre a polpa do polegar e a lateral do indicador, com só a ponta para fora. O movimento vem do punho, pequeno, e não do braço.",
+"Palhetada alternada: para baixo, para cima, sempre alternando, mesmo ao trocar de corda."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Na guitarra, corda 1 solta, colcheias para baixo e para cima a 60.",
+"Semicolcheias a 60.",
+"Escala de uma oitava em Lá menor com alternada estrita.",
+"Registre o BPM."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 60,
+"sub": 4,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "log",
+"kind": "bpm",
+"ex": "palheta-alternada",
+"label": "BPM limpo da alternada (semicolcheias)"
+},
+{
+"t": "criteria",
+"items": [
+"Volume igual para baixo e para cima.",
+"O braço fica parado."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A palheta gira na mão.",
+"Menos ponta para fora e pressão firme, mas sem apertar o polegar."
+]
+]
+},
+{
+"t": "apply",
+"p": "Uma frase de solo de rock ou pop na guitarra com palheta."
+},
+{
+"t": "challenge",
+"p": "Alternada a 100 em semicolcheias numa corda."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "De onde vem o movimento da palhetada?",
+"o": [
+"Do ombro",
+"Do cotovelo",
+"Do punho",
+"Dos dedos"
+],
+"a": 2,
+"why": "Movimento pequeno do punho; o braço fica estável."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"x-3nps": {
+"id": "x-3nps",
+"ax": "X",
+"title": "Palheta: escalas em três notas por corda",
+"min": 15,
+"mods": [
+"X81"
+],
+"summary": "A digitação de três notas por corda com alternada.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar escalas em três notas por corda com palhetada alternada, com as trocas de corda limpas."
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Desenho 1 de Sol maior (aula de três notas por corda) com alternada a 60.",
+"Atenção à troca de corda: com três notas por corda, a primeira nota de cada corda alterna entre baixo e cima.",
+"Rajadas de 6 notas (duas cordas).",
+"Registre o BPM."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 60,
+"sub": 4,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "tool",
+"tool": "fretboard",
+"cfg": {
+"root": 7,
+"scale": "maior",
+"labels": "degrees",
+"explorer": true
+}
+},
+{
+"t": "log",
+"kind": "bpm",
+"ex": "palheta-3nps",
+"label": "BPM limpo em 3 notas por corda"
+},
+{
+"t": "criteria",
+"items": [
+"As trocas de corda não atrasam."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você para na troca.",
+"Estude só as duas últimas notas de uma corda e a primeira da seguinte."
+]
+]
+},
+{
+"t": "apply",
+"p": "Um trecho de solo em três notas por corda na guitarra."
+},
+{
+"t": "challenge",
+"p": "Desenho 1 em duas oitavas a 90."
+},
+{
+"t": "layers"
+}
+]
+},
+"x-hibrida": {
+"id": "x-hibrida",
+"ax": "X",
+"title": "Técnica híbrida",
+"min": 15,
+"mods": [
+"X82"
+],
+"summary": "Palheta com os dedos m e a.",
+"sections": [
+{
+"t": "goal",
+"text": "Combinar a palheta (baixos e linhas) com os dedos m e a (notas agudas) na guitarra."
+},
+{
+"t": "concept",
+"h": "O que é",
+"p": [
+"A palheta toca as cordas graves e os dedos m e a, livres, tocam as agudas. Dá para fazer arpejos com saltos de corda e acordes em pinça com a guitarra elétrica. Muito usado no country, no rock e no fingerstyle elétrico."
+]
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Palheta na corda 5 e m na corda 2, alternando, sobre C.",
+"Palheta na 4 e m e a juntos nas cordas 2 e 1 (pinça).",
+"Polegar alternado (aula de pop) com a palheta no lugar do polegar.",
+"Toque um trecho de comping de R&B na guitarra com híbrida."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 2,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "criteria",
+"items": [
+"A palheta e os dedos têm o mesmo volume."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Os dedos ficam fracos.",
+"Puxe a corda com a polpa e solte; não bata."
+]
+]
+},
+{
+"t": "apply",
+"p": "Toque o comping da música-núcleo na guitarra com híbrida."
+},
+{
+"t": "challenge",
+"p": "Um arpejo de seis cordas com palheta e dois dedos."
+},
+{
+"t": "layers"
+}
+]
+},
+"x-solos": {
+"id": "x-solos",
+"ax": "X",
+"title": "Solos com palheta",
+"min": 15,
+"mods": [
+"X83"
+],
+"summary": "Um repertório pequeno para a palheta.",
+"sections": [
+{
+"t": "goal",
+"text": "Ter duas ou três frases e um solo curto que você toca bem com palheta na guitarra."
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Escolha um solo curto de guitarra de uma referência sua (pop, rock, R&B).",
+"Tire de ouvido e escolha a digitação com palheta.",
+"Toque com a gravação.",
+"Grave."
+]
+},
+{
+"t": "tool",
+"tool": "recorder",
+"cfg": {
+"title": "Solo com palheta"
+}
+},
+{
+"t": "criteria",
+"items": [
+"O solo sai com a gravação."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"A palheta prende nas trocas.",
+"Mais devagar e alternada estrita."
+]
+]
+},
+{
+"t": "apply",
+"p": "Use na guitarra quando a música pedir."
+},
+{
+"t": "challenge",
+"p": "Improvise 1 minuto com palheta sobre o vamp de neo-soul."
+},
+{
+"t": "layers"
+}
+]
+},
+"h-neosoul": {
+"id": "h-neosoul",
+"ax": "H",
+"title": "Cores neo-soul",
+"min": 30,
+"mods": [
+"H18"
+],
+"summary": "7M(9), 6/9, m7(11) e os enfeites dentro do shape.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar os acordes típicos do neo-soul e enfeitá-los com ligados dentro do próprio shape."
+},
+{
+"t": "concept",
+"h": "A paleta",
+"p": [
+"Maior: 7M(9) e 6/9. Menor: m7(9) e m7(11). Dominante: 7(13) e 7(9). Quase nunca tríade pura.",
+"O som vem também de como se toca: dedilhado suave, notas soltas umas das outras, e enfeites que mexem uma voz dentro do acorde (um hammer-on da 2 para a 3, um pull-off da 11 para a b3)."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Paleta neo-soul",
+"set": [
+{
+"n": "Dm7(11)",
+"f": [
+"x",
+5,
+5,
+5,
+6,
+5
+]
+},
+{
+"n": "C7M(9)",
+"f": [
+"x",
+3,
+2,
+4,
+3,
+"x"
+]
+},
+{
+"n": "C6/9",
+"f": [
+"x",
+3,
+2,
+2,
+3,
+3
+]
+},
+{
+"n": "Em7(9)",
+"f": [
+0,
+2,
+0,
+0,
+0,
+2
+]
+},
+{
+"n": "G7(13)",
+"f": [
+3,
+"x",
+3,
+4,
+5,
+"x"
+]
+}
+]
+}
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Am7(9) com pull-off da 11 para a b3",
+"caption": "O acorde soa, e a voz da corda 3 cai de Ré para Dó.",
+"gen": "notes",
+"n": [
+[
+0,
+6,
+5,
+2,
+"p",
+"",
+false
+],
+[
+0,
+4,
+5,
+2,
+"i",
+"",
+false
+],
+[
+0,
+3,
+7,
+0.5,
+"m",
+"",
+false
+],
+[
+0.5,
+3,
+5,
+1.5,
+"m",
+"",
+true
+],
+[
+1,
+2,
+5,
+1,
+"a",
+"",
+false
+],
+[
+1.5,
+1,
+7,
+2.5,
+"a",
+"",
+false
+],
+[
+2,
+2,
+5,
+2,
+"m",
+"",
+false
+]
+],
+"bpm": 70
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque a paleta e diga o grau de cada corda.",
+"Toque o exemplo e crie dois enfeites próprios: um hammer-on e um pull-off dentro de outro acorde.",
+"Toque Dm7(11), G7(13), C7M(9), Am7(9) com o acompanhamento neo-soul, com um enfeite por compasso.",
+"Tire de ouvido um voicing de uma referência sua (H.E.R., D'Angelo, Tom Misch ou outra)."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "Dm7(9) | G7(13) | C7M(9) | Am7(9)",
+"bpm": 76,
+"style": "neo"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Cada acorde da paleta sai sem diagrama.",
+"O enfeite não interrompe as outras vozes."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O ligado abafa as outras cordas.",
+"Arqueie o dedo que faz o ligado; os outros ficam parados."
+]
+]
+},
+{
+"t": "apply",
+"p": "Aplique a paleta e um enfeite por acorde na música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Rearmonize um trecho simples só com acordes da paleta."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual destes acordes tem a 11?",
+"o": [
+"C7M(9)",
+"Dm7(11)",
+"G7(13)",
+"C6/9"
+],
+"a": 1,
+"why": "Sol sobre Ré menor."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"h-secundarias": {
+"id": "h-secundarias",
+"ax": "H",
+"title": "Dominantes secundárias, subV e diminutos no braço",
+"min": 30,
+"mods": [
+"H19"
+],
+"summary": "Os acordes de passagem tocados com os voicings das trilhas.",
+"sections": [
+{
+"t": "goal",
+"text": "Tocar dominantes secundárias, subV e diminutos de passagem com voicings conduzidos."
+},
+{
+"t": "concept",
+"h": "Onde aparecem",
+"p": [
+"Dominante secundária: o V7 de qualquer acorde do campo. Em Dó, A7 vai para Dm7, E7 para Am7, D7 para G7, B7 para Em7.",
+"SubV: o dominante um trítono acima do V7, com as mesmas notas-guia. Db7 em vez de G7.",
+"Diminuto de passagem: entre dois acordes um tom distantes. C#dim7 entre C7M e Dm7."
+]
+},
+{
+"t": "tool",
+"tool": "chords",
+"cfg": {
+"caption": "Voicings de passagem",
+"set": [
+{
+"n": "A7",
+"f": [
+5,
+"x",
+5,
+6,
+5,
+"x"
+]
+},
+{
+"n": "C#dim7",
+"f": [
+"x",
+4,
+5,
+3,
+5,
+"x"
+]
+},
+{
+"n": "Db7",
+"f": [
+"x",
+4,
+3,
+4,
+"x",
+"x"
+]
+},
+{
+"n": "E7",
+"f": [
+0,
+2,
+0,
+1,
+3,
+0
+]
+}
+]
+}
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Dominantes secundárias em Dó",
+"caption": "C7M, E7, Am7, A7, Dm7, G7.",
+"gen": "chords",
+"prog": "C7M E7 Am7 A7 Dm7 G7",
+"dist": "drop2",
+"set": 1,
+"beats": 2,
+"bpm": 72
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Toque o exemplo e diga para onde aponta cada dominante.",
+"Troque o G7 por Db7 no final e ouça.",
+"Ponha C#dim7 entre C7M e Dm7.",
+"Harmonize a progressão I–VI–II–V com uma dominante secundária antes de cada acorde."
+]
+},
+{
+"t": "tool",
+"tool": "backing",
+"cfg": {
+"prog": "C7M E7 | Am7 A7 | Dm7 Db7 | C7M",
+"bpm": 76,
+"style": "bossa"
+}
+},
+{
+"t": "criteria",
+"items": [
+"Você diz para onde aponta cada dominante.",
+"As vozes andam por graus nas passagens."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"Você toca a secundária com a escala do tom e soa errado.",
+"A secundária traz uma nota de fora (o Dó# de A7, o Sol# de E7). É essa nota que leva ao alvo."
+]
+]
+},
+{
+"t": "apply",
+"p": "Ache e toque as dominantes secundárias da música-núcleo."
+},
+{
+"t": "challenge",
+"p": "Ponha um subV em cada II–V de uma bossa que você conhece."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "Qual é a dominante secundária de Am7 em Dó?",
+"o": [
+"A7",
+"E7",
+"D7",
+"B7"
+],
+"a": 1,
+"why": "O V7 de Lá é Mi."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+},
+"t-polegar": {
+"id": "t-polegar",
+"ax": "T",
+"title": "Polegar independente",
+"min": 15,
+"mods": [
+"T58"
+],
+"summary": "Baixo andando sozinho com melodia por cima.",
+"sections": [
+{
+"t": "goal",
+"text": "Manter o polegar em semínimas constantes enquanto os dedos tocam uma melodia sincopada."
+},
+{
+"t": "concept",
+"h": "Independência",
+"p": [
+"O polegar vira metrônomo: não espera os dedos e não se adianta. Os dedos tocam a melodia nos contratempos, por cima dele. É a base do arranjo solo e do fingerstyle."
+]
+},
+{
+"t": "ex",
+"cfg": {
+"title": "Polegar em semínimas, melodia nos contratempos",
+"caption": "Lá menor.",
+"gen": "notes",
+"n": [
+[
+0,
+5,
+0,
+1,
+"p",
+"",
+false
+],
+[
+1,
+4,
+2,
+1,
+"p",
+"",
+false
+],
+[
+2,
+5,
+0,
+1,
+"p",
+"",
+false
+],
+[
+3,
+4,
+2,
+1,
+"p",
+"",
+false
+],
+[
+0.5,
+1,
+0,
+1,
+"a",
+"",
+false
+],
+[
+1.5,
+2,
+1,
+1,
+"m",
+"",
+false
+],
+[
+2.5,
+2,
+3,
+1,
+"m",
+"",
+false
+],
+[
+3.5,
+1,
+0,
+1,
+"a",
+"",
+false
+]
+],
+"bpm": 70
+}
+},
+{
+"t": "steps",
+"h": "Prática",
+"items": [
+"Só polegar, Lá e Mi alternados, 1 minuto a 70.",
+"Toque o exemplo. Depois mude a melodia mantendo o polegar.",
+"Melodia de uma música conhecida por cima do polegar constante.",
+"Registre o BPM."
+]
+},
+{
+"t": "tool",
+"tool": "metronome",
+"cfg": {
+"bpm": 70,
+"sub": 2,
+"beats": 4,
+"mode": "normal"
+}
+},
+{
+"t": "log",
+"kind": "bpm",
+"ex": "polegar",
+"label": "BPM com polegar constante e melodia"
+},
+{
+"t": "criteria",
+"items": [
+"O polegar não muda quando a melodia muda."
+]
+},
+{
+"t": "errors",
+"items": [
+[
+"O polegar para nas síncopes.",
+"Volte para só uma nota de melodia por compasso e aumente aos poucos."
+]
+]
+},
+{
+"t": "apply",
+"p": "Base do arranjo solo do ciclo."
+},
+{
+"t": "challenge",
+"p": "Polegar em colcheias com melodia em semínimas."
+},
+{
+"t": "quiz",
+"q": [
+{
+"q": "O que o polegar faz no polegar independente?",
+"o": [
+"Segue a melodia",
+"Mantém o pulso constante",
+"Só toca nos tempos fortes da melodia",
+"Toca acordes"
+],
+"a": 1,
+"why": "Ele é o metrônomo do arranjo."
+}
+]
+},
+{
+"t": "layers"
+}
+]
+}
+}
+}
