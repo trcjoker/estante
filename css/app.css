@@ -469,3 +469,5 @@ svg.jmap{min-width:880px;width:100%;height:auto;display:block}
 .libsec{margin-top:26px}
 .libsec h2{font-size:1.2rem;margin-bottom:10px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+
+.chords figure.now{outline:3px solid var(--hot);outline-offset:3px;border-radius:12px}

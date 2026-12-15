@@ -15,6 +15,16 @@ A.ctx = () => {
 };
 A.out = () => { A.ctx(); return master; };
 
+// --- dono de cada som: permite parar na hora o que uma ferramenta já agendou ---
+const live = new Set(); let owner = null;
+A.with = (o, fn) => { const p = owner; owner = o; try { return fn(); } finally { owner = p; } };
+const reg = (node, g) => { const r = {node, g, owner}; live.add(r); node.onended = () => live.delete(r); };
+A.liveCount = () => live.size;
+A.cancel = o => {
+  if (!ctx) return; const now = ctx.currentTime;
+  live.forEach(r => { if (o === undefined || r.owner === o) { try { r.g.gain.cancelScheduledValues(now); r.g.gain.setValueAtTime(r.g.gain.value, now); r.g.gain.setTargetAtTime(0.0001, now, 0.012); r.node.stop(now + 0.06); } catch (e) {} live.delete(r); } });
+};
+
 // --- corda dedilhada ---
 const ks = new Map();
 function ksBuffer(midi) {
@@ -38,7 +48,7 @@ A.pluck = (midi, when = 0, vel = 0.7, dur = 2.2) => {
   const c = A.ctx(), t = when || c.currentTime;
   const s = c.createBufferSource(); s.buffer = ksBuffer(Math.round(midi));
   const g = c.createGain(); g.gain.setValueAtTime(vel, t); g.gain.setTargetAtTime(0.0001, t + dur, 0.06);
-  s.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.4);
+  s.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.4); reg(s, g);
   return t;
 };
 A.strum = (midis, when = 0, gap = 0.028, vel = 0.6) => { const t = when || A.ctx().currentTime; midis.forEach((m, i) => A.pluck(m, t + i * gap, vel)); };
@@ -46,7 +56,7 @@ A.arp = (midis, gap = 0.32) => { const t = A.ctx().currentTime; midis.forEach((m
 A.tone = (t, f, v, len, type = 'sine') => {
   const c = A.ctx(), o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f;
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.02);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + len + 0.02); reg(o, g);
 };
 A.beep = () => { const t = A.ctx().currentTime + 0.02; A.tone(t, 880, 0.4, 0.18); A.tone(t + 0.22, 1320, 0.4, 0.25); };
 let noiseBuf = null;
@@ -55,20 +65,20 @@ A.hat = (t, v = 0.15, len = 0.04) => {
   if (!noiseBuf) { noiseBuf = c.createBuffer(1, c.sampleRate * 0.3, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
   const s = c.createBufferSource(); s.buffer = noiseBuf; const h = c.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = 7000;
   const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  s.connect(h); h.connect(g); g.connect(master); s.start(t); s.stop(t + len + 0.02);
+  s.connect(h); h.connect(g); g.connect(master); s.start(t); s.stop(t + len + 0.02); reg(s, g);
 };
 A.kick = (t, v = 0.5) => {
   const c = A.ctx(), o = c.createOscillator(), g = c.createGain();
   o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.3);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.3); reg(o, g);
 };
 A.bass = (midi, t, dur, v = 0.45) => {
   const c = A.ctx(), o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
   o.type = 'triangle'; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
   f.type = 'lowpass'; f.frequency.value = 900;
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01); g.gain.setTargetAtTime(0.0001, t + dur * 0.85, 0.05);
-  o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.3);
+  o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.3); reg(o, g);
 };
 
 // --- metrônomo ---
@@ -86,8 +96,9 @@ class Metro {
     const c = A.ctx(); this.next = c.currentTime + 0.08; this.step = 0; this.on = true;
     clearInterval(this.timer); this.timer = setInterval(() => this.sched(), 25);
   }
-  stop() { this.on = false; clearInterval(this.timer); }
-  sched() {
+  stop() { this.on = false; clearInterval(this.timer); A.cancel(this); }
+  sched() { A.with(this, () => this._sched()); }
+  _sched() {
     const c = A.ctx(), spb = 60 / this.bpm / this.sub;
     while (this.next < c.currentTime + 0.12) {
       const per = this.beats * this.sub, inBar = this.step % per, bar = Math.floor(this.step / per);
@@ -180,11 +191,12 @@ A.Backing = class {
     this.timeline = []; let acc = 0; this.items.forEach((it, i) => { this.timeline.push({i, start: acc, len: it.beats * 4}); acc += it.beats * 4; }); this.total = acc;
     clearInterval(this.timer); this.timer = setInterval(() => this.sched(), 25);
   }
-  stop() { this.on = false; clearInterval(this.timer); }
-  sched() {
+  stop() { this.on = false; clearInterval(this.timer); A.cancel(this); }
+  sched() { A.with(this, () => this._sched()); }
+  _sched() {
     const c = A.ctx(), sixteenth = 60 / this.bpm / 4, st = STYLES[this.style] || STYLES.balada;
     while (this.next < c.currentTime + 0.15) {
-      if (this.step >= this.total) { if (!this.loop) { this.stop(); this.onChord && this.onChord(-1); return; } this.step = 0; }
+      if (this.step >= this.total) { if (!this.loop) { this.on = false; clearInterval(this.timer); this.onChord && this.onChord(-1); return; } this.step = 0; }
       const seg = this.timeline.find(s => this.step >= s.start && this.step < s.start + s.len);
       const it = this.items[seg.i], ch = {...it.c, root: E.M.pcm(it.c.root + this.transpose), bass: it.c.bass == null ? null : E.M.pcm(it.c.bass + this.transpose)};
       const pos = this.step - seg.start, barPos = this.step % 16, cyc = st.two ? this.step % 32 : barPos;

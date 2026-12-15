@@ -87,7 +87,8 @@ T.ex = (el, cfg = {}) => {
   const ev = EX.build(cfg).sort((a, b) => a.t - b.t || b.s - a.s);
   if (!ev.length) { el.innerHTML = '<p class="hint">Exemplo indisponível.</p>'; return {stop() {}}; }
   const total = Math.max(...ev.map(e => e.t + e.d)), bpm = cfg.bpm || 70;
-  let speed = cfg.speed || 0.75, loop = !!cfg.loop, playing = false, timers = [], stepI = -1, count = cfg.count !== false;
+  let speed = cfg.speed || 0.75, loop = !!cfg.loop, playing = false, timers = [], stepI = -1, count = cfg.count !== false, pausedAt = null, t0 = 0, from = 0;
+  const me = {};
   const PX = cfg.px || 54, W = Math.max(360, total * PX + 70), x = t => 54 + t * PX;
   const fs = ev.map(e => e.f), lo = Math.max(0, Math.min(...fs) - 1), hi = Math.max(lo + 4, Math.max(...fs) + 1);
   const single = new Set(ev.map(e => e.t)).size === ev.length;
@@ -115,7 +116,7 @@ T.ex = (el, cfg = {}) => {
       <div class="ex-stage">${cfg.board !== false ? `<div class="fb-scroll ex-board">${T.fretSVG({from: lo, to: hi, marks: marks()})}</div>` : ''}
       ${cfg.staff !== false && single ? `<div class="st-scroll">${staffSVG(ev, W, x, flat)}</div>` : ''}
       <div class="st-scroll">${tab()}</div></div>
-      <div class="ex-ctl"><button class="btn primary" data-play>${playing ? 'Parar' : 'Tocar'}</button>
+      <div class="ex-ctl"><button class="btn primary" data-play>${playing ? '⏸ Pausar' : pausedAt != null ? '▶ Continuar' : '▶ Tocar'}</button>${playing || pausedAt != null ? '<button class="btn" data-restart>⏮ Início</button>' : ''}
         <div class="seg">${[0.5, 0.75, 1, 1.25].map(s => `<button class="pill${s === speed ? ' on' : ''}" data-sp="${s}">${Math.round(bpm * s)}</button>`).join('')}<span class="lbl">BPM</span></div>
         <button class="pill${loop ? ' on' : ''}" data-loop>Loop</button><button class="pill${count ? ' on' : ''}" data-count>Contagem</button><button class="pill" data-step>Passo a passo</button></div>
       <p class="hint ex-legend"><span style="color:${RHC.p}">p</span> polegar · <span style="color:${RHC.i}">i</span> indicador · <span style="color:${RHC.m}">m</span> médio · <span style="color:${RHC.a}">a</span> anelar${ev.some(e => e.lh) ? ' · números em cima: dedos da mão esquerda' : ''}</p></div>`;
@@ -128,20 +129,27 @@ T.ex = (el, cfg = {}) => {
     const ph = el.querySelector('.tb-ph'); if (ph) { ph.setAttribute('x1', x(t)); ph.setAttribute('x2', x(t)); }
     const sc = ph && ph.closest('.st-scroll'); if (sc && (x(t) > sc.scrollLeft + sc.clientWidth * 0.7 || x(t) < sc.scrollLeft)) sc.scrollLeft = x(t) - 60;
   };
-  const stop = () => { playing = false; timers.forEach(clearTimeout); timers = []; light(-1); };
-  const play = () => {
-    const c = A.ctx(), spb = 60 / (bpm * speed); let t0 = c.currentTime + 0.12;
-    if (count) { for (let k = 0; k < (cfg.beatsPerBar || 4); k++) A.tone(t0 + k * spb, k ? 1000 : 1500, 0.35, 0.05); t0 += (cfg.beatsPerBar || 4) * spb; }
-    playing = true;
-    ev.forEach((e, i) => { const when = t0 + e.t * spb; A.pluck(M.midiAt(e.s, e.f), when, e.lig ? 0.45 : (e.rh === 'p' ? 0.75 : 0.62), Math.max(0.4, e.d * spb + 0.3)); timers.push(setTimeout(() => light(i), (when - c.currentTime) * 1000)); });
-    timers.push(setTimeout(() => { if (!playing) return; if (loop) { count = false; play(); } else { stop(); draw(); } }, (t0 + total * spb - c.currentTime) * 1000));
+  const halt = () => { playing = false; timers.forEach(clearTimeout); timers = []; A.cancel(me); };
+  const stop = () => { halt(); pausedAt = null; light(-1); };
+  const spb = () => 60 / (bpm * speed);
+  const pause = () => { const t = Math.max(0, (A.ctx().currentTime - t0) / spb()); halt(); const ts = [...new Set(ev.map(e => e.t))].filter(q => q <= t); pausedAt = ts.length ? ts[ts.length - 1] : 0; draw(); const k = ev.findIndex(e => e.t === pausedAt); light(k); };
+  const play = (start = 0, withCount = count) => {
+    halt(); pausedAt = null; from = start;
+    const c = A.ctx(), q = spb(); let s0 = c.currentTime + 0.12;
+    A.with(me, () => {
+      if (withCount) { for (let k = 0; k < (cfg.beatsPerBar || 4); k++) A.tone(s0 + k * q, k ? 1000 : 1500, 0.35, 0.05); s0 += (cfg.beatsPerBar || 4) * q; }
+      t0 = s0 - start * q; playing = true;
+      ev.forEach((e, i) => { if (e.t < start) return; const when = t0 + e.t * q; A.pluck(M.midiAt(e.s, e.f), when, e.lig ? 0.45 : (e.rh === 'p' ? 0.75 : 0.62), Math.max(0.4, e.d * q + 0.3)); timers.push(setTimeout(() => light(i), (when - c.currentTime) * 1000)); });
+    });
+    timers.push(setTimeout(() => { if (!playing) return; if (loop) play(0, false); else { playing = false; timers = []; light(-1); draw(); } }, (t0 + total * q - c.currentTime) * 1000 + 250));
   };
   el.onclick = e => {
     const dot = e.target.closest('.fb-dot'); if (dot) { A.pluck(M.midiAt(+dot.dataset.s, +dot.dataset.f)); return; }
     const n = e.target.closest('.tb-n'); if (n) { const k = +n.dataset.ev; A.pluck(M.midiAt(ev[k].s, ev[k].f)); light(k); return; }
     const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
-    if ('play' in d) { if (playing) { stop(); draw(); } else { stop(); draw(); play(); el.querySelector('[data-play]').textContent = 'Parar'; } return; }
-    if (d.sp) { speed = +d.sp; const was = playing; stop(); draw(); if (was) play(); return; }
+    if ('play' in d) { if (playing) pause(); else { const st = pausedAt; stepI = -1; play(st ?? 0, count); draw(); } return; }
+    if ('restart' in d) { stop(); play(0, count); draw(); return; }
+    if (d.sp) { const was = playing; if (was) pause(); speed = +d.sp; if (was) play(pausedAt ?? 0, false); draw(); return; }
     if ('loop' in d) { loop = !loop; t.classList.toggle('on', loop); return; }
     if ('count' in d) { count = !count; t.classList.toggle('on', count); return; }
     if ('step' in d) { stop(); const times = [...new Set(ev.map(q => q.t))]; const curT = stepI >= 0 ? ev[stepI].t : -1; const nt = times.find(q => q > curT) ?? times[0]; stepI = ev.findIndex(q => q.t === nt); ev.filter(q => q.t === nt).forEach(q => A.pluck(M.midiAt(q.s, q.f), 0, 0.7, 1.2)); light(stepI); t.textContent = 'Próxima nota'; return; }

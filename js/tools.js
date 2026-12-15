@@ -25,7 +25,7 @@ T.metronome = (el, cfg = {}) => {
       <div class="seg-row"><span class="lbl">Compasso</span>${[2,3,4,5,6,7].map(b => `<button class="pill${b === m.beats ? ' on' : ''}" data-beats="${b}">${b}/4</button>`).join('')}</div>
       <div class="seg-row"><span class="lbl">Subdivisão</span>${[[1,'♩'],[2,'colcheia'],[3,'tercina'],[4,'semicolcheia']].map(([s, t]) => `<button class="pill${s === m.sub ? ' on' : ''}" data-sub="${s}">${t}</button>`).join('')}</div>
       <div class="seg-row"><span class="lbl">Modo</span>${[['normal','Todos os tempos'],['24','Só 2 e 4'],['gap','Some e volta']].map(([k, t]) => `<button class="pill${k === mode ? ' on' : ''}" data-mode="${k}">${t}</button>`).join('')}</div>
-      <div class="row"><button class="btn primary" data-play>${m.on ? 'Parar' : 'Tocar'}</button><button class="btn" data-tap>Tap</button></div>
+      <div class="row"><button class="btn primary" data-play>${m.on ? '⏹ Parar' : '▶ Tocar'}</button><button class="btn" data-tap>Tap</button></div>
       <p class="hint">Toque nos números dos tempos para trocar entre acento, normal e mudo.</p></div>`;
   };
   m.cb = (b, silent) => { const x = el.querySelectorAll('.beat'); x.forEach((n, i) => n.classList.toggle('now', i === b && !silent)); };
@@ -152,24 +152,27 @@ T.fretboard = (el, cfg = {}) => {
   };
   el.onchange = e => {
     const k = e.target.dataset.k; if (!k) return; let v = e.target.value;
-    if (k === 'root') st.root = +v; else if (k === 'scale') { st.scale = v || null; st.nps = -1; } else if (k === 'nps') { st.nps = +v; st.region = -1; } else if (k === 'arp') st.arp = v === '-' ? null : v === 'maj' ? '' : v;
+    stopAnim(); if (k === 'root') st.root = +v; else if (k === 'scale') { st.scale = v || null; st.nps = -1; } else if (k === 'nps') { st.nps = +v; st.region = -1; } else if (k === 'arp') st.arp = v === '-' ? null : v === 'maj' ? '' : v;
     draw();
   };
+  const animMe = {};
+  const stopAnim = (cut = true) => { clearInterval(timer); timer = null; if (cut) A.cancel(animMe); el.querySelectorAll('.fb-dot.flash').forEach(d => d.classList.remove('flash')); const b = el.querySelector('[data-anim]'); if (b) { b.textContent = 'Tocar em ordem'; b.classList.remove('on'); } };
   const animate = () => {
-    clearInterval(timer);
+    if (timer) return stopAnim();
+    const b = el.querySelector('[data-anim]'); if (b) { b.textContent = '⏹ Parar'; b.classList.add('on'); }
     const ms = marks().map(mk => ({...mk, m: M.midiAt(mk.s, mk.f)})).sort((a, b) => a.m - b.m || a.s - b.s);
     const seen = new Set(), seq = ms.filter(mk => !seen.has(mk.m) && seen.add(mk.m));
     const full = seq.concat(seq.slice(0, -1).reverse());
     let i = 0;
     timer = setInterval(() => {
       el.querySelectorAll('.fb-dot.flash').forEach(d => d.classList.remove('flash'));
-      if (i >= full.length) return clearInterval(timer);
-      const mk = full[i++]; A.pluck(mk.m, 0, 0.7, 1);
+      if (i >= full.length) return stopAnim(false);
+      const mk = full[i++]; A.with(animMe, () => A.pluck(mk.m, 0, 0.7, 1));
       const d = el.querySelector(`.fb-dot[data-k="${mk.s}-${mk.f}"]`); if (d) d.classList.add('flash');
     }, 360);
   };
   draw();
-  return {stop: () => clearInterval(timer)};
+  return {stop: () => stopAnim()};
 };
 
 // ---------------- diagramas de acorde ----------------
@@ -237,13 +240,23 @@ T.voicelead = (el, cfg = {}) => {
     el.innerHTML = `<div class="ctrls"><label class="sel grow">Progressão <input data-k="prog" value="${esc(st.prog)}"></label>
       <label class="sel">Distribuição <select data-k="dist">${opts(DIST.filter(d => ['drop2','drop3','shell','drop24'].includes(d[0])), st.dist)}</select></label>
       <label class="sel">Cordas <select data-k="set">${opts(M.SETS[st.dist].map((s, i) => [i, M.SET_NAMES(s)]), st.set)}</select></label>
-      <button class="btn" data-play>Tocar a sequência</button></div>${body}<p class="hint">Cada linha mostra o caminho de uma voz. Em parênteses, o grau no acorde.</p>`;
+      <button class="btn" data-play>${vlOn ? '⏹ Parar' : '▶ Tocar a sequência'}</button></div>${body}<p class="hint">Cada linha mostra o caminho de uma voz. Em parênteses, o grau no acorde.</p>`;
     if (path) bindChords(el.querySelector('.chords'), path);
     el._path = path;
   };
-  el.addEventListener('click', e => { if (e.target.closest('[data-play]') && el._path) { const t0 = A.ctx().currentTime; el._path.forEach((v, i) => A.strum(v.midis, t0 + i * 1.4)); } });
-  el.onchange = e => { const k = e.target.dataset.k; if (!k) return; st[k] = k === 'prog' ? e.target.value : (k === 'dist' ? e.target.value : +e.target.value); if (k === 'dist') st.set = 0; draw(); };
-  draw(); return {stop() { clearTimeout(timer); }};
+  const vlMe = {}; let vlOn = false, vlT = [];
+  const vlStop = () => { vlOn = false; vlT.forEach(clearTimeout); vlT = []; A.cancel(vlMe); el.querySelectorAll('.chords figure.now').forEach(f => f.classList.remove('now')); const b = el.querySelector('[data-play]'); if (b) b.textContent = '▶ Tocar a sequência'; };
+  el.addEventListener('click', e => {
+    if (!e.target.closest('[data-play]') || !el._path) return;
+    if (vlOn) return vlStop();
+    vlOn = true; e.target.closest('[data-play]').textContent = '⏹ Parar';
+    const c = A.ctx(), t0 = c.currentTime + 0.05, figs = el.querySelectorAll('.chords figure');
+    A.with(vlMe, () => el._path.forEach((v, i) => A.strum(v.midis, t0 + i * 1.4)));
+    el._path.forEach((v, i) => vlT.push(setTimeout(() => { figs.forEach((f, k) => f.classList.toggle('now', k === i)); }, i * 1400 + 50)));
+    vlT.push(setTimeout(vlStop, el._path.length * 1400 + 1200));
+  });
+  el.onchange = e => { const k = e.target.dataset.k; if (!k) return; vlStop(); st[k] = k === 'prog' ? e.target.value : (k === 'dist' ? e.target.value : +e.target.value); if (k === 'dist') st.set = 0; draw(); };
+  draw(); return {stop() { clearTimeout(timer); vlStop(); }};
 };
 
 // ---------------- acompanhamento ----------------
@@ -256,7 +269,7 @@ T.backing = (el, cfg = {}) => {
       <label class="sel">Estilo <select data-k="style">${opts([['balada','Balada'],['bossa','Bossa nova'],['neo','Neo-soul'],['swing','Swing']], b.style)}</select></label>
       <label class="sel">BPM <input data-k="bpm" type="number" min="40" max="220" value="${b.bpm}"></label>
       <label class="sel">Transpor <select data-k="transpose">${opts([...Array(12).keys()].map(k => [k, k ? '+' + k : 'original']), b.transpose)}</select></label></div>
-      <div class="row"><button class="btn primary" data-play>${b.on ? 'Parar' : 'Tocar'}</button>
+      <div class="row"><button class="btn primary" data-play>${b.on ? '⏹ Parar' : '▶ Tocar'}</button>
       ${[['ch','Acordes'],['bs','Baixo'],['dr','Percussão']].map(([k, t]) => `<button class="pill${b.mute[k] ? '' : ' on'}" data-mute="${k}">${t}</button>`).join('')}</div>`;
   };
   const hl = i => el.querySelectorAll('.pch').forEach((n, k) => n.classList.toggle('now', k === i));
@@ -286,11 +299,12 @@ T.groove = (el, cfg = {}, ctx = {}) => {
     el.innerHTML = `${cfg.caption ? `<p class="cap">${esc(cfg.caption)}</p>` : ''}<div class="grid">${ROWS.map(([r, t]) => `<div class="grow-row"><button class="gl${mute[r] ? ' off' : ''}" data-mute="${r}">${t}</button><div class="cells">${[...Array(16).keys()].map(i => `<button class="cell${g.rows[r].includes(i) ? ' on' : ''}${i % 4 === 0 ? ' beat' : ''}${i === 8 ? ' bar' : ''}" data-r="${r}" data-i="${i}" aria-label="${t} ${i + 1}"></button>`).join('')}</div></div>`).join('')}
       <div class="grow-row"><span class="gl ghost"></span><div class="cells count">${[...Array(16).keys()].map(i => `<span>${six ? ['1', 'e', '&', 'a'][i % 4].replace('1', String(Math.floor(i / 4) % 2 + 1)) : i % 2 ? 'e' : (i / 2) % 4 + 1}</span>`).join('')}</div></div></div>
       <div class="ctrls"><label class="sel grow">Acordes (um por compasso) <input data-k="prog" value="${esc(g.prog)}"></label><label class="sel">BPM <input data-k="bpm" type="number" min="40" max="200" value="${g.bpm}"></label></div>
-      <div class="row"><button class="btn primary" data-play>${on ? 'Parar' : 'Tocar'}</button><button class="btn" data-save>Salvar esta levada</button></div>
+      <div class="row"><button class="btn primary" data-play>${on ? '⏹ Parar' : '▶ Tocar'}</button><button class="btn" data-save>Salvar esta levada</button></div>
       <p class="hint">${six ? 'Cada casa é uma semicolcheia; dois compassos de 2/4.' : 'Cada casa é uma colcheia; dois compassos.'} Toque nas casas para ligar ou desligar ataques, e nos nomes das linhas para silenciar uma camada.</p>`;
   };
   const chords = () => g.prog.split(/\s+/).filter(Boolean).map(M.parseChord).filter(Boolean);
-  const sched = () => {
+  const me = {};
+  const sched = () => A.with(me, () => {
     const c = A.ctx(), eighth = 60 / g.bpm / (six ? 4 : 2);
     while (next < c.currentTime + 0.12) {
       const i = step % 16, cs = chords(), ch = cs[Math.floor(i / 8) % Math.max(1, cs.length)] || M.parseChord('C');
@@ -300,17 +314,17 @@ T.groove = (el, cfg = {}, ctx = {}) => {
       setTimeout(() => el.querySelectorAll('.cells:not(.count)').forEach(row => row.querySelectorAll('.cell').forEach((n, k) => n.classList.toggle('now', k === ii))), d);
       next += eighth; step++;
     }
-  };
+  });
   el.onclick = e => {
     const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
     if (d.r) { const a = g.rows[d.r], i = +d.i, k = a.indexOf(i); k >= 0 ? a.splice(k, 1) : a.push(i); t.classList.toggle('on'); return; }
     if (d.mute) { mute[d.mute] = !mute[d.mute]; t.classList.toggle('off'); return; }
-    if ('play' in d) { if (on) { on = false; clearInterval(timer); } else { A.ctx(); on = true; step = 0; next = A.ctx().currentTime + 0.08; timer = setInterval(sched, 25); } }
+    if ('play' in d) { if (on) { on = false; clearInterval(timer); A.cancel(me); el.querySelectorAll('.cell.now').forEach(n => n.classList.remove('now')); } else { A.ctx(); on = true; step = 0; next = A.ctx().currentTime + 0.08; timer = setInterval(sched, 25); } }
     if ('save' in d) { E.S.set(key, g); t.textContent = 'Salva'; return; }
     draw();
   };
   el.onchange = e => { const k = e.target.dataset.k; if (k) g[k] = k === 'bpm' ? +e.target.value : e.target.value; };
-  draw(); return {stop: () => { on = false; clearInterval(timer); }};
+  draw(); return {stop: () => { on = false; clearInterval(timer); A.cancel(me); }};
 };
 function chordUpper(c) { const pcs = M.chordPcs(c), out = []; let p = 55; const ord = pcs.slice(1).concat(pcs[0]).slice(0, 3); for (const pc of ord) { while (M.pcm(p) !== pc) p++; out.push(p); p++; } return out; }
 
@@ -373,8 +387,10 @@ T.ear = (el, cfg = {}, ctx = {}) => {
         play: () => { const t = A.ctx().currentTime; cad.forEach((c, i) => A.strum([tonic + [0,5,7,0][i]].concat(c), t + i * 0.8, 0.02, 0.45)); A.pluck(target, t + 3.6, 0.8, 2); },
         opts: st.level > 1 ? names : ['1','2','3','4','5','6','7']};
     }
-    draw(); setTimeout(() => st.q.play(), 150);
+    draw(); clearTimeout(earT); earT = setTimeout(() => playQ(), 150);
   };
+  const earMe = {}; let earT = null;
+  const playQ = () => { A.cancel(earMe); A.with(earMe, () => st.q.play()); };
   const draw = () => {
     el.innerHTML = `<div class="ear">${cfg.fixed ? '' : `<div class="seg-row">${modes.map(([k, t]) => `<button class="pill${k === st.mode ? ' on' : ''}" data-mode="${k}">${t}</button>`).join('')}</div>`}
       ${cfg.fixed || st.mode === 'interval' || st.mode === 'inversion' ? '' : `<div class="seg-row"><span class="lbl">Nível</span><button class="pill${st.level === 1 ? ' on' : ''}" data-lv="1">${st.mode === 'chord' ? 'Tétrades' : 'Diatônico'}</button><button class="pill${st.level === 2 ? ' on' : ''}" data-lv="2">${st.mode === 'chord' ? 'Com extensões' : 'Cromático'}</button></div>`}
@@ -386,21 +402,21 @@ T.ear = (el, cfg = {}, ctx = {}) => {
   const save = ok => { const k = 'ear/' + st.mode + '/' + today(); const cur = E.S.get(k, {mode: st.mode, date: today(), right: 0, total: 0}); cur.right += ok ? 1 : 0; cur.total += 1; E.S.set(k, cur); };
   el.onclick = e => {
     const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
-    if (d.mode) { st.mode = d.mode; st.q = null; draw(); return; }
+    if (d.mode) { A.cancel(earMe); st.mode = d.mode; st.q = null; draw(); return; }
     if (d.lv) { st.level = +d.lv; st.q = null; draw(); return; }
-    if ('again' in d) { if (!st.q) return newQ(); st.q.play(); return; }
-    if ('only' in d) { A.pluck(st.q.target, 0, 0.8, 2); return; }
-    if ('next' in d) { if (st.limit && st.total >= st.limit) return done(); return newQ(); }
+    if ('again' in d) { if (!st.q) return newQ(); playQ(); return; }
+    if ('only' in d) { A.cancel(earMe); A.with(earMe, () => A.pluck(st.q.target, 0, 0.8, 2)); return; }
+    if ('next' in d) { A.cancel(earMe); if (st.limit && st.total >= st.limit) return done(); return newQ(); }
     if (d.a && st.q && !st.answered) {
       st.answered = true; st.total++; const ok = d.a === st.q.ans; if (ok) st.right++; save(ok); st.log.push(ok);
       draw();
       el.querySelectorAll('.ans').forEach(b => { if (b.dataset.a === st.q.ans) b.classList.add('right'); else if (b.dataset.a === d.a) b.classList.add('wrong'); });
       el.querySelector('.ear-fb').textContent = ok ? 'Certo.' : 'Era ' + st.q.ans + '.';
-      if (st.mode === 'degree') { const t0 = A.ctx().currentTime + 0.3, res = resolve(st.q.deg).map(x => st.q.tonic + x); res.forEach((m, i) => A.pluck(m, t0 + i * 0.4, 0.6, 1)); }
+      if (st.mode === 'degree') { A.cancel(earMe); const t0 = A.ctx().currentTime + 0.3, res = resolve(st.q.deg).map(x => st.q.tonic + x); A.with(earMe, () => res.forEach((m, i) => A.pluck(m, t0 + i * 0.4, 0.6, 1))); }
     }
   };
   const done = () => { const r = {right: st.right, total: st.total, pct: Math.round(st.right / st.total * 100)}; el.innerHTML = `<div class="result"><b>${r.pct}%</b><span>${r.right} de ${r.total} certas</span></div>`; ctx.onResult && ctx.onResult(r); };
-  draw(); return {stop() {}};
+  draw(); return {stop() { clearTimeout(earT); A.cancel(earMe); }};
 };
 function resolve(d) { const up = {11: [11, 12], 10: [10, 9, 7, 5, 4, 2, 0], 9: [9, 7, 5, 4, 2, 0], 8: [8, 7, 5, 4, 2, 0], 7: [7, 5, 4, 2, 0], 6: [6, 7, 5, 4, 2, 0], 5: [5, 4, 2, 0], 4: [4, 2, 0], 3: [3, 2, 0], 2: [2, 0], 1: [1, 0], 0: [0]}; return up[d] || [d, 0]; }
 function voiceClose(r, q) { const c = M.CH[q]; return c.i.map(x => r + x).sort((a, b) => a - b); }
@@ -471,7 +487,8 @@ T.reading = (el, cfg = {}) => {
   function noteName(d) { const m = midiOf(d); return M.name(m, flatKey()); }
   const finger = m => { const open = {1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 40}; for (const s of [1,2,3,4,5,6]) { const f = m - open[s]; if (f >= 0 && f <= 4) return {s, f}; } return null; };
   function btnLabel(mode, idle) { if (run && run.mode === mode) return '⏸ Pausar'; if (paused && paused.mode === mode) return '▶ Continuar'; return '▶ ' + idle; }
-  const halt = () => { if (!run) return; run.on = false; clearInterval(run.iv); run.to.forEach(clearTimeout); run = null; };
+  const rdMe = {};
+  const halt = () => { A.cancel(rdMe); if (!run) return; run.on = false; clearInterval(run.iv); run.to.forEach(clearTimeout); run = null; };
   const stop = () => { halt(); paused = null; el.querySelectorAll('.st-head.now').forEach(h => h.classList.remove('now')); draw(); };
   const pause = () => { if (!run) return; const q = run.q, beat = (A.ctx().currentTime - run.t0) / q - run.count + run.from; const m = run.mode; halt(); paused = {mode: m, beat: Math.max(0, Math.floor(beat))}; draw(); const h = el.querySelectorAll('.st-head')[noteAt(paused.beat)]; h && h.classList.add('now'); };
   const noteAt = beat => { let b = 0; for (let i = 0; i < notes.length; i++) { if (b + notes[i].dur > beat) return i; b += notes[i].dur; } return notes.length - 1; };
@@ -485,15 +502,15 @@ T.reading = (el, cfg = {}) => {
     evs.sort((x, y) => x.t - y.t);
     run = {mode, on: true, t0: c.currentTime + 0.15, evs, k: 0, to: [], count, from, q}; draw();
     const heads = () => el.querySelectorAll('.st-head');
-    run.iv = setInterval(() => {
+    run.iv = setInterval(() => A.with(rdMe, () => {
       if (!run || !run.on) return;
       while (run.k < run.evs.length && run.t0 + run.evs[run.k].t * q < c.currentTime + 0.15) {
         const e = run.evs[run.k++], when = run.t0 + e.t * q, d = Math.max(0, (when - c.currentTime) * 1000);
         if (e.click) A.tone(when, e.click === 2 ? 1560 : 1040, e.click === 2 ? 0.45 : 0.3, 0.05);
         if (e.note != null) { const n = notes[e.note]; if (mode === 'listen') A.pluck(midiOf(n.d) - 12, when, 0.7, n.dur * q + 0.2); run.to.push(setTimeout(() => { heads().forEach(h => h.classList.remove('now')); const h = heads()[e.note]; h && h.classList.add('now'); const sc = el.querySelector('.st-scroll'); if (sc && h) { const r = h.getBoundingClientRect(), sr = sc.getBoundingClientRect(); if (r.right > sr.right - 30) sc.scrollLeft += r.left - sr.left - 60; } }, d)); }
-        if (e.end) run.to.push(setTimeout(stop, d));
+        if (e.end) run.to.push(setTimeout(() => { run && (run.on = false); paused = null; clearInterval(run && run.iv); run = null; el.querySelectorAll('.st-head.now').forEach(h => h.classList.remove('now')); draw(); }, d + 600));
       }
-    }, 25);
+    }), 25);
   };
   el.onclick = e => {
     const hit = e.target.closest('[data-n]');

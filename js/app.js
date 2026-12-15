@@ -7,7 +7,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let C = null;
 let active = [];
 const mount = (el, name, cfg, ctx) => { if (!T[name]) { el.innerHTML = '<p class="hint">Ferramenta indisponível.</p>'; return null; } const i = T[name](el, cfg || {}, ctx || {}); if (i) active.push(i); return i; };
-const cleanup = () => { active.forEach(i => { try { i.stop && i.stop(); } catch (e) {} }); active = []; };
+const cleanup = () => { active.forEach(i => { try { i.stop && i.stop(); } catch (e) {} }); active = []; try { E.A.cancel(); } catch (e) {} };
 const toast = msg => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); };
 const fmtDate = d => { const [y, m, dd] = String(d).split('-'); return dd + '/' + m; };
 const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
@@ -177,7 +177,7 @@ function runSession(s, mode, resume) {
     <div class="fctl"><button class="btn hot" data-play>Iniciar</button><button class="btn" data-plus>+1 min</button><button class="btn" data-prev>Anterior</button><button class="btn" data-next>Próximo</button><button class="btn" data-exit>Sair</button></div></div></div><div class="fbody" id="fb"></div>`;
   document.body.appendChild(f); document.body.style.overflow = 'hidden';
   f.onclick = e => {
-    const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    const t = e.target.closest('.fctl button'); if (!t) return; const d = t.dataset;
     if ('play' in d) togglePlay();
     else if ('plus' in d) { R.left += 60000; if (R.on) R.end += 60000; drawClock(); }
     else if ('prev' in d) { if (R.i > 0) loadBlock(R.i - 1); }
@@ -186,7 +186,7 @@ function runSession(s, mode, resume) {
   };
   loadBlock(R.i, resume ? resume.left : null);
 }
-function stopRunTools() { R.active.forEach(i => { try { i.stop && i.stop(); } catch (e) {} }); R.active = []; }
+function stopRunTools() { R.active.forEach(i => { try { i.stop && i.stop(); } catch (e) {} }); R.active = []; try { A.cancel(); } catch (e) {} }
 function saveResume() { if (!R) return; S.set('resume', {sid: R.s.id, mode: R.mode, i: R.i, left: R.on ? Math.max(0, R.end - Date.now()) : R.left, sec: R.sec, at: Date.now()}); }
 function togglePlay() {
   A.ctx();
@@ -197,7 +197,7 @@ function togglePlay() {
 function drawClock() {
   const s = Math.ceil(R.left / 1000), c = $('#fc'); if (!c) return;
   c.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); c.classList.toggle('end', R.left <= 0);
-  $('#focus [data-play]').textContent = R.on ? 'Pausar' : R.left <= 0 ? 'Tempo! Mais 1 min' : 'Iniciar';
+  $('#focus .fctl [data-play]').textContent = R.on ? 'Pausar' : R.left <= 0 ? 'Tempo! Mais 1 min' : 'Iniciar';
 }
 function loadBlock(i, left) {
   stopRunTools(); clearInterval(R.tick); R.on = false; R.i = i;
@@ -206,7 +206,7 @@ function loadBlock(i, left) {
   $('#fk').textContent = `${R.s.headline || R.s.title} · bloco ${i + 1} de ${R.blocks.length} · ${b.min} min`;
   $('#focus .fh').className = 'fh ax-' + blockAx(b);
   $('#ft').textContent = blockLabel(b);
-  $('#focus [data-next]').textContent = i === R.blocks.length - 1 ? 'Concluir' : 'Próximo';
+  $('#focus .fctl [data-next]').textContent = i === R.blocks.length - 1 ? 'Concluir' : 'Próximo';
   const fb = $('#fb'); fb.innerHTML = ''; fb.scrollTop = 0; $('#focus').scrollTop = 0;
   const add = (name, cfg, ctx) => { const el = document.createElement('div'); el.className = 'tool'; fb.appendChild(el); const inst = T[name](el, cfg || {}, ctx || {}); R.active.push(inst); return el; };
   if (b.k === 'free') {
