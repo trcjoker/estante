@@ -8790,7 +8790,7 @@ false
 "t": "steps",
 "h": "Prática",
 "items": [
-"Gere uma leitura nova e leia na posição V, depois a mesma na posição VIII.",
+"Gere uma leitura nova, toque Praticar com metrônomo e leia na posição V; depois a mesma na posição VIII. Use Mostrar notas só para conferir no fim.",
 "Bata o ritmo de uma linha sincopada com o metrônomo a 60.",
 "Leia 5 minutos de material novo por dia, sem repetir.",
 "Registre o BPM e quantas paradas."
@@ -8800,16 +8800,6 @@ false
 "t": "tool",
 "tool": "reading",
 "cfg": {}
-},
-{
-"t": "tool",
-"tool": "metronome",
-"cfg": {
-"bpm": 60,
-"sub": 2,
-"beats": 4,
-"mode": "normal"
-}
 },
 {
 "t": "criteria",

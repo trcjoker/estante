@@ -409,7 +409,7 @@ function voiceClose(r, q) { const c = M.CH[q]; return c.i.map(x => r + x).sort((
 const RK = {C: {sig: [], name: 'Dó maior'}, G: {sig: ['F#'], name: 'Sol maior'}, D: {sig: ['F#','C#'], name: 'Ré maior'}, F: {sig: ['Bb'], name: 'Fá maior'}, Am: {sig: [], name: 'Lá menor'}, Em: {sig: ['F#'], name: 'Mi menor'}};
 const LETTERS = 'CDEFGAB', NAT = {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11};
 T.reading = (el, cfg = {}) => {
-  let key = cfg.key || 'C', notes = [], timer = null;
+  let key = cfg.key || 'C', notes = [], bpm = cfg.bpm || 60, metro = true, names = false, run = null, paused = null;
   const dia = (L, oct) => LETTERS.indexOf(L) + oct * 7;
   const midiOf = d => { const L = LETTERS[((d % 7) + 7) % 7], oct = Math.floor(d / 7); let m = 12 * (oct + 1) + NAT[L]; const sig = RK[key].sig; if (sig.includes(L + '#')) m++; if (sig.includes(L + 'b')) m--; return m; };
   const gen = () => {
@@ -427,7 +427,7 @@ T.reading = (el, cfg = {}) => {
     }
   };
   const draw = () => {
-    const W = 980, rowH = 120, perRow = 4, rows = 2, H = rows * rowH + 10, line0 = 40; const tsX = 70 + RK[key].sig.length * 12;
+    const W = 980, rowH = 136, perRow = 4, rows = 2, H = rows * rowH + 10, line0 = 40; const tsX = 70 + RK[key].sig.length * 12;
     let g = `<svg viewBox="0 0 ${W} ${H}" class="staff" role="img" aria-label="Leitura">`;
     const yOf = (d, r) => r * rowH + line0 + 4 * 10 - (d - dia('E', 4)) * 5;
     for (let r = 0; r < rows; r++) {
@@ -438,6 +438,8 @@ T.reading = (el, cfg = {}) => {
       g += `<line x1="${W - 10}" x2="${W - 10}" y1="${r * rowH + line0}" y2="${r * rowH + line0 + 40}" class="st-bar"/>`;
     }
     const x0 = tsX + 30, bw = (W - 10 - x0) / perRow;
+    notes.forEach(n => { n.beamStart = false; n.beamed = false; });
+    notes.forEach((n, i) => { const nb = notes[i + 1]; if (n.dur === 0.5 && !n.beamed && nb && nb.dur === 0.5 && nb.bar === n.bar) { n.beamStart = true; nb.beamed = true; } });
     notes.forEach((n, i) => {
       const r = Math.floor(n.bar / perRow), b = n.bar % perRow;
       const before = notes.filter((m, k) => k < i && m.bar === n.bar).reduce((s, m) => s + m.dur, 0);
@@ -446,28 +448,65 @@ T.reading = (el, cfg = {}) => {
       for (let ld = dia('C', 4); ld >= n.d; ld -= 2) g += `<line x1="${x - 10}" x2="${x + 10}" y1="${yOf(ld, r)}" y2="${yOf(ld, r)}" class="st-line"/>`;
       for (let ld = dia('A', 5); ld <= n.d; ld += 2) g += `<line x1="${x - 10}" x2="${x + 10}" y1="${yOf(ld, r)}" y2="${yOf(ld, r)}" class="st-line"/>`;
       g += `<ellipse cx="${x}" cy="${y}" rx="6.5" ry="4.8" transform="rotate(-20 ${x} ${y})" class="st-head${n.dur >= 2 ? ' open' : ''}" data-n="${i}"/>`;
+      g += `<text x="${x}" y="${r * rowH + line0 + 84}" class="st-name" data-nm="${i}">${esc(noteName(n.d))}</text><circle cx="${x}" cy="${y}" r="13" class="st-hit" data-n="${i}"/>`;
       const sx = up ? x + 6 : x - 6, sy2 = up ? y - 32 : y + 32;
-      g += `<line x1="${sx}" x2="${sx}" y1="${y}" y2="${sy2}" class="st-stem"/>`;
-      if (n.dur === 0.5) { const nb = notes[i + 1], pb = notes[i - 1]; const first = !(pb && pb.dur === 0.5 && pb.bar === n.bar && pb.pair !== true && !pb.beamed); if (nb && nb.dur === 0.5 && nb.bar === n.bar && !n.beamed) { n.beamStart = true; nb.beamed = true; nb.up = up; } }
+      if (!n.beamStart && !n.beamed) g += `<line x1="${sx}" x2="${sx}" y1="${y}" y2="${sy2}" class="st-stem"/>`;
     });
-    notes.forEach((n, i) => { if (n.beamStart) { const nb = notes[i + 1]; const up = n.d < dia('B', 4); const y = up ? Math.min(n.y, nb.y) - 32 : Math.max(n.y, nb.y) + 32; const sx1 = up ? n.x + 6 : n.x - 6, sx2 = up ? nb.x + 6 : nb.x - 6; g += `<line x1="${sx1}" x2="${sx2}" y1="${y}" y2="${y}" class="st-beam"/>`; g += `<line x1="${sx1}" x2="${sx1}" y1="${n.y}" y2="${y}" class="st-stem"/><line x1="${sx2}" x2="${sx2}" y1="${nb.y}" y2="${y}" class="st-stem"/>`; } });
+    notes.forEach((n, i) => { if (n.beamStart) { const nb = notes[i + 1]; const up = (n.d + nb.d) / 2 < dia('B', 4); const y = up ? Math.min(n.y, nb.y) - 32 : Math.max(n.y, nb.y) + 32; const sx1 = up ? n.x + 6 : n.x - 6, sx2 = up ? nb.x + 6 : nb.x - 6; g += `<line x1="${sx1}" x2="${sx2}" y1="${y}" y2="${y}" class="st-beam"/>`; g += `<line x1="${sx1}" x2="${sx1}" y1="${n.y}" y2="${y}" class="st-stem"/><line x1="${sx2}" x2="${sx2}" y1="${nb.y}" y2="${y}" class="st-stem"/>`; } });
     for (let b = 1; b < 8; b++) if (b % perRow) g += `<line x1="${x0 + (b % perRow) * bw}" x2="${x0 + (b % perRow) * bw}" y1="${Math.floor(b / perRow) * rowH + line0}" y2="${Math.floor(b / perRow) * rowH + line0 + 40}" class="st-bar"/>`;
     g += '</svg>';
     el.innerHTML = `<div class="ctrls"><label class="sel">Tonalidade <select data-k="key">${opts(Object.entries(RK).map(([k, v]) => [k, v.name]), key)}</select></label>
-      <button class="btn" data-new>Nova leitura</button><button class="btn" data-play>Ouvir</button><label class="sel">BPM <input data-k="bpm" type="number" value="${cfg.bpm || 60}" min="40" max="160"></label></div><div class="st-scroll">${g}</div>
-      <p class="hint">Primeira posição. O violão soa uma oitava abaixo do escrito (o 8 sob a clave). Leia antes de ouvir: o Ouvir serve para conferir depois.</p>`;
+      <label class="sel">BPM <input data-k="bpm" type="number" value="${bpm}" min="30" max="160" inputmode="numeric"></label>
+      <button class="btn" data-new>Nova leitura</button></div>
+      <div class="row"><button class="btn primary" data-practice>${btnLabel('practice', 'Praticar com metrônomo')}</button>
+      <button class="btn" data-play>${btnLabel('listen', 'Ouvir para conferir')}</button>
+      ${run || paused ? '<button class="btn" data-restart>⏮ Do início</button>' : ''}
+      <button class="pill${metro ? ' on' : ''}" data-metro>Metrônomo ${metro ? 'ligado' : 'desligado'}</button>
+      <button class="pill${names ? ' on' : ''}" data-names>${names ? 'Esconder notas' : 'Mostrar notas'}</button></div>
+      <div class="st-scroll${names ? ' names' : ''}">${g}</div>
+      <p class="hint st-info">Praticar: um compasso de contagem e o metrônomo; o cursor mostra onde você deveria estar. Ouvir: toca a leitura para conferir. Toque numa nota para ouvir e ver o nome e a digitação.</p>
+      <p class="hint">Primeira posição. O violão soa uma oitava abaixo do escrito (o 8 sob a clave).</p>`;
+  };
+  const flatKey = () => key === 'F';
+  function noteName(d) { const m = midiOf(d); return M.name(m, flatKey()); }
+  const finger = m => { const open = {1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 40}; for (const s of [1,2,3,4,5,6]) { const f = m - open[s]; if (f >= 0 && f <= 4) return {s, f}; } return null; };
+  function btnLabel(mode, idle) { if (run && run.mode === mode) return '⏸ Pausar'; if (paused && paused.mode === mode) return '▶ Continuar'; return '▶ ' + idle; }
+  const halt = () => { if (!run) return; run.on = false; clearInterval(run.iv); run.to.forEach(clearTimeout); run = null; };
+  const stop = () => { halt(); paused = null; el.querySelectorAll('.st-head.now').forEach(h => h.classList.remove('now')); draw(); };
+  const pause = () => { if (!run) return; const q = run.q, beat = (A.ctx().currentTime - run.t0) / q - run.count + run.from; const m = run.mode; halt(); paused = {mode: m, beat: Math.max(0, Math.floor(beat))}; draw(); const h = el.querySelectorAll('.st-head')[noteAt(paused.beat)]; h && h.classList.add('now'); };
+  const noteAt = beat => { let b = 0; for (let i = 0; i < notes.length; i++) { if (b + notes[i].dur > beat) return i; b += notes[i].dur; } return notes.length - 1; };
+  const start = (mode, from = 0) => {
+    halt(); paused = null; const c = A.ctx(), q = 60 / bpm, count = 4, total = notes.reduce((s, n) => s + n.dur, 0);
+    const evs = []; let b = 0;
+    for (let k = 0; k < count; k++) evs.push({t: k, click: k === 0 ? 2 : 1});
+    if (metro || mode === 'practice') for (let k = Math.ceil(from); k < total; k++) evs.push({t: count + k - from, click: k % 4 === 0 ? 2 : 1});
+    notes.forEach((n, i) => { if (b >= from) evs.push({t: count + b - from, note: i}); b += n.dur; });
+    evs.push({t: count + total - from + 0.5, end: true});
+    evs.sort((x, y) => x.t - y.t);
+    run = {mode, on: true, t0: c.currentTime + 0.15, evs, k: 0, to: [], count, from, q}; draw();
+    const heads = () => el.querySelectorAll('.st-head');
+    run.iv = setInterval(() => {
+      if (!run || !run.on) return;
+      while (run.k < run.evs.length && run.t0 + run.evs[run.k].t * q < c.currentTime + 0.15) {
+        const e = run.evs[run.k++], when = run.t0 + e.t * q, d = Math.max(0, (when - c.currentTime) * 1000);
+        if (e.click) A.tone(when, e.click === 2 ? 1560 : 1040, e.click === 2 ? 0.45 : 0.3, 0.05);
+        if (e.note != null) { const n = notes[e.note]; if (mode === 'listen') A.pluck(midiOf(n.d) - 12, when, 0.7, n.dur * q + 0.2); run.to.push(setTimeout(() => { heads().forEach(h => h.classList.remove('now')); const h = heads()[e.note]; h && h.classList.add('now'); const sc = el.querySelector('.st-scroll'); if (sc && h) { const r = h.getBoundingClientRect(), sr = sc.getBoundingClientRect(); if (r.right > sr.right - 30) sc.scrollLeft += r.left - sr.left - 60; } }, d)); }
+        if (e.end) run.to.push(setTimeout(stop, d));
+      }
+    }, 25);
   };
   el.onclick = e => {
-    const t = e.target.closest('button'); if (!t) return;
-    if ('new' in t.dataset) { gen(); draw(); }
-    if ('play' in t.dataset) {
-      const bpm = +(el.querySelector('[data-k="bpm"]').value) || 60, q = 60 / bpm; const c = A.ctx(); let tt = c.currentTime + 0.2;
-      clearTimeout(timer); const heads = el.querySelectorAll('.st-head');
-      notes.forEach((n, i) => { A.pluck(midiOf(n.d) - 12, tt, 0.7, n.dur * q + 0.2); const d = (tt - c.currentTime) * 1000; setTimeout(() => { heads.forEach(h => h.classList.remove('now')); heads[i] && heads[i].classList.add('now'); }, d); tt += n.dur * q; });
-    }
+    const hit = e.target.closest('[data-n]');
+    if (hit) { const i = +hit.dataset.n, n = notes[i], m = midiOf(n.d), fg = finger(m - 12); A.pluck(m - 12, 0, 0.8, 1.4); const t = el.querySelector(`[data-nm="${i}"]`); if (t) t.classList.add('rev'); const info = el.querySelector('.st-info'); if (info) info.textContent = `Nota ${i + 1}: ${noteName(n.d)}` + (fg ? ` · corda ${fg.s}, ${fg.f ? 'casa ' + fg.f : 'solta'}` : ''); return; }
+    const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    if ('new' in d) { stop(); gen(); draw(); }
+    else if ('play' in d || 'practice' in d) { const m = 'play' in d ? 'listen' : 'practice'; if (run && run.mode === m) pause(); else if (paused && paused.mode === m) start(m, paused.beat); else start(m); }
+    else if ('restart' in d) { const m = (run || paused || {}).mode || 'practice'; start(m); }
+    else if ('metro' in d) { metro = !metro; if (!run) draw(); else { t.classList.toggle('on', metro); t.textContent = 'Metrônomo ' + (metro ? 'ligado' : 'desligado'); } }
+    else if ('names' in d) { names = !names; el.querySelector('.st-scroll').classList.toggle('names', names); t.classList.toggle('on', names); t.textContent = names ? 'Esconder notas' : 'Mostrar notas'; }
   };
-  el.onchange = e => { if (e.target.dataset.k === 'key') { key = e.target.value; gen(); draw(); } };
-  gen(); draw(); return {stop() {}};
+  el.onchange = e => { const k = e.target.dataset.k; if (k === 'key') { stop(); key = e.target.value; gen(); draw(); } if (k === 'bpm') { bpm = Math.max(30, Math.min(160, +e.target.value || 60)); } };
+  gen(); draw(); return {stop};
 };
 
 // ---------------- gravador ----------------

@@ -274,6 +274,9 @@ svg.staff{min-width:640px;width:100%;height:auto}
 .st-head{fill:var(--ink);stroke:var(--ink);stroke-width:1.4}
 .st-head.open{fill:var(--card)}
 .st-head.now{fill:var(--hot);stroke:var(--hot)}
+.st-name{font:600 11px var(--sans,system-ui);fill:var(--river,#0f3b46);text-anchor:middle;opacity:0;transition:opacity .2s}
+.st-scroll.names .st-name,.st-name.rev{opacity:1}
+.st-hit{fill:transparent;cursor:pointer}
 .st-clef{font-size:46px;fill:var(--ink);font-family:"Bravura","Noto Music","Apple Symbols","Segoe UI Symbol",serif}
 .st-8{font-size:11px;fill:var(--ink)}
 .st-acc{font-size:20px;fill:var(--ink)}

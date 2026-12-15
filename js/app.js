@@ -231,7 +231,7 @@ function loadBlock(i, left) {
     add('ear', {mode: b.mode, fixed: true});
   } else if (b.k === 'reading') {
     fb.innerHTML = '<div class="lesson"><p class="blk-goal">Leitura à primeira vista: olhe 20 segundos, ligue o metrônomo e leia sem parar. Errou, segue.</p></div>';
-    add('reading', {}); add('metronome', {bpm: 60});
+    add('reading', {bpm: 60});
   } else if (b.k === 'review') {
     fb.innerHTML = '<div class="lesson"><p class="goal">Revisão espaçada: o que você sabe volta em dias, o que você erra volta amanhã.</p></div>';
     add('flashcards', {});

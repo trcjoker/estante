@@ -3263,14 +3263,15 @@ false
 "cfg": {}
 },
 {
-"t": "tool",
-"tool": "metronome",
-"cfg": {
-"bpm": 60,
-"sub": 1,
-"beats": 4,
-"mode": "normal"
-}
+"t": "steps",
+"h": "Como usar o leitor",
+"items": [
+"Gere uma leitura nova e olhe 20 segundos antes de tocar.",
+"Toque Praticar com metrônomo: há um compasso de contagem e o cursor laranja mostra onde você deveria estar. Toque junto, sem parar.",
+"Se precisar, Pausar e Continuar retomam com uma nova contagem; Do início recomeça.",
+"No fim, Mostrar notas e Ouvir para conferir. Toque numa nota para ouvir e ver o nome, a corda e a casa.",
+"Anote onde errou e leia a mesma linha mais uma vez; depois, sempre material novo."
+]
 },
 {
 "t": "criteria",
