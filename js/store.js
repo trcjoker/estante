@@ -67,6 +67,11 @@ S.login = async email => {
   const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + location.pathname}});
   if (error) throw error;
 };
+S.verifyCode = async (email, token) => {
+  if (!sb) throw new Error('Configure a sincronização primeiro.');
+  const {error} = await sb.auth.verifyOtp({email, token: String(token).replace(/\s/g, ''), type: 'email'});
+  if (error) throw error;
+};
 S.logout = async () => { if (sb) await sb.auth.signOut(); };
 S.sync = async () => {
   if (!sb || !st.user || busy) return;

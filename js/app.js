@@ -626,7 +626,9 @@ function settings() {
     <label class="sel grow" style="margin-top:8px">Chave pública (publishable)<input id="sbk" value="${esc(cfg.key || '')}"></label>
     <div class="row"><button class="btn" data-sbsave>Salvar configuração</button></div>
     ${cfg.url ? (st.user ? `<p>Conectado como <b>${esc(st.user.email)}</b></p><div class="row"><button class="btn primary" data-sync>Sincronizar agora</button><button class="btn" data-logout>Sair</button></div>`
-      : `<label class="sel grow">Seu e-mail<input id="sbe" type="email" autocomplete="email"></label><div class="row"><button class="btn primary" data-login>Receber link de acesso</button></div><p class="hint">Abra o link do e-mail no mesmo aparelho. Faça isso uma vez em cada aparelho.</p>`) : ''}
+      : `<label class="sel grow">Seu e-mail<input id="sbe" type="email" autocomplete="email"></label><div class="row"><button class="btn primary" data-login>Receber código de acesso</button></div>
+        <label class="sel grow" style="margin-top:8px">Código do e-mail<input id="sbc" inputmode="numeric" autocomplete="one-time-code" placeholder="digite o código"></label><div class="row"><button class="btn" data-code>Entrar</button></div>
+        <p class="hint">Digite aqui o código que chega no e-mail. No iPad e no iPhone use sempre o código: o app instalado na tela de início não recebe o login feito pelo link. Faça isso uma vez em cada aparelho.</p>`) : ''}
     <h3 style="margin-top:18px">Backup</h3><p class="hint">Um arquivo com todo o seu progresso, anotações e resultados. As gravações não vão no arquivo; elas ficam na nuvem quando a sincronização está ligada.</p>
     <div class="row"><button class="btn" data-export>Exportar backup</button><label class="btn" style="cursor:pointer">Importar backup<input type="file" accept="application/json,.json" id="imp" hidden></label></div>
     <h3 style="margin-top:18px">Instalar o app</h3>
@@ -637,7 +639,8 @@ function settings() {
       if (d.theme) { S.set('settings', {...S.get('settings', {}), theme: d.theme}); applySettings(); $$('[data-theme]', el).forEach(b => b.classList.toggle('on', b === t)); }
       if ('stand' in d) { const s2 = S.get('settings', {}); S.set('settings', {...s2, stand: !s2.stand}); applySettings(); t.classList.toggle('on'); }
       if ('sbsave' in d) S.saveCfg({url: $('#sbu', el).value.trim(), key: $('#sbk', el).value.trim()});
-      if ('login' in d) { try { await S.login($('#sbe', el).value.trim()); toast('Link enviado. Confira seu e-mail.'); } catch (err) { toast(err.message || 'Não foi possível enviar'); } }
+      if ('login' in d) { try { await S.login($('#sbe', el).value.trim()); toast('Código enviado. Confira seu e-mail.'); } catch (err) { toast(err.message || 'Não foi possível enviar'); } }
+      if ('code' in d) { try { await S.verifyCode($('#sbe', el).value.trim(), $('#sbc', el).value); toast('Conectado. Sincronizando.'); closeSheet(); } catch (err) { toast(err.message || 'Código inválido ou vencido'); } }
       if ('logout' in d) { await S.logout(); closeSheet(); }
       if ('sync' in d) { await S.sync(); toast(S.status().msg); }
       if ('export' in d) { const b = new Blob([JSON.stringify(S.exportAll(), null, 1)], {type: 'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'estante-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); }
