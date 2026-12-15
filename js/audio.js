@@ -4,6 +4,7 @@ const A = {};
 let ctx = null, master = null;
 A.ctx = () => {
   if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain(); master.gain.value = 0.9;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
@@ -111,7 +112,8 @@ A.Tuner = class {
     this.stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
     this.src = c.createMediaStreamSource(this.stream); this.an = c.createAnalyser(); this.an.fftSize = 4096;
     this.src.connect(this.an); this.buf = new Float32Array(this.an.fftSize); this.on = true;
-    const loop = () => { if (!this.on) return; this.an.getFloatTimeDomainData(this.buf); onPitch(detect(this.buf, c.sampleRate)); this.raf = requestAnimationFrame(loop); };
+    let lastT = 0;
+    const loop = (now = 0) => { if (!this.on) return; if (now - lastT > 70) { lastT = now; this.an.getFloatTimeDomainData(this.buf); onPitch(detect(this.buf, c.sampleRate)); } this.raf = requestAnimationFrame(loop); };
     loop();
   }
   stop() { this.on = false; cancelAnimationFrame(this.raf); if (this.stream) this.stream.getTracks().forEach(t => t.stop()); try { this.src && this.src.disconnect(); } catch (e) {} }
@@ -122,8 +124,8 @@ function detect(b, sr) {
   let r1 = 0, r2 = b.length - 1; const th = 0.2;
   for (let i = 0; i < b.length / 2; i++) if (Math.abs(b[i]) < th) { r1 = i; break; }
   for (let i = 1; i < b.length / 2; i++) if (Math.abs(b[b.length - i]) < th) { r2 = b.length - i; break; }
-  const x = b.slice(r1, r2), n = x.length, c = new Float32Array(n);
-  for (let lag = 0; lag < n; lag++) { let s = 0; for (let i = 0; i < n - lag; i++) s += x[i] * x[i + lag]; c[lag] = s; }
+  const x = b.slice(r1, r2), n = Math.min(x.length, Math.ceil(sr / 45) + 2), c = new Float32Array(n), L = x.length;
+  for (let lag = 0; lag < n; lag++) { let s = 0; for (let i = 0; i < L - lag; i++) s += x[i] * x[i + lag]; c[lag] = s; }
   let d = 0; while (d < n - 1 && c[d] > c[d + 1]) d++;
   let mx = -1, mp = -1; for (let i = d; i < n; i++) if (c[i] > mx) { mx = c[i]; mp = i; }
   if (mp <= 0) return null;
@@ -164,11 +166,11 @@ function compVoicing(c) {
   return out;
 }
 const STYLES = {
-  // passos de semicolcheia num compasso de 16; ch: ataques de acorde; bs: [passo, grau(0 fund, 7 quinta)]; hh: chimbal
+  // passos de semicolcheia num compasso de 16; ch: ataques de acorde; bs: [passo, nota do acorde (0 fund., 1 terça, 2 quinta, 3 sétima)]; hh: chimbal
   balada: {ch: [0, 8], bs: [[0,0],[8,0]], hh: [0,2,4,6,8,10,12,14], kick: [0, 8]},
-  bossa: {two: true, ch: [0,6,12,20,26], bs: [[0,0],[8,7],[16,0],[24,7]], hh: [], shaker: true},
-  neo: {ch: [0, 6, 10], bs: [[0,0],[7,0],[10,7]], hh: [0,2,4,6,8,10,12,14], kick: [0, 7, 10], swing16: true},
-  swing: {ch: [4, 12], bs: [[0,0],[4,4],[8,7],[12,10]], hh: [4, 12], ride: true, swing: true}
+  bossa: {two: true, ch: [0,6,12,20,26], bs: [[0,0],[8,2],[16,0],[24,2]], hh: [], shaker: true},
+  neo: {ch: [0, 6, 10], bs: [[0,0],[7,0],[10,2]], hh: [0,2,4,6,8,10,12,14], kick: [0, 7, 10], swing16: true},
+  swing: {ch: [4, 12], bs: [[0,0],[4,1],[8,2],[12,3]], hh: [4, 12], ride: true, swing: true}
 };
 A.Backing = class {
   constructor(cfg) { this.set(cfg); this.on = false; }
@@ -184,13 +186,13 @@ A.Backing = class {
     while (this.next < c.currentTime + 0.15) {
       if (this.step >= this.total) { if (!this.loop) { this.stop(); this.onChord && this.onChord(-1); return; } this.step = 0; }
       const seg = this.timeline.find(s => this.step >= s.start && this.step < s.start + s.len);
-      const it = this.items[seg.i], ch = {...it.c, root: E.M.pcm(it.c.root + this.transpose)};
+      const it = this.items[seg.i], ch = {...it.c, root: E.M.pcm(it.c.root + this.transpose), bass: it.c.bass == null ? null : E.M.pcm(it.c.bass + this.transpose)};
       const pos = this.step - seg.start, barPos = this.step % 16, cyc = st.two ? this.step % 32 : barPos;
       let t = this.next;
       if ((st.swing && barPos % 4 === 2) || (st.swing16 && barPos % 2 === 1)) t += sixteenth * (st.swing ? 0.33 : 0.18);
       if (pos === 0 && this.onChord) { const d = Math.max(0, (t - c.currentTime) * 1000), idx = seg.i; setTimeout(() => this.onChord && this.on && this.onChord(idx), d); }
-      if (!this.mute.ch && st.ch.includes(cyc)) A.strum(compVoicing(ch), t, 0.012, st.style === 'bossa' ? 0.38 : 0.42);
-      if (!this.mute.bs) for (const [p, deg] of st.bs) if (p === cyc) { const root = 36 + E.M.pcm(ch.root - 0); const m = (root < 40 ? root + 12 : root) + deg; A.bass(m > 52 ? m - 12 : m, t, sixteenth * 3.5); }
+      if (!this.mute.ch && st.ch.includes(cyc)) A.strum(compVoicing(ch), t, 0.012, this.style === 'bossa' ? 0.38 : 0.42);
+      if (!this.mute.bs) for (const [p, deg] of st.bs) if (p === cyc) { const iv = E.M.CH[ch.q].i, pc = deg === 0 && ch.bass != null ? ch.bass : E.M.pcm(ch.root + (iv[deg] ?? 0)); let m = 40 + E.M.pcm(pc - 4); if (deg > 0 && ch.bass == null) { const r = 40 + E.M.pcm(ch.root - 4); while (m < r) m += 12; if (m > 55) m -= 12; } A.bass(m, t, sixteenth * 3.5); }
       if (!this.mute.dr) {
         if (st.hh.includes(barPos)) A.hat(t, barPos % 4 === 0 ? 0.09 : 0.06);
         if (st.shaker && barPos % 2 === 0) A.hat(t, barPos % 4 === 0 ? 0.05 : 0.035, 0.06);

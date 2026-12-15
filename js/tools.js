@@ -37,7 +37,7 @@ T.metronome = (el, cfg = {}) => {
     else if (d.sub) m.sub = +d.sub;
     else if (d.mode) { mode = d.mode; m.preset(mode); }
     else if ('play' in d) { m.on ? m.stop() : m.start(); }
-    else if ('tap' in d) { const n = performance.now(); taps = taps.filter(x => n - x < 3000); taps.push(n); if (taps.length > 1) { const iv = (taps[taps.length - 1] - taps[0]) / (taps.length - 1); m.bpm = Math.round(60000 / iv); } }
+    else if ('tap' in d) { const n = performance.now(); taps = taps.filter(x => n - x < 3000); taps.push(n); if (taps.length > 1) { const iv = (taps[taps.length - 1] - taps[0]) / (taps.length - 1); m.bpm = Math.max(30, Math.min(260, Math.round(60000 / iv))); } }
     draw();
   };
   draw();
@@ -220,7 +220,7 @@ T.voicings = (el, cfg = {}) => {
       <p class="hint">${vs.length} digitações, da mais grave para a mais aguda. Os números são os graus de cada corda.</p>`;
     bindChords(el.querySelector('.chords'), vs);
   };
-  el.onchange = e => { const k = e.target.dataset.k; if (!k) return; st[k] = k === 'q' ? e.target.value : +e.target.value; if (k === 'dist') st.set = 0; draw(); };
+  el.onchange = e => { const k = e.target.dataset.k; if (!k) return; st[k] = k === 'q' || k === 'dist' ? e.target.value : +e.target.value; if (k === 'dist') st.set = 0; draw(); };
   draw(); return {stop() {}};
 };
 T.voicelead = (el, cfg = {}) => {
@@ -427,17 +427,17 @@ T.reading = (el, cfg = {}) => {
     }
   };
   const draw = () => {
-    const W = 980, rowH = 120, perRow = 4, rows = 2, H = rows * rowH + 10, line0 = 40;
+    const W = 980, rowH = 120, perRow = 4, rows = 2, H = rows * rowH + 10, line0 = 40; const tsX = 70 + RK[key].sig.length * 12;
     let g = `<svg viewBox="0 0 ${W} ${H}" class="staff" role="img" aria-label="Leitura">`;
     const yOf = (d, r) => r * rowH + line0 + 4 * 10 - (d - dia('E', 4)) * 5;
     for (let r = 0; r < rows; r++) {
       for (let l = 0; l < 5; l++) g += `<line x1="10" x2="${W - 10}" y1="${r * rowH + line0 + l * 10}" y2="${r * rowH + line0 + l * 10}" class="st-line"/>`;
       g += `<text x="14" y="${r * rowH + line0 + 34}" class="st-clef">𝄞</text><text x="24" y="${r * rowH + line0 + 58}" class="st-8">8</text>`;
       RK[key].sig.forEach((acc, i) => { const L = acc[0], d = acc[1] === '#' ? ({F: dia('F', 5), C: dia('C', 5)})[L] : ({B: dia('B', 4)})[L]; g += `<text x="${52 + i * 12}" y="${yOf(d, r) + 5}" class="st-acc">${acc[1] === '#' ? '♯' : '♭'}</text>`; });
-      if (r === 0) g += `<text x="${78}" y="${line0 + 18}" class="st-ts">4</text><text x="${78}" y="${line0 + 38}" class="st-ts">4</text>`;
+      if (r === 0) g += `<text x="${tsX}" y="${line0 + 18}" class="st-ts">4</text><text x="${tsX}" y="${line0 + 38}" class="st-ts">4</text>`;
       g += `<line x1="${W - 10}" x2="${W - 10}" y1="${r * rowH + line0}" y2="${r * rowH + line0 + 40}" class="st-bar"/>`;
     }
-    const x0 = 100, bw = (W - 10 - x0) / perRow;
+    const x0 = tsX + 30, bw = (W - 10 - x0) / perRow;
     notes.forEach((n, i) => {
       const r = Math.floor(n.bar / perRow), b = n.bar % perRow;
       const before = notes.filter((m, k) => k < i && m.bar === n.bar).reduce((s, m) => s + m.dur, 0);
@@ -519,14 +519,14 @@ T.timer = (el, cfg = {}) => {
 };
 const GEN = {
   'Técnica': ['Alternância i-m na corda {s}, semicolcheias a {bpm}.','Arpejo p-i-m-a-m-i em {k} maior, a {bpm}.','Ligados {par} na corda {s}, um por tempo a {bpm}.','Escala de {k} maior numa região, i-m apoyando, a {bpm}.'],
-  'Braço': ['Ache todos os {n} do braço em 15 segundos.','Toque a 3ª e a 7ª de {k}7M nas cordas 6, 5 e 4.','{k} maior na região {r} do CAGED, subindo e descendo.','{k} maior numa corda só, a corda {s}, da casa 0 à 12.'],
-  'Harmonia': ['II–V–I em {k} com shells.','As 4 inversões de {k}7M em drop 2 nas cordas 2 a 5.','{k}7 em três voicings diferentes, comparando o som.','Rearmonize 4 compassos em {k} com uma dominante secundária.'],
-  'Ritmo': ['Bossa em {k}m7 com metrônomo só no 2 e 4, a {bpm}.','Uma levada sua com o acento deslocado para o contratempo.','Pirâmide rítmica a {bpm}: colcheia, tercina, semicolcheia.'],
+  'Braço': ['Ache todos os {n} do braço em 15 segundos.','Toque a 3ª e a 7ª de {kc}7M nas cordas 6, 5 e 4.','{k} maior na região {r} do CAGED, subindo e descendo.','{k} maior numa corda só, a corda {s}, da casa 0 à 12.'],
+  'Harmonia': ['II–V–I em {k} com shells.','As 4 inversões de {kc}7M em drop 2 nas cordas 2 a 5.','{kc}7 em três voicings diferentes, comparando o som.','Rearmonize 4 compassos em {k} com uma dominante secundária.'],
+  'Ritmo': ['Bossa em {kc}m7 com metrônomo só no 2 e 4, a {bpm}.','Uma levada sua com o acento deslocado para o contratempo.','Pirâmide rítmica a {bpm}: colcheia, tercina, semicolcheia.'],
   'Improvisação': ['Improvise 2 minutos sobre II–V em {k} mirando 3ªs.','Um motivo de 3 notas em {k}, desenvolvido por 8 compassos.','Pergunta e resposta em {k}: a pergunta termina na 5ª, a resposta na tônica.']
 };
 T.generator = el => {
   let cat = 'Técnica', txt = '';
-  const fill = s => s.replace('{k}', keyName(pick(KEYS))).replace('{s}', pick([1,2,3])).replace('{bpm}', pick([60,64,68,72,76,80])).replace('{par}', pick(['1-2','2-3','3-4','1-3','2-4'])).replace('{n}', M.name(pick([0,2,4,5,7,9,11]))).replace('{r}', pick(['C','A','G','E','D']));
+  const fill = s => s.replace('{kc}', (k => M.letter(k, M.prefersFlat(k)))(pick(KEYS))).replace('{k}', keyName(pick(KEYS))).replace('{s}', pick([1,2,3])).replace('{bpm}', pick([60,64,68,72,76,80])).replace('{par}', pick(['1-2','2-3','3-4','1-3','2-4'])).replace('{n}', M.name(pick([0,2,4,5,7,9,11]))).replace('{r}', pick(['C','A','G','E','D']));
   const draw = () => { el.innerHTML = `<div class="gen"><div class="seg-row">${Object.keys(GEN).map(c => `<button class="pill${c === cat ? ' on' : ''}" data-c="${c}">${c}</button>`).join('')}</div><p class="gen-t">${esc(txt || 'Escolha uma área e gere um exercício equivalente.')}</p><button class="btn primary" data-go>Gerar exercício</button></div>`; };
   el.onclick = e => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.c) cat = t.dataset.c; if ('go' in t.dataset) txt = fill(pick(GEN[cat])); draw(); };
   draw(); return {stop() {}};
@@ -537,7 +537,7 @@ const BOX = [0, 1, 2, 4, 8, 16, 32];
 function decks() {
   const out = [];
   for (const s of [6,5,4,3,2,1]) for (const f of [1,3,5,7,8,10,12]) out.push({id: `n-${s}-${f}`, deck: 'Notas no braço', q: `Corda ${s}, casa ${f}`, a: M.name(M.midiAt(s, f))});
-  for (const q of ['7M','7','m7','m7(b5)','dim7','m7M','6','m6','7M(9)','7(9)','m7(9)','6/9','7(13)','7(b9)','7(#9)']) out.push({id: 'c-' + q, deck: 'Fórmulas de acordes', q: 'Graus de X' + q, a: M.CH[q].l.join(' – ')});
+  for (const q of ['7M','7','m7','m7(b5)','dim7','m7M','6','m6','7M(9)','7(9)','m7(9)','6/9','7(13)','7(b9)','7(#9)']) out.push({id: 'c-' + q, deck: 'Fórmulas de acordes', q: 'Graus do acorde ' + q, a: M.CH[q].l.join(' – ')});
   for (const k of [0,7,2,5,10,3,9,4]) { const fl = M.prefersFlat(k), f = M.fieldOf(k); out.push({id: 'v-' + k, deck: 'Campo harmônico', q: `V7 de ${M.name(k, fl)} maior`, a: M.letter(f[4].root, fl) + '7'}); out.push({id: 'ii-' + k, deck: 'Campo harmônico', q: `IIm7 de ${M.name(k, fl)} maior`, a: M.letter(f[1].root, fl) + 'm7'}); out.push({id: 'sv-' + k, deck: 'Campo harmônico', q: `SubV de ${M.letter(f[4].root, fl)}7`, a: M.letter(f[4].root + 6, true) + '7'}); }
   return out;
 }
