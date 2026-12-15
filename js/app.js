@@ -277,7 +277,7 @@ function sectionHTML(L, s, k) {
   if (t === 'text' || t === 'concept') return `<div class="blk-concept"><span class="ci">${ic(AXI[L.ax] || 'spark')}</span><div>${s.h ? `<h3>${esc(s.h)}</h3>` : ''}${(s.p || []).length > 1 ? `<div class="bits">${s.p.map(p => `<div class="bit">${esc(p)}</div>`).join('')}</div>` : (s.p || []).map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`;
   if (t === 'tip') return `<div class="blk-tip"><span>${esc(s.p)}</span></div>`;
   if (t === 'ex' || t === 'compare') return `<div class="blk-stage" data-tool="${k}"></div>`;
-  if (t === 'steps') { const st = (S.get('les/' + L.id) || {}).steps || {}; return `<div class="blk-practice"><h3>${esc(s.h || 'Prática')}</h3><ol class="steps" data-sec="${k}">${s.items.map((x, i) => `<li data-i="${i}" class="${st[k + '-' + i] ? 'ok' : ''}">${esc(x)}</li>`).join('')}</ol><p class="hint">Toque num passo para marcar como feito.</p></div>`; }
+  if (t === 'steps') { const st = (S.get('les/' + L.id) || {}).steps || {}; return `<div class="blk-practice"><h3>${esc(s.h || 'Prática')}</h3><ol class="steps" data-sec="${k}">${s.items.map((x, i) => `<li data-i="${i}" class="${st[k + '-' + i] ? 'ok' : ''}${s.ex && s.ex[i] ? ' has-ex' : ''}"><span class="st-txt">${esc(x)}</span>${s.ex && s.ex[i] ? `<div class="step-ex" data-sx="${k}-${i}"></div>` : ''}</li>`).join('')}</ol><p class="hint">Toque no texto de um passo para marcar como feito.${s.ex ? ' Os passos com execução trazem a tablatura, a partitura e o braço para tocar junto.' : ''}</p></div>`; }
   if (t === 'tool') return `<div class="tool" data-tool="${k}"></div>`;
   if (t === 'criteria') return `<h3>Como saber que está bom</h3><ul class="checks">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   if (t === 'errors') return `<h3>Erros comuns</h3><div class="fixes">${s.items.map(([a, b]) => `<div class="fix"><span class="p">${esc(a)}</span><span class="s">${esc(b)}</span></div>`).join('')}</div>`;
@@ -299,6 +299,7 @@ function renderLesson(el, L, o = {}) {
   const seen = new Set(S.get('les/' + L.id, {}).seen || []);
   const sink = o.sink || active;
   const mountTools = root => {
+    $$('[data-sx]', root).forEach(div => { const [sk, si] = div.dataset.sx.split('-').map(Number); const cfg = (L.sections[sk].ex || {})[si]; if (cfg) { const inst = T.ex(div, cfg); if (inst) sink.push(inst); } });
     $$('[data-tool]', root).forEach(div => { const s = L.sections[+div.dataset.tool]; const name = s.t === 'ex' ? 'ex' : s.t === 'compare' ? 'compare' : s.tool; const cfg = s.t === 'compare' ? s : (s.cfg || {}); const inst = T[name] && T[name](div, cfg, {}); if (inst) sink.push(inst); });
   };
   const draw = () => {
@@ -321,6 +322,7 @@ function renderLesson(el, L, o = {}) {
     if ('all' in d) { guided = false; draw(); return; }
     if ('guide' in d) { guided = true; draw(); return; }
     if ('ldone' in d) { const cur = S.get('les/' + L.id, {}); S.set('les/' + L.id, {...cur, done: true, count: (cur.count || 0) + 1, at: Date.now()}); t.textContent = 'Aula registrada'; t.disabled = true; toast('Aula registrada. Marque sua camada no fim da aula quando quiser.'); o.onDone && o.onDone(); return; }
+    if (e.target.closest('.step-ex')) return;
     if (t.tagName === 'LI' && t.closest('.steps')) { const k = t.closest('.steps').dataset.sec + '-' + t.dataset.i; const cur = S.get('les/' + L.id, {}); const steps = {...(cur.steps || {})}; steps[k] = !steps[k]; S.set('les/' + L.id, {...cur, steps}); t.classList.toggle('ok'); return; }
     if (d.q !== undefined && d.o !== undefined) {
       const qz = t.closest('[data-quiz]'), s = L.sections[+qz.dataset.quiz], q = s.q[+d.q], ok = +d.o === q.a;

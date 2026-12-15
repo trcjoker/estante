@@ -6,18 +6,24 @@ const M = E.M, A = E.A, T = E.T, esc = T.esc;
 const EX = {};
 // evento: {t (tempos), s, f, d (duração em tempos), rh, lh, lig}
 EX.build = cfg => {
+  const ev = build0(cfg);
+  if (cfg.accent && ev.length) { const ts = [...new Set(ev.map(e => e.t))].sort((a, b) => a - b), ev2 = cfg.accent.every || 4, off = cfg.accent.offset || 0; ev.forEach(e => { const k = ts.indexOf(e.t); if ((k - off) % ev2 === 0 && k >= off) e.acc = true; }); }
+  return ev;
+};
+function build0(cfg) {
   const g = cfg.gen || 'notes';
-  if (g === 'notes') return (cfg.n || []).map(([t, s, f, d, rh, lh, lig]) => ({t, s, f, d: d || 0.5, rh: rh || '', lh: lh || '', lig: !!lig}));
+  if (g === 'notes') return (cfg.n || []).map(([t, s, f, d, rh, lh, lig, acc, lab, ghost]) => ({t, s, f, d: d || 0.5, rh: rh || '', lh: lh || '', lig: !!lig, acc: !!acc, lab: lab || undefined, ghost: !!ghost}));
   if (g === 'arp') {
-    const out = []; let t = 0; const dur = cfg.dur || 0.5;
+    const out = []; let t = 0;
     for (const step of (cfg.seq || [{f: cfg.chord}])) {
+      const dur = step.dur || cfg.dur || 0.5;
       const fr = step.f, played = fr.map((x, k) => x === 'x' ? null : 6 - k).filter(Boolean);
       const bass = step.bass || played[0];
       const map = Object.assign({p: bass, i: 3, m: 2, a: 1}, cfg.map || {});
-      const toks = String(cfg.pat || 'p i m a').split(/\s+/);
+      const toks = String(step.pat || cfg.pat || 'p i m a').split(/\s+/);
       for (let r = 0; r < (step.reps || cfg.reps || 2); r++) for (const tk of toks) {
         const fs = tk.split('+'); // "p+a" = pinça
-        for (const fg of fs) { const s = map[fg]; const f = fr[6 - s]; if (f === 'x' || f == null) continue; out.push({t, s, f: +f, d: dur, rh: fg, lh: ''}); }
+        for (const fg of fs) { const s = map[fg]; const f = fr[6 - s]; if (f === 'x' || f == null) continue; out.push({t, s, f: +f, d: step.ring ? Math.max(dur, step.ring) : dur, rh: fg, lh: ''}); }
         t += dur;
       }
     }
@@ -51,7 +57,7 @@ EX.build = cfg => {
     return out;
   }
   return [];
-};
+}
 EX.notesToMidi = ev => ev.map(e => M.midiAt(e.s, e.f));
 
 // --- notação (uma voz) ---
@@ -60,7 +66,7 @@ const DIAF = {0: [0,0], 1: [1,-1], 2: [1,0], 3: [2,-1], 4: [2,0], 5: [3,0], 6: [
 function staffSVG(ev, W, x, flat) {
   const groups = []; ev.forEach(e => { const g = groups.find(q => Math.abs(q.t - e.t) < 1e-6); g ? g.n.push(e) : groups.push({t: e.t, d: e.d, n: [e]}); });
   const H = 150, l0 = 40, yOf = d => l0 + 40 - (d - 30) * 5; // E4 = diatônico 30 na linha de baixo
-  let g = `<svg viewBox="0 0 ${W} ${H}" class="staff ex-staff" preserveAspectRatio="xMinYMid meet">`;
+  let g = `<svg viewBox="0 0 ${W} ${H}" class="staff ex-staff" style="--w:${W}px" preserveAspectRatio="xMinYMid meet">`;
   for (let i = 0; i < 5; i++) g += `<line x1="0" x2="${W}" y1="${l0 + i * 10}" y2="${l0 + i * 10}" class="st-line"/>`;
   g += `<text x="6" y="${l0 + 34}" class="st-clef">𝄞</text><text x="16" y="${l0 + 58}" class="st-8">8</text>`;
   groups.forEach(gr => {
@@ -82,35 +88,36 @@ function staffSVG(ev, W, x, flat) {
 EX.staffSVG = staffSVG;
 
 // --- player ---
-const RHC = {p: 'var(--ax-T)', i: 'var(--ax-R)', m: 'var(--ax-H)', a: 'var(--ax-I)', c: 'var(--ax-P)'};
+const RHC = {g: 'var(--ax-C)', p: 'var(--ax-T)', i: 'var(--ax-R)', m: 'var(--ax-H)', a: 'var(--ax-I)', c: 'var(--ax-P)', '↓': 'var(--ax-X)', '↑': 'var(--ax-X)'};
 T.ex = (el, cfg = {}) => {
   const ev = EX.build(cfg).sort((a, b) => a.t - b.t || b.s - a.s);
   if (!ev.length) { el.innerHTML = '<p class="hint">Exemplo indisponível.</p>'; return {stop() {}}; }
   const total = Math.max(...ev.map(e => e.t + e.d)), bpm = cfg.bpm || 70;
   let speed = cfg.speed || 0.75, loop = !!cfg.loop, playing = false, timers = [], stepI = -1, count = cfg.count !== false, pausedAt = null, t0 = 0, from = 0;
   const me = {};
-  const PX = cfg.px || 54, W = Math.max(360, total * PX + 70), x = t => 54 + t * PX;
+  const gaps = [...new Set(ev.map(e => e.t))].sort((a, b) => a - b).map((t, k, a) => k ? t - a[k - 1] : 9).filter(g => g > 0.05), PX = cfg.px || Math.round(Math.min(110, Math.max(54, 26 / Math.min(1, ...gaps)))), W = Math.max(360, total * PX + 70), x = t => 54 + t * PX;
   const fs = ev.map(e => e.f), lo = Math.max(0, Math.min(...fs) - 1), hi = Math.max(lo + 4, Math.max(...fs) + 1);
-  const single = new Set(ev.map(e => e.t)).size === ev.length;
+  const single = new Set(ev.map(e => e.t)).size === ev.length && !ev.some(e => e.ghost);
   const flat = cfg.flat ?? (cfg.root != null && M.prefersFlat(cfg.root));
   const tab = () => {
-    let g = `<svg viewBox="0 0 ${W} 196" class="tab" preserveAspectRatio="xMinYMid meet">`;
+    let g = `<svg viewBox="0 0 ${W} 196" class="tab" style="--w:${W}px" preserveAspectRatio="xMinYMid meet">`;
     for (let s = 1; s <= 6; s++) g += `<line x1="40" x2="${W - 6}" y1="${40 + (s - 1) * 18}" y2="${40 + (s - 1) * 18}" class="tb-line"/>`;
     g += `<text x="10" y="70" class="tb-t">T</text><text x="10" y="94" class="tb-t">A</text><text x="10" y="118" class="tb-t">B</text>`;
     for (let b = (cfg.beatsPerBar || 4); b < total; b += (cfg.beatsPerBar || 4)) g += `<line x1="${x(b) - 14}" x2="${x(b) - 14}" y1="40" y2="130" class="tb-bar"/>`;
     ev.forEach((e, i) => {
       const y = 40 + (e.s - 1) * 18;
-      g += `<g class="tb-n" data-ev="${i}"><rect x="${x(e.t) - 10}" y="${y - 9}" width="20" height="18" rx="5"/><text x="${x(e.t)}" y="${y + 5}">${e.f}</text></g>`;
+      g += `<g class="tb-n${e.ghost ? ' ghost' : ''}" data-ev="${i}"><rect x="${x(e.t) - 10}" y="${y - 9}" width="20" height="18" rx="5"/><text x="${x(e.t)}" y="${y + 5}">${e.ghost ? 'x' : e.f}</text></g>`;
       if (e.lig) g += `<path d="M${x(e.t) - 22} ${y - 12} q 11 -10 22 0" class="tb-lig"/>`;
       if (e.rh) g += `<text x="${x(e.t)}" y="${152 + (ev.filter(q => q.t === e.t).indexOf(e)) * 0}" class="tb-rh" style="fill:${RHC[e.rh] || 'var(--mute)'}">${esc(e.rh)}</text>`;
       if (e.lh) g += `<text x="${x(e.t)}" y="28" class="tb-lh">${esc(e.lh)}</text>`;
+      if (e.acc && !ev.slice(0, i).some(q => q.acc && q.t === e.t)) g += `<text x="${x(e.t)}" y="13" class="tb-acc">&gt;</text>`;
     });
     const chordsAt = []; ev.forEach(e => { if (e.chord && !chordsAt.find(c => c.t === e.t)) chordsAt.push({t: e.t, c: e.chord}); });
     chordsAt.forEach(c => g += `<text x="${x(c.t)}" y="182" class="tb-ch">${esc(c.c)}</text>`);
     g += `<line class="tb-ph" x1="${x(0)}" x2="${x(0)}" y1="24" y2="160"/>`;
     return g + '</svg>';
   };
-  const marks = () => { const seen = new Set(); return ev.filter(e => { const k = e.s + '-' + e.f; if (seen.has(k)) return false; seen.add(k); return true; }).map(e => ({s: e.s, f: e.f, label: e.lab || (cfg.labels === 'notes' ? M.name(M.midiAt(e.s, e.f), flat) : e.semi != null ? M.degreeLabel(e.semi, M.SCALES[cfg.scale]) : (e.lh || M.name(M.midiAt(e.s, e.f), flat))), cls: e.semi === 0 ? 'root' : ''})); };
+  const marks = () => { const seen = new Set(); return ev.filter(e => !e.ghost).filter(e => { const k = e.s + '-' + e.f; if (seen.has(k)) return false; seen.add(k); return true; }).map(e => ({s: e.s, f: e.f, label: e.lab || (cfg.labels === 'notes' ? M.name(M.midiAt(e.s, e.f), flat) : e.semi != null ? M.degreeLabel(e.semi, M.SCALES[cfg.scale]) : (e.lh || M.name(M.midiAt(e.s, e.f), flat))), cls: e.semi === 0 ? 'root' : ''})); };
   const draw = () => {
     el.innerHTML = `<div class="ex">${cfg.title ? `<div class="ex-h"><b>${esc(cfg.title)}</b>${cfg.caption ? `<span>${esc(cfg.caption)}</span>` : ''}</div>` : ''}
       <div class="ex-stage">${cfg.board !== false ? `<div class="fb-scroll ex-board">${T.fretSVG({from: lo, to: hi, marks: marks()})}</div>` : ''}
@@ -119,7 +126,7 @@ T.ex = (el, cfg = {}) => {
       <div class="ex-ctl"><button class="btn primary" data-play>${playing ? '⏸ Pausar' : pausedAt != null ? '▶ Continuar' : '▶ Tocar'}</button>${playing || pausedAt != null ? '<button class="btn" data-restart>⏮ Início</button>' : ''}
         <div class="seg">${[0.5, 0.75, 1, 1.25].map(s => `<button class="pill${s === speed ? ' on' : ''}" data-sp="${s}">${Math.round(bpm * s)}</button>`).join('')}<span class="lbl">BPM</span></div>
         <button class="pill${loop ? ' on' : ''}" data-loop>Loop</button><button class="pill${count ? ' on' : ''}" data-count>Contagem</button><button class="pill" data-step>Passo a passo</button></div>
-      <p class="hint ex-legend"><span style="color:${RHC.p}">p</span> polegar · <span style="color:${RHC.i}">i</span> indicador · <span style="color:${RHC.m}">m</span> médio · <span style="color:${RHC.a}">a</span> anelar${ev.some(e => e.lh) ? ' · números em cima: dedos da mão esquerda' : ''}</p></div>`;
+      <p class="hint ex-legend"><span style="color:${RHC.p}">p</span> polegar · <span style="color:${RHC.i}">i</span> indicador · <span style="color:${RHC.m}">m</span> médio · <span style="color:${RHC.a}">a</span> anelar${ev.some(e => e.lh) ? ' · números em cima: dedos da mão esquerda' : ''}${ev.some(e => e.acc) ? ' · &gt; nota acentuada' : ''}${ev.some(e => e.rh === '↓') ? ' · ↓ ↑ palhetada para baixo e para cima' : ''}${ev.some(e => e.lig) ? ' · arco: ligado ou slide (só a mão esquerda)' : ''}${ev.some(e => e.ghost) ? ' · x: nota abafada ou golpe, sem altura' : ''}</p></div>`;
   };
   const light = i => {
     el.querySelectorAll('.tb-n.now,.fb-dot.flash,.st-head.now').forEach(n => n.classList.remove('now', 'flash'));
@@ -127,7 +134,8 @@ T.ex = (el, cfg = {}) => {
     const t = ev[i].t, same = ev.map((e, k) => e.t === t ? k : -1).filter(k => k >= 0);
     same.forEach(k => { const n = el.querySelector(`.tb-n[data-ev="${k}"]`); n && n.classList.add('now'); const h = el.querySelector(`.st-head[data-ev="${k}"]`); h && h.classList.add('now'); const d = el.querySelector(`.fb-dot[data-k="${ev[k].s}-${ev[k].f}"]`); d && d.classList.add('flash'); });
     const ph = el.querySelector('.tb-ph'); if (ph) { ph.setAttribute('x1', x(t)); ph.setAttribute('x2', x(t)); }
-    const sc = ph && ph.closest('.st-scroll'); if (sc && (x(t) > sc.scrollLeft + sc.clientWidth * 0.7 || x(t) < sc.scrollLeft)) sc.scrollLeft = x(t) - 60;
+    const sc = ph && ph.closest('.st-scroll'), k = sc ? sc.scrollWidth / W : 1, px = x(t) * k;
+    if (sc && (px > sc.scrollLeft + sc.clientWidth * 0.7 || px < sc.scrollLeft)) el.querySelectorAll('.st-scroll').forEach(n => n.scrollLeft = px - 60 * k);
   };
   const halt = () => { playing = false; timers.forEach(clearTimeout); timers = []; A.cancel(me); };
   const stop = () => { halt(); pausedAt = null; light(-1); };
@@ -139,7 +147,7 @@ T.ex = (el, cfg = {}) => {
     A.with(me, () => {
       if (withCount) { for (let k = 0; k < (cfg.beatsPerBar || 4); k++) A.tone(s0 + k * q, k ? 1000 : 1500, 0.35, 0.05); s0 += (cfg.beatsPerBar || 4) * q; }
       t0 = s0 - start * q; playing = true;
-      ev.forEach((e, i) => { if (e.t < start) return; const when = t0 + e.t * q; A.pluck(M.midiAt(e.s, e.f), when, e.lig ? 0.45 : (e.rh === 'p' ? 0.75 : 0.62), Math.max(0.4, e.d * q + 0.3)); timers.push(setTimeout(() => light(i), (when - c.currentTime) * 1000)); });
+      ev.forEach((e, i) => { if (e.t < start) return; const when = t0 + e.t * q; if (e.ghost) { A.hat(when, 0.12, 0.04); timers.push(setTimeout(() => light(i), (when - c.currentTime) * 1000)); return; } A.pluck(M.midiAt(e.s, e.f), when, Math.min(1, (e.lig ? 0.45 : (e.rh === 'p' ? 0.75 : 0.62)) + (e.acc ? 0.25 : 0)), Math.max(0.4, e.d * q + 0.3)); timers.push(setTimeout(() => light(i), (when - c.currentTime) * 1000)); });
     });
     timers.push(setTimeout(() => { if (!playing) return; if (loop) play(0, false); else { playing = false; timers = []; light(-1); draw(); } }, (t0 + total * q - c.currentTime) * 1000 + 250));
   };
@@ -154,6 +162,7 @@ T.ex = (el, cfg = {}) => {
     if ('count' in d) { count = !count; t.classList.toggle('on', count); return; }
     if ('step' in d) { stop(); const times = [...new Set(ev.map(q => q.t))]; const curT = stepI >= 0 ? ev[stepI].t : -1; const nt = times.find(q => q > curT) ?? times[0]; stepI = ev.findIndex(q => q.t === nt); ev.filter(q => q.t === nt).forEach(q => A.pluck(M.midiAt(q.s, q.f), 0, 0.7, 1.2)); light(stepI); t.textContent = 'Próxima nota'; return; }
   };
+  let syncing = false; el.addEventListener('scroll', e => { const sc = e.target; if (syncing || !sc.classList || !sc.classList.contains('st-scroll')) return; syncing = true; el.querySelectorAll('.st-scroll').forEach(n => { if (n !== sc) n.scrollLeft = sc.scrollLeft; }); requestAnimationFrame(() => syncing = false); }, true);
   draw();
   return {stop};
 };

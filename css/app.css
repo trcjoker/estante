@@ -403,7 +403,7 @@ button:active,.btn:active,.pill:active{transform:scale(.97)}
 .ex{display:grid;gap:10px}
 .ex-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.ex-h span{color:var(--mute);font-size:.88rem}
 .ex-stage{display:grid;gap:6px;background:var(--card);border-radius:14px;padding:8px}
-svg.tab{min-width:360px;width:100%;height:auto;display:block}
+svg.tab{width:max(100%,var(--w,100%));height:auto;display:block}
 .tb-line{stroke:var(--mute);stroke-width:1;opacity:.6}.tb-bar{stroke:var(--mute);stroke-width:1.4}
 .tb-t{fill:var(--mute);font-size:14px;font-weight:800}
 .tb-n rect{fill:var(--card)}.tb-n text{fill:var(--ink);font-size:14px;font-weight:700;text-anchor:middle}
@@ -414,7 +414,7 @@ svg.tab{min-width:360px;width:100%;height:auto;display:block}
 .tb-lig{fill:none;stroke:var(--ink);stroke-width:1.4}
 .tb-ph{stroke:var(--hot);stroke-width:2;opacity:.85}
 .st-flag{fill:none;stroke:var(--ink);stroke-width:1.6}
-svg.ex-staff{min-width:360px;width:100%;height:auto}
+svg.ex-staff{width:max(100%,var(--w,100%));height:auto}
 .st-acc.sm{font-size:14px}
 .ex-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ex-ctl .seg{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
@@ -471,3 +471,9 @@ svg.jmap{min-width:880px;width:100%;height:auto;display:block}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 
 .chords figure.now{outline:3px solid var(--hot);outline-offset:3px;border-radius:12px}
+.tb-acc{font:700 15px var(--sans,system-ui);fill:var(--hot);text-anchor:middle}
+.steps li.has-ex{list-style-position:outside}
+.step-ex{margin:12px 0 6px -42px;cursor:default}
+.step-ex .ex{margin:0}
+.steps li.ok .step-ex{opacity:1}
+.tb-n.ghost text{fill:var(--mute)}
