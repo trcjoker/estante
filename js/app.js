@@ -623,7 +623,7 @@ function settings() {
     <div class="seg-row"><button class="pill${set.stand ? ' on' : ''}" data-stand>Modo estante: letras maiores para ler de longe</button></div>
     <h3 style="margin-top:18px">Sincronização</h3><p class="hint">${esc(st.msg)}${S.pending() ? ' · ' + plural(S.pending(), 'alteração pendente', 'alterações pendentes') : ''}</p>
     <label class="sel grow">URL do projeto Supabase<input id="sbu" value="${esc(cfg.url || '')}" placeholder="https://xxxx.supabase.co"></label>
-    <label class="sel grow" style="margin-top:8px">Chave pública (anon)<input id="sbk" value="${esc(cfg.key || '')}"></label>
+    <label class="sel grow" style="margin-top:8px">Chave pública (publishable)<input id="sbk" value="${esc(cfg.key || '')}"></label>
     <div class="row"><button class="btn" data-sbsave>Salvar configuração</button></div>
     ${cfg.url ? (st.user ? `<p>Conectado como <b>${esc(st.user.email)}</b></p><div class="row"><button class="btn primary" data-sync>Sincronizar agora</button><button class="btn" data-logout>Sair</button></div>`
       : `<label class="sel grow">Seu e-mail<input id="sbe" type="email" autocomplete="email"></label><div class="row"><button class="btn primary" data-login>Receber link de acesso</button></div><p class="hint">Abra o link do e-mail no mesmo aparelho. Faça isso uma vez em cada aparelho.</p>`) : ''}
